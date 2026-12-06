@@ -45,7 +45,7 @@ The 14 v1 self-test blocks run in pytest (`tests/test_selftests_converted.py`) a
 checks hold independent parts of the model against each other. The root-sum-square of the one-at-a-time
 sensitivities equals the Monte Carlo sigma to better than 1 percent (test tolerance 3 percent), so the tornado reads
 as a variance budget. The vectorised recipe sampler tracks the fully integrated recipe to about 3 Å. And the OED
-model reproduces AM82 Table I within 13 percent with the thin term (`icf_massoud`) and within 40 percent without it.
+model reproduces AM82 Table I within 13 percent with the thin term (`icf_massoud`) and within 40 percent without it. The injection coefficient comes from the same paper and experiments as Table I, so this agreement is a consistency check, not an independent validation.
 
 The thin-regime benchmark compares `massoud_1985` with points read by eye from Massoud and Plummer 1987 Fig. 5 (±5 Å
 reading). The model is within 4 percent at every point, with the worst case 3.2 percent at 900 °C (figure report).

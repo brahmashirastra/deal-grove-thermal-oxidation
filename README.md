@@ -4,7 +4,7 @@ This Python package computes how thick a thermal oxide grows on silicon and what
 the Deal-Grove model with named, sourced parameter sets, the Massoud thin-oxide term, furnace recipes written as YAML
 files, substrate consumption, the boron thermal budget, Monte Carlo process capability and oxidation-enhanced
 diffusion. It is written for students and engineers who want to know where each number comes from. `PROVENANCE.md`
-traces every constant to a table or equation, and the code refuses inputs outside the range its sources cover rather
+records where the constants come from, and the code refuses inputs outside the range its sources cover rather
 than extrapolate. The package is the oxidation part of a simulation suite of three repositories for silicon processing
 and devices.
 
@@ -241,7 +241,8 @@ package uses them at those temperatures alone.
 the values of AM82 Table I (phosphorus, 1000 °C). (b) Mean diffusivity ratio of P and B at 1000 °C with
 `massoud_1985`, and of As at 1090 °C and Sb at 1100 °C with `icf_massoud`, since `massoud_1985` refuses above
 1000 °C; circles are the measured ratios of AM82 Table I, and antimony is the one dopant retarded (ratio below 1).
-The model uses AM82 eqs 5a, 14, 15 and 17 with f_I set `am82`. [PDF](docs/figures/pdf/fig12_oxidation_enhanced_diffusion.pdf)
+The model uses AM82 eqs 5a, 14, 15 and 17 with f_I set `am82`. Its injection coefficient comes from the same
+experiments as the circles, so the agreement is a consistency check, not an independent validation. [PDF](docs/figures/pdf/fig12_oxidation_enhanced_diffusion.pdf)
 
 ## Refusals and limits
 
@@ -291,7 +292,7 @@ report is the same either way. The three HDF5 tests skip when h5py is missing.
 
 ## Checked numbers, units and uncertainty
 
-Every constant the model uses has a record saying where it was printed: the paper or book, the page, the table cell,
+Each constant is meant to have a record saying where it was printed: the paper or book, the page, the table cell,
 the text exactly as printed and its units. `python scripts/check_provenance.py --list` rebuilds each chain from that
 text to the value the code uses, converting units with pint, and lists every number that is untraced, mismatched,
 unverified or disputed. The test suite fails if a new problem appears.
