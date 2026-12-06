@@ -1,6 +1,6 @@
 # Provenance
 
-Traces every constant and equation in the package `src/oxidation_kinetics/` (v1: `deal_grove_oxidation.py`; module map in specs/O1) to its
+Records the sources of the constants and equations in the package `src/oxidation_kinetics/` (v1: `deal_grove_oxidation.py`; module map in specs/O1) to its
 source. Where the model needs a value that no source supplies, that is said
 here and no code uses it.
 
