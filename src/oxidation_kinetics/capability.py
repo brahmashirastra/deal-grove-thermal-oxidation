@@ -107,7 +107,7 @@ def monte_carlo(n, soak_min, temp_c, environment, orientation="100",
     # without widening the distribution: Cp is untouched, Cpk falls.
     T = rng.normal(temp_c + variation.bias_temp_c,
                    variation.sigma_temp_c, n)
-    t = rng.normal(soak_min, variation.sigma_time_min, n)
+    t = np.clip(rng.normal(soak_min, variation.sigma_time_min, n), 0.0, None)
     P = pressure_atm * rng.normal(1.0, variation.sigma_pressure_frac, n)
     # Native oxide can't be negative, clip at 0. Convert angstrom to um.
     xi = np.clip(rng.normal(variation.native_mean_a,
@@ -149,14 +149,19 @@ def presoak_oxide_um(soak_temp_c, segments=None, orientation="100",
         if s.ambient.lower() == "wet":
             break
         lead.append(s)
+    if not lead:  # wet-only recipe: nothing grows before the soak
+        return lambda temp_c: np.full_like(np.asarray(temp_c, dtype=float), x_init_um)
 
+    # Only end points that sit at the temperature the lead-in finishes on follow the sampled soak temperature;
+    # earlier ramps and holds keep their own temperatures.
+    ref = lead[-1].temp_end_c
     lo, hi = float(soak_temp_c) - 8.0, float(soak_temp_c) + 8.0
     grid = np.linspace(lo, hi, n_temp)
     vals = np.empty_like(grid)
     for i, T in enumerate(grid):
         rebuilt = [Segment(s.name, s.duration_min,
-                           s.temp_start_c,
-                           T if s.temp_end_c != s.temp_start_c else s.temp_end_c,
+                           T if s.temp_start_c == ref else s.temp_start_c,
+                           T if s.temp_end_c == ref else s.temp_end_c,
                            s.ambient) for s in lead]
         vals[i] = simulate_recipe(rebuilt, orientation=orientation,
                                   pressure_atm=pressure_atm,
@@ -186,6 +191,8 @@ def presoak_ramp_sensitivity_um_per_min(soak_temp_c, segments=None,
         if s.ambient.lower() == "wet":
             break
         lead.append(s)
+    if not lead:
+        return 0.0
     ramp_i = max(range(len(lead)), key=lambda i: lead[i].duration_min
                  if lead[i].ambient.lower() != "inert" else -1.0)
 
@@ -232,7 +239,7 @@ def recipe_monte_carlo(n, soak_min, temp_c, orientation="100",
     rng = _generator(rng, seed)
     T = rng.normal(temp_c + variation.bias_temp_c,
                    variation.sigma_temp_c, n)
-    t = rng.normal(soak_min, variation.sigma_time_min, n)
+    t = np.clip(rng.normal(soak_min, variation.sigma_time_min, n), 0.0, None)
     P = pressure_atm * rng.normal(1.0, variation.sigma_pressure_frac, n)
     native = np.clip(rng.normal(variation.native_mean_a,
                                 variation.native_sigma_a, n),
@@ -273,6 +280,8 @@ def recipe_monte_carlo_from_file(n, recipe, variation: VariationModel = Variatio
     if cond["initial_oxide_um"] != 0.0:
         raise RefusalError("recipe Monte Carlo starts from native oxide (VariationModel); initial_oxide_um must be 0")
     soak = segs[wet[0]]
+    if wet[0] > 0 and segs[wet[0] - 1].temp_end_c != soak.temp_start_c:
+        raise RefusalError("recipe Monte Carlo needs the step before the wet soak to end at the soak temperature")
     return recipe_monte_carlo(n, soak.duration_min, soak.temp_start_c, orientation=cond["orientation"],
                               pressure_atm=cond["pressure_atm"], variation=variation, seed=seed, segments=segs,
                               rng=rng, thin_set=sets["oxidation.thin"], dg_dry=sets["oxidation.dg.dry"],
