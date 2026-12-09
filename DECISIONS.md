@@ -263,3 +263,9 @@ Options: Fig. 5 start: A keep 20 A (outside the print); B 12.5 A with the printe
 Chosen: B and B. Fig. 5 points must lie within the model band over 10-15 A widened by the T5 4 % and the +/-5 A reading uncertainty in quadrature; the comparison is labelled a consistency check, since Massoud fitted his B, B/A on these runs. Deal-Grove sets refuse outside 700-1200 C; wet 700-900 C stays the flagged extrapolation (C-04). Time must be positive and the start thickness non-negative.
 Consequence: AM82 boron is no longer skipped in test_am82_table_i_supersaturation (worst icf_massoud error 13.1 %, inside rel 0.15); new test_inputs_outside_the_sources_are_refused; figures report Fig. 5 block regenerated (start 12.5 A; massoud_1985 worst -7.8 % at 800 C, 100 min, within the widened band); fig05 and fig12 redrawn.
 Register: C-01, C-43 (proposed updates in the R1 report). Si consumed fraction (0.44 vs 0.455) and the wet ICF/PDG gap (C-03) are left as documented disputes, not changed here.
+
+## D-28 oxidation: Monte Carlo parameter sets, input refusals, acceptance and defaults
+Context: a re-check on 2026-12-08 found that `monte_carlo`, `recipe_monte_carlo` and `sensitivity_tornado` ignored the recipe's parameter sets (wet `pdg2000_h2o` example: recipe 703.7 nm, zero-variation Monte Carlo 740.6 nm).
+Chosen: pass the set names through; add `recipe_monte_carlo_from_file`; refuse recipes the closed-form soak cannot describe; refuse negative time and thickness and non-positive pressure. Defaults stay `icf` for wet growth and 0.44 for the silicon consumed fraction.
+Decided by: the assistant under the maintainer's delegation, 2026-12-08; the maintainer chose the two defaults. Acceptance of specs O1-O8 stays delegated; the maintainer has not reviewed them row by row.
+Consequence: results with `icf` sets are unchanged. New tests in `tests/test_capability_sets.py`.

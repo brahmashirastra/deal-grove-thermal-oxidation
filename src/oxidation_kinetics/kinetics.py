@@ -64,6 +64,12 @@ DRY_PRESSURE_EXPONENT = paramdata.load("oxidation_dg")["pressure"]["dry_BA_expon
 SI_CONSUMED_FRACTION = 0.44
 
 
+def _refuse_negative(name, value):
+    """Time and thickness cannot be negative; NaN is refused too (gap OX-04)."""
+    if not np.all(np.asarray(value, dtype=float) >= 0.0):
+        raise RefusalError(f"{name} must be >= 0, got {value}")
+
+
 def silicon_consumed_um(x_oxide_um):
     """
     Silicon eaten to grow a given oxide, um, and where the original surface
@@ -77,6 +83,7 @@ def silicon_consumed_um(x_oxide_um):
     Returns (silicon consumed, oxide above the original surface).
     """
     x = np.asarray(x_oxide_um, dtype=float)
+    _refuse_negative("oxide thickness", x)
     return x * SI_CONSUMED_FRACTION, x * (1.0 - SI_CONSUMED_FRACTION)
 
 # Thin-oxide (Massoud) enhancement, dry O2 only.
@@ -191,6 +198,8 @@ def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_
     # by Henry's Law. The dry linear rate constant is empirically sublinear with pressure,
     # so a power-law exponent between 0.7 and 0.8 is applied.
     P = np.asarray(pressure_atm, dtype=float)
+    if not np.all(P > 0.0):
+        raise RefusalError(f"pressure must be > 0 atm, got {pressure_atm}")
     B = B * P
     if env == "dry":
         BA = BA * P ** DRY_PRESSURE_EXPONENT
@@ -262,6 +271,8 @@ def dg_thickness_analytic(t_min, B, A, x_init_um=0.0):
     oxide thickness x_init onto the time axis so x(0)=x_init.
     The solution is vectorized over t_min and the rate constants.
     """
+    _refuse_negative("time", t_min)
+    _refuse_negative("initial oxide", x_init_um)
     # tau is the time it would take to grow x_init from a bare Si surface,
     # solved from the implicit equation when x=x_init and t=0.
     tau = (x_init_um ** 2 + A * x_init_um) / B
@@ -278,6 +289,7 @@ def dg_time_for_thickness(x_target_um, B, A, x_init_um=0.0):
     Fabs need to know how long to oxidize to a target thickness. The implicit equation
     x^2 + A*x = B*(t + tau) is linear in t, so t follows explicitly.
     """
+    _refuse_negative("initial oxide", x_init_um)
     if np.any(np.asarray(x_target_um) < x_init_um):
         raise ValueError("x_target cannot be below initial oxide thickness.")
     tau = (x_init_um ** 2 + A * x_init_um) / B

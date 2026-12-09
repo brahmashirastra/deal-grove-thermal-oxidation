@@ -154,10 +154,11 @@ The isothermal functions also offer the 1987 time form (`thin_form="time_1987"`,
 
 ![Thin oxide against Massoud 1987 Fig. 5](docs/figures/fig05_thin_oxide_massoud.png)
 
-**Figure 5.** Dry growth on (100) silicon at 1 atm from a 20 Å start at (a) 800, (b) 900 and (c) 1000 °C, for the
+**Figure 5.** Dry growth on (100) silicon at 1 atm from a 12.5 Å native oxide at (a) 800, (b) 900 and (c) 1000 °C, for the
 thin sets `none`, `icf_massoud`, `massoud_1985` and `massoud_1985_fit` (C2 form) and for the 1987 time form. The
-circles are points read by eye from Massoud and Plummer 1987 Fig. 5 (±5 Å). `massoud_1985` stays within 3.2 % of
-every point, and Deal-Grove alone (`none`) falls well below them. [PDF](docs/figures/pdf/fig05_thin_oxide_massoud.pdf)
+circles are points read by eye from Massoud and Plummer 1987 Fig. 5 (±5 Å). From 12.5 Å, the middle of the printed
+10-15 Å range, `massoud_1985` is within 7.9 % of every point (worst at 800 °C). Massoud fitted that set to these
+runs, so this is a consistency check, not a validation. Deal-Grove alone (`none`) falls well below them. [PDF](docs/figures/pdf/fig05_thin_oxide_massoud.pdf)
 
 ![The thin-regime term fading](docs/figures/demo_massoud_switch.gif)
 

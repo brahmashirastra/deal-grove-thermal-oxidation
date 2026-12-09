@@ -8,6 +8,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 from .constants import C_TO_K, K_B
+from .errors import RefusalError
 from .kinetics import *  # noqa: F401,F403
 from .thin import *  # noqa: F401,F403
 from .thin import dry_dg_set_for, massoud_delta_rate, resolve_thin
@@ -44,6 +45,13 @@ def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0
     O3/O4: `dg_dry`, `dg_wet` name the Deal-Grove sets and `thin_set` the thin-regime set (default: the v1 meaning
     of `use_massoud`, i.e. `icf_massoud` or `none`). A massoud_1985* thin set supplies the dry B, B/A too.
     """
+    if not x_init_um >= 0.0:
+        raise RefusalError(f"initial oxide must be >= 0, got {x_init_um}")
+    if not pressure_atm > 0.0:
+        raise RefusalError(f"pressure must be > 0 atm, got {pressure_atm}")
+    bad = [s.name for s in segments if not s.duration_min > 0.0]
+    if bad:
+        raise RefusalError(f"segment duration must be > 0 min: {', '.join(bad)}")
     thin_name = resolve_thin(thin_set, use_massoud)
     dry_set = dry_dg_set_for(thin_name, dg_dry)
     # Initialize arrays to hold the time, thickness, temperature, and segment boundaries.

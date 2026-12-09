@@ -48,7 +48,9 @@ as a variance budget. The vectorised recipe sampler tracks the fully integrated 
 model reproduces AM82 Table I within 13 percent with the thin term (`icf_massoud`) and within 40 percent without it. The injection coefficient comes from the same paper and experiments as Table I, so this agreement is a consistency check, not an independent validation.
 
 The thin-regime benchmark compares `massoud_1985` with points read by eye from Massoud and Plummer 1987 Fig. 5 (±5 Å
-reading). The model is within 4 percent at every point, with the worst case 3.2 percent at 900 °C (figure report).
+reading). Each point lies within the model band over the printed 10-15 Å native oxide, widened by 4 percent and the
+reading error. From 12.5 Å the worst point is off by 7.8 percent, at 800 °C. Massoud fitted this set to the same
+runs, so it is a consistency check, not a validation.
 
 ## Scope
 
