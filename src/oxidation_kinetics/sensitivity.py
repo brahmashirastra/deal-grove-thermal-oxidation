@@ -11,7 +11,8 @@ from .thin import *  # noqa: F401,F403
 
 def sensitivity_tornado(soak_min, temp_c, environment, orientation="100",
                         pressure_atm=1.0,
-                        variation: VariationModel = VariationModel(), segments=None):
+                        variation: VariationModel = VariationModel(), segments=None,
+                        thin_set=None, dg_dry="icf", dg_wet="icf"):
     """Delta thickness (angstrom) for a +1-sigma move of each input.
 
     Unlike the Monte Carlo, this moves one input by its 1-sigma while holding
@@ -20,7 +21,8 @@ def sensitivity_tornado(soak_min, temp_c, environment, orientation="100",
     """
     # Helper: thickness for a given set of input values.
     def x_of(T, t, P, xi_a):
-        B, _, A = rate_constants(T, environment, orientation, P)
+        B, _, A = rate_constants(T, environment, orientation, P,
+                                 dg_set=dg_wet if environment.lower() == "wet" else dg_dry)
         return dg_thickness_analytic(t, B, A, x_init_um=xi_a * A_TO_UM)
 
     # Baseline thickness with every input at its nominal value.
@@ -44,7 +46,8 @@ def sensitivity_tornado(soak_min, temp_c, environment, orientation="100",
         f"Ramp duration +{variation.sigma_ramp_min:g} min":
             x_of(temp_c, soak_min, pressure_atm,
                  variation.native_mean_a
-                 + presoak_ramp_sensitivity_um_per_min(temp_c, segments=segments)
+                 + presoak_ramp_sensitivity_um_per_min(temp_c, segments=segments, thin_set=thin_set,
+                                                     dg_dry=dg_dry, dg_wet=dg_wet)
                  * variation.sigma_ramp_min / A_TO_UM) - x0,
     }
     # Return baseline and the deltas converted um to angstrom for readability.

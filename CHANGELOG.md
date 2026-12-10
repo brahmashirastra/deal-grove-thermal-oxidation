@@ -8,6 +8,9 @@ All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; 2.0.0 is
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). D-25.
 
 ### Fixed
+- The Monte Carlo and tornado now use the named parameter sets; before, they always ran `icf` whatever the recipe chose. New `recipe_monte_carlo_from_file` reads sets, orientation and pressure from the recipe. D-28.
+- Negative time or thickness and non-positive pressure are refused in the direct functions too. D-28.
+- README Fig. 5 text now matches the 12.5 A start of the figure (worst point 7.8 %, not 3.2 %).
 - AM82 Table I: third boron time is 15 min (was 20); arsenic 60-min supersaturation is 3.36 (was 3.16). D-27.
 
 ### Changed
