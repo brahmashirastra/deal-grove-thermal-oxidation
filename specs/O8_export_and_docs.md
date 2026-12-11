@@ -15,7 +15,7 @@ Write the suite integration files: `structure.h5` with its `structure.json` side
 - `write_structure(result, path)`, `write_thermal_history(result, path)` in `io.py`. Only `adapters.py` converts to cm, s, K.
 - `structure.h5`: root attrs `schema_version`, `producer`, `sidecar_sha256`, `dimension`; `/mesh/x` (um), `/fields/<species>`, `/fields/net_doping` (cm^-3, `activation = "assumed_full"`), `/layers/oxide_thickness` (um), `/layers/x_original_surface` (um), optional `/fields/interstitial_supersaturation`.
 - Sidecar: keys as in the ch01 example (`schema_version`, `kind`, `producer`, `recipe` with sha256, `constants`, `parameter_sets` with source/locator/status, `units`, `fields`, `warnings`, `checks`).
-- `thermal_history.json`: arrays `t_min`, `T_C`, `x_oxide_um`; `oed_supersaturation` = {`value`, `temperature_C`, `method`} or null with a reason when T is not 1000, 1090 or 1100 C.
+- `thermal_history.json`: arrays `t_min`, `T_C`, `x_oxide_um`; `oed_supersaturation` = {`quantity`, `value`, `temperature_C`, `method`, `step`, `f_I_set`, `K_set`, `si_consumed_fraction`, `source`} or null with a reason when T is not 1000, 1090 or 1100 C.
 - Version rule: MAJOR.MINOR; the reader refuses another MAJOR, a higher MINOR, or a different `units` entry.
 - No imports from other suite repos (C-22); coupling is the files only.
 

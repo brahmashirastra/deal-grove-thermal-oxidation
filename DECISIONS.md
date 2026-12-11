@@ -269,3 +269,10 @@ Context: a re-check on 2026-12-08 found that `monte_carlo`, `recipe_monte_carlo`
 Chosen: pass the set names through; add `recipe_monte_carlo_from_file`; refuse recipes the closed-form soak cannot describe; refuse negative time and thickness and non-positive pressure. Defaults stay `icf` for wet growth and 0.44 for the silicon consumed fraction.
 Decided by: the assistant under the maintainer's delegation, 2026-12-08; the maintainer chose the two defaults. Acceptance of specs O1-O8 stays delegated; the maintainer has not reviewed them row by row.
 Consequence: results with `icf` sets are unchanged. New tests in `tests/test_capability_sets.py`.
+
+## D-29 oxidation: the OED record states its convention; impossible doping is refused; README scope
+Context: tcad-plan DONE.md D10-D12. The exported supersaturation did not say which f_I and K sets made it, a substrate doping of 1e30 cm^-3 was accepted, and the README had no Scope section.
+Options: doping A refuse or warn above a level where growth is enhanced (no sourced level); B refuse only at or above the silicon atom density.
+Chosen: B. The record adds `quantity`, `f_I_set` `am82`, `K_set` `am82_eq5a` and `si_consumed_fraction`; fields are added only, so the thermal-history schema stays 1.0. A warning level for doping-enhanced oxidation stays open.
+Consequence: `tests/test_io_thermal_history.py`; README Scope section; implant D-40 refuses this record.
+Register: C-49 (open).

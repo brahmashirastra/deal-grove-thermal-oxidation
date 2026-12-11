@@ -179,7 +179,8 @@ def _oed_block(result: dict):
     rate = np.maximum(np.gradient(xx, tt), 0.0)
     T = float(s["temp_start_c"])
     value = 1.0 + KI_OVER_CI_STAR[T] * float(np.trapezoid(rate ** GROWTH_RATE_EXPONENT, tt)) / (tt[-1] - tt[0])
-    return {"value": float(value), "temperature_C": T, "method": OED_METHOD, "step": s["name"],
+    return {"quantity": "C_I/C_I*", "value": float(value), "temperature_C": T, "method": OED_METHOD, "step": s["name"],
+            "f_I_set": "am82", "K_set": "am82_eq5a", "si_consumed_fraction": SI_CONSUMED_FRACTION,
             "source": "antoniadis1982 eqs 5a, 15"}, None
 
 

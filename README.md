@@ -245,6 +245,15 @@ the values of AM82 Table I (phosphorus, 1000 °C). (b) Mean diffusivity ratio of
 The model uses AM82 eqs 5a, 14, 15 and 17 with f_I set `am82`. Its injection coefficient comes from the same
 experiments as the circles, so the agreement is a consistency check, not an independent validation. [PDF](docs/figures/pdf/fig12_oxidation_enhanced_diffusion.pdf)
 
+## Scope
+
+In scope: one-dimensional oxide growth on silicon in dry O2 or steam (Deal-Grove, with the Massoud thin-oxide sets),
+furnace recipes, Monte Carlo spread and process capability, and oxidation-enhanced diffusion at the AM82
+temperatures. None of these regimes has an independent measured validation yet; see [LIMITATIONS.md](LIMITATIONS.md).
+
+Out of scope: chlorine ambients, doping-enhanced oxidation (a substrate doping is accepted but does not change the
+growth), two-dimensional and stress effects including LOCOS, deposited oxides, and oxide or interface charge.
+
 ## Refusals and limits
 
 - Massoud sets outside 800 to 1000 °C, away from 1 atm, or on an orientation without data: `RefusalError`.
@@ -256,8 +265,7 @@ experiments as the circles, so the agreement is a consistency check, not an inde
 - A Cpk without a scenario label.
 - Unknown set names, units that differ from the engine's, and recipe versions the schema cannot read.
 - Wet oxidation below 900 °C runs with a warning (`ExtrapolationWarning`), and the figures shade it.
-- The package does not model the effect of substrate doping on growth, chlorine, LOCOS, deposited oxides or oxide
-  charge.
+- A substrate concentration at or above the silicon atom density, 5e22 cm^-3.
 
 ## Repository layout
 

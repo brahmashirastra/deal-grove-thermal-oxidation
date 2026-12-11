@@ -4,6 +4,9 @@ All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; 2.0.0 is
 
 ## [Unreleased]
 
+### Changed
+- The exported OED supersaturation states its f_I set, K set and Si-consumption basis. A substrate concentration at or above 5e22 cm^-3 is refused. README has a Scope section. D-29.
+
 ### Added
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). D-25.
 

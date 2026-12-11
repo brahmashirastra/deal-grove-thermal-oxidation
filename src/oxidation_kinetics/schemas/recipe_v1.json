@@ -34,7 +34,7 @@
           "required": ["species", "concentration_cm3"],
           "properties": {
             "species": {"enum": ["boron", "phosphorus", "arsenic", "antimony"]},
-            "concentration_cm3": {"type": "number", "exclusiveMinimum": 0}
+            "concentration_cm3": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 5.0e22}
           }
         }
       }
