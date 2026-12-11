@@ -31,7 +31,7 @@ wet:
     source: plummer2023icf Table 6-1 (PDF p.264), H2O
     registry: ox.icf.wet.B_pre, ox.icf.wet.B_Ea, ox.icf.wet.BA_pre, ox.icf.wet.BA_Ea (VR#1)
     status: verified in print
-    valid_min_c: 900.0      # ICF ch 6 text: the wet table is an extrapolation below about 900 C (second-hand, C-04)
+    valid_min_c: 900.0      # ICF PDF p.265: slope break for wet oxidation below around 900 C (C-04)
   pdg2000_h2o:
     B0: 3.86e2
     EaB: 0.78

@@ -533,10 +533,11 @@ records:
 - site: data/oxidation_dg.yaml#/wet/icf/valid_min_c
   quantity: lower temperature bound of the ICF wet set
   code_units: degC
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
-    locator: 'ch 6 text: wet table is an extrapolation below about 900 C (page not recorded)'
+    page_pdf: 265
+    locator: 'ch 6 text, book p.253: a slight "break" in the slope of B and B/A for wet oxidation below around 900 C'
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
       Press (2023)'
     doi: 10.1017/9781009303606
@@ -544,10 +545,15 @@ records:
   printed:
     text: '900'
     units: degC
-    transcribed_from: data/oxidation_dg.yaml comment (second-hand, C-04); not read on a page
+    transcribed_from: plummer2023icf PDF p.265, page image read 2026-12-11
+  verified_by:
+    ref: plummer2023icf p265
+    method: page image read in the 2026-12-11 provenance round
   conflicts:
   - C-04
-  uncertainty: *id002
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.265: "around 900 C", no numeric uncertainty'
 - site: data/oxidation_dg.yaml#/orientation/ratio_111_over_100
   quantity: (B/A)111 / (B/A)100
   code_units: '1'
@@ -1822,10 +1828,11 @@ records:
 - site: data/oed.yaml#/am82/tau_V_s/values
   quantity: AM82 vacancy lifetime tau_V
   code_units: s
-  status: second-hand
+  status: verified in print
   source:
     key: antoniadis1982
-    locator: Table III p.6793 as quoted in Vol I ch02 tab:ox:oed; not in the registry
+    page_pdf: 7
+    locator: Table III, column tau_V = 1/K C_I* (sec); 1000 C row is the same 9.0e3 for P and B
     citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
       An Insight into Point Defect Kinetics", Journal of Applied Physics 53, 6788-6796 (1982)'
     doi: 10.1063/1.330067
@@ -1835,8 +1842,13 @@ records:
       '1090.0': 3.0e3
       '1100.0': 2.0e3
     units: s
-    transcribed_from: data/oed.yaml (second-hand)
-  uncertainty: *id002
+    transcribed_from: antoniadis1982 PDF p.7 Table III, page image read 2026-12-11
+  verified_by:
+    ref: antoniadis1982 p7
+    method: page image read in the 2026-12-11 provenance round
+  uncertainty:
+    status: not_stated
+    checked: 'antoniadis1982 PDF p.7 Table III: values printed without uncertainty'
 - site: data/oed.yaml#/icf/f_I/values/boron
   quantity: ICF Table 7.4 f_I boron
   code_units: '1'
@@ -2112,20 +2124,20 @@ records:
   quantity: export net doping tolerance (Vol I ch01 invariant 3)
   code_units: '1'
   status: design choice
-  decision: null
+  decision: D-16
   uncertainty:
     status: design choice
-  notes: no DECISIONS.md entry names it yet
+  notes: 'D-16 names it: "net_doping: relative 1e-12 (ch01)"; Vol I ch01 sec. invariants item 3 states relative 10^-12 (spec)'
 - site: recipe_io.py#DEFAULT_CONDITIONS
   quantity: 'recipe defaults: pressure 1 atm, no initial oxide'
   code_units:
     /pressure_atm: atm
     /initial_oxide_um: um
   status: design choice
-  decision: null
+  decision: D-30
   uncertainty:
     status: design choice
-  notes: no DECISIONS.md entry names these defaults yet
+  notes: D-30 records these defaults; the values equal the Vol I ch01 example recipe conditions
 - site: kinetics.py#DG_RANGE_C
   quantity: temperature range the Deal-Grove sets may be used over
   code_units: degC
@@ -2153,23 +2165,31 @@ records:
 - site: kinetics.py#SI_CONSUMED_FRACTION
   quantity: silicon consumed per unit oxide grown
   code_units: '1'
-  status: second-hand
+  status: own calculation
+  formula: N1_O2 / N_Si
+  inputs:
+    N1_O2: 2.2e+22
+    N_Si: 5.0e+22
+  input_sources:
+    N1_O2: 'plummer2023icf PDF p.262 (book p.250): "For O2 oxidation N1 = 2.2 x 10^22 cm^-3"; page image read 2026-12-11'
+    N_Si: 'plummer2023icf PDF p.613 (Appendix A.5): "Atomic density 5 x 10^22 cm^-3"; page image read 2026-12-11'
   source:
     key: plummer2023icf
-    locator: ch 6 text (2.2x volume expansion) and Fig. 6.4 (44 %), page not recorded
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
       Press (2023)'
     doi: 10.1017/9781009303606
     isbn: 978-1-009-30358-3
-  printed:
-    text: '0.44'
-    units: '1'
-    transcribed_from: kinetics.py comment N(SiO2)/N(Si) = 2.2e22/5.0e22; not read on a page
+  notes: 'The book never prints 0.44. Fig. 6.4 (PDF p.258) draws 1 unit of silicon becoming 1 below plus 1.2 above the original
+    surface (2.2 total, text p.257), i.e. 1/2.2 = 0.4545; the 0.44 follows from the two rounded densities above. Default 0.44 chosen
+    by the maintainer, C-51 settled 2026-12-08; 0.455 kept in DISPUTES.md.'
+  conflicts:
+  - C-51
   dispute:
-    register: proposed (A1 audit 2026-12-03)
-    note: 0.44 vs 1/2.2 = 0.4545 from the same chapter's 2.2x expansion; the implant repo keeps its own copy; research thread
-      confirming
-  uncertainty: *id002
+    register: C-51 (default 0.44 settled by the maintainer 2026-12-08; listed in DISPUTES.md)
+    note: 0.44 from the rounded densities vs 1/2.2 = 0.4545 from the same book's Fig. 6.4; kept failing on purpose
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.262 and p.613: both densities printed without uncertainty'
 - site: kinetics.py#BORON/D0_cm2_s
   quantity: boron intrinsic D0 (ICF Table 7.2)
   code_units: cm**2/s

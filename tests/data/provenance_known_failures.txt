@@ -1,10 +1,6 @@
 # Known provenance failures (ratchet, decision D-25). One line per failure: CATEGORY site.
 # The test fails on any failure not listed here and on any listed line that now passes (delete it then).
-BROKEN io.py#NET_DOPING_RTOL
-BROKEN recipe_io.py#DEFAULT_CONDITIONS
 DISPUTED kinetics.py#SI_CONSUMED_FRACTION
-INCOMPLETE data/oxidation_dg.yaml#/wet/icf/valid_min_c
-INCOMPLETE kinetics.py#SI_CONSUMED_FRACTION
 UNCERTAINTY constants.py#MODES/book_examples/k_B
 UNCERTAINTY constants.py#MODES/exact/k_B
 UNCERTAINTY data/massoud.yaml#/fit_1985/100/gt1000/B0
@@ -46,7 +42,6 @@ UNCERTAINTY data/oed.yaml#/am82/f_I/values/antimony
 UNCERTAINTY data/oed.yaml#/am82/f_I/values/arsenic
 UNCERTAINTY data/oed.yaml#/am82/f_I/values/boron
 UNCERTAINTY data/oed.yaml#/am82/f_I/values/phosphorus
-UNCERTAINTY data/oed.yaml#/am82/tau_V_s/values
 UNCERTAINTY data/oed.yaml#/icf/f_I/values/antimony
 UNCERTAINTY data/oed.yaml#/icf/f_I/values/arsenic
 UNCERTAINTY data/oed.yaml#/icf/f_I/values/boron
@@ -56,7 +51,6 @@ UNCERTAINTY data/oxidation_dg.yaml#/dry/pdg2000/BA0
 UNCERTAINTY data/oxidation_dg.yaml#/dry/pdg2000/EaB
 UNCERTAINTY data/oxidation_dg.yaml#/dry/pdg2000/EaBA
 UNCERTAINTY data/oxidation_dg.yaml#/orientation/ratio_111_over_110
-UNCERTAINTY data/oxidation_dg.yaml#/wet/icf/valid_min_c
 UNCERTAINTY data/oxidation_dg.yaml#/wet/pdg2000_h2o/B0
 UNCERTAINTY data/oxidation_dg.yaml#/wet/pdg2000_h2o/BA0
 UNCERTAINTY data/oxidation_dg.yaml#/wet/pdg2000_h2o/EaB
@@ -67,7 +61,3 @@ UNCERTAINTY data/oxidation_dg.yaml#/wet/pdg2000_wet_o2/EaB
 UNCERTAINTY data/oxidation_dg.yaml#/wet/pdg2000_wet_o2/EaBA
 UNCERTAINTY kinetics.py#BORON/D0_cm2_s
 UNCERTAINTY kinetics.py#BORON/Ea_eV
-UNCERTAINTY kinetics.py#SI_CONSUMED_FRACTION
-UNVERIFIED data/oed.yaml#/am82/tau_V_s/values
-UNVERIFIED data/oxidation_dg.yaml#/wet/icf/valid_min_c
-UNVERIFIED kinetics.py#SI_CONSUMED_FRACTION

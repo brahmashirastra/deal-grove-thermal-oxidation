@@ -276,3 +276,9 @@ Options: doping A refuse or warn above a level where growth is enhanced (no sour
 Chosen: B. The record adds `quantity`, `f_I_set` `am82`, `K_set` `am82_eq5a` and `si_consumed_fraction`; fields are added only, so the thermal-history schema stays 1.0. A warning level for doping-enhanced oxidation stays open.
 Consequence: `tests/test_io_thermal_history.py`; README Scope section; implant D-40 refuses this record.
 Register: C-49 (open).
+
+## D-30 oxidation: recipe condition defaults recorded
+Context: the provenance check (R1) found `recipe_io.py#DEFAULT_CONDITIONS` marked as a design choice with no entry naming it. Vol I ch01 leaves `conditions` repository-specific (tab:suite:envelope); its example recipe uses orientation "100", pressure_atm 1.0, initial_oxide_um 0.0.
+Chosen: record the existing defaults as they are: a recipe that omits a condition runs on (100) silicon at 1 atm with no initial oxide. 1 atm is the pressure the Massoud and ICF sets were measured at (C-23); (100) is the orientation every benchmark in O3-O5 uses. No behaviour changes.
+Decided by: the assistant under the maintainer's delegation (spec acceptance O1-O8), 2026-12-11.
+Consequence: provenance record points here; no code or test change.

@@ -56,11 +56,11 @@ ORIENTATION_FACTOR = {"111": 1.0, "110": 1.0 / _OR["ratio_111_over_110"], "100":
 # empirically sublinear. Lie, Razouk and Deal (1982) measured about 0.7.
 DRY_PRESSURE_EXPONENT = paramdata.load("oxidation_dg")["pressure"]["dry_BA_exponent"]   # D-7
 
-# Si consumed per unit oxide grown: N(SiO2)/N(Si) = 2.2e22/5.0e22 = 0.44.
-# ICF chapter 6 states the same thing as a 2.2 times volume expansion of the
-# oxide over the silicon it consumes, and figure 6.4 draws it: 44 percent of
-# the final oxide lies below the original silicon surface and 56 percent
-# above. Consumed by silicon_consumed_um and reported per recipe.
+# Si consumed per unit oxide grown: N1(O2)/N(Si) = 2.2e22/5.0e22 = 0.44, both
+# densities as ICF prints them (PDF p.262 and Appendix A.5, p.613). ICF's 2.2x
+# expansion (text p.257, Fig. 6.4 on p.258: 1 unit below, 1.2 above) gives
+# 1/2.2 = 0.4545 instead; the book never prints 0.44. The maintainer chose
+# 0.44 (C-51, D-28). Consumed by silicon_consumed_um and reported per recipe.
 SI_CONSUMED_FRACTION = 0.44
 
 
