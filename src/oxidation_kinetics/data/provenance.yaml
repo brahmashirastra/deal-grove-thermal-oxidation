@@ -237,7 +237,9 @@ records:
   - path: paramdata:dg_set(dry,pdg2000)/B0
     units: um**2/min
   uncertainty: &id002
-    status: not_read
+    status: not_stated
+    checked: 'plummer2000vlsi PDF p.300 (Table 6.2, printed p.287) page image read 2026-12-11: C and E values printed with
+      no uncertainty'
   source:
     key: plummer2000vlsi
     citation: 'Plummer, James D.; Deal, Michael D.; Griffin, Peter B., Silicon VLSI Technology: Fundamentals, Practice and
@@ -579,7 +581,10 @@ records:
   quantity: (B/A)111 / (B/A)110
   code_units: '1'
   registry: ox.icf.orient.111_over_110
-  uncertainty: *id002
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.269 (eq 6.20, printed p.257) page image read 2026-12-11: ratios 1.4 and 1.68 printed with
+      no uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -763,7 +768,12 @@ records:
   quantity: Massoud 1985 Arrhenius fit (100) lt1000 B0
   code_units: angstrom**2/min
   registry: ox.massoud.fit.100.lt1000C.B_pre
-  uncertainty: *id002
+  uncertainty: &id004
+    status: not_stated
+    checked: 'massoud1985a_kinetics PDF p.8 (printed p.1751) page image read 2026-12-11: the B and B/A fit expressions are
+      printed with no uncertainty. The +/-0.22 eV on the same page belongs to a separate 2.75 eV high-temperature slope read
+      from Fig. 9, and the +/-20 % is the error margin of the 1100 and 1200 C data points, so neither is the uncertainty of
+      these parameters'
   source:
     key: massoud1985a_kinetics
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
@@ -783,7 +793,7 @@ records:
   quantity: Massoud 1985 Arrhenius fit (100) lt1000 EaB
   code_units: eV
   registry: ox.massoud.fit.100.lt1000C.B_Ea
-  uncertainty: *id002
+  uncertainty: *id004
   source:
     key: massoud1985a_kinetics
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
@@ -803,7 +813,7 @@ records:
   quantity: Massoud 1985 Arrhenius fit (100) lt1000 BA0
   code_units: angstrom/min
   registry: ox.massoud.fit.100.lt1000C.BA_pre
-  uncertainty: *id002
+  uncertainty: *id004
   source:
     key: massoud1985a_kinetics
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
@@ -823,7 +833,7 @@ records:
   quantity: Massoud 1985 Arrhenius fit (100) lt1000 EaBA
   code_units: eV
   registry: ox.massoud.fit.100.lt1000C.BA_Ea
-  uncertainty: *id002
+  uncertainty: *id004
   source:
     key: massoud1985a_kinetics
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
@@ -843,7 +853,7 @@ records:
   quantity: Massoud 1985 Arrhenius fit (100) gt1000 B0
   code_units: angstrom**2/min
   registry: ox.massoud.fit.100.gt1000C.B_pre
-  uncertainty: *id002
+  uncertainty: *id004
   source:
     key: massoud1985a_kinetics
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
@@ -863,7 +873,7 @@ records:
   quantity: Massoud 1985 Arrhenius fit (100) gt1000 EaB
   code_units: eV
   registry: ox.massoud.fit.100.gt1000C.B_Ea
-  uncertainty: *id002
+  uncertainty: *id004
   source:
     key: massoud1985a_kinetics
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
@@ -883,7 +893,7 @@ records:
   quantity: Massoud 1985 Arrhenius fit (100) gt1000 BA0
   code_units: angstrom/min
   registry: ox.massoud.fit.100.gt1000C.BA_pre
-  uncertainty: *id002
+  uncertainty: *id004
   source:
     key: massoud1985a_kinetics
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
@@ -903,7 +913,7 @@ records:
   quantity: Massoud 1985 Arrhenius fit (100) gt1000 EaBA
   code_units: eV
   registry: ox.massoud.fit.100.gt1000C.BA_Ea
-  uncertainty: *id002
+  uncertainty: *id004
   source:
     key: massoud1985a_kinetics
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Accurate
@@ -927,7 +937,7 @@ records:
     text: 6.57 × 10^10
     units: angstrom/min
     transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: &id004
+  uncertainty: &id005
     status: not_stated
     checked: 'massoud1985b_part1 PDF p.5 (Table I, printed p.2689): no uncertainty printed with the value'
   source:
@@ -950,7 +960,7 @@ records:
     text: '2.37'
     units: eV
     transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: *id004
+  uncertainty: *id005
   source:
     key: massoud1985b_part1
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
@@ -970,7 +980,10 @@ records:
   runtime:
   - path: kinetics:MASSOUD/100/L2_um
     units: um
-  uncertainty: *id002
+  uncertainty: &id006
+    status: not_stated
+    checked: 'massoud1985b_part1 PDF p.4 (printed p.2688) page image read 2026-12-11: L2 = 69, 78, 60 A given as approximately
+      temperature independent, no uncertainty'
   source:
     key: massoud1985b_part1
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
@@ -995,7 +1008,7 @@ records:
     text: 5.87 × 10^10
     units: angstrom/min
     transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: *id004
+  uncertainty: *id005
   source:
     key: massoud1985b_part1
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
@@ -1016,7 +1029,7 @@ records:
     text: '2.32'
     units: eV
     transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: *id004
+  uncertainty: *id005
   source:
     key: massoud1985b_part1
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
@@ -1036,7 +1049,7 @@ records:
   runtime:
   - path: kinetics:MASSOUD/111/L2_um
     units: um
-  uncertainty: *id002
+  uncertainty: *id006
   source:
     key: massoud1985b_part1
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
@@ -1061,7 +1074,7 @@ records:
     text: 5.37 × 10^8
     units: angstrom/min
     transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: *id004
+  uncertainty: *id005
   source:
     key: massoud1985b_part1
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
@@ -1082,7 +1095,7 @@ records:
     text: '1.80'
     units: eV
     transcribed_from: massoud1985b_part1 PDF p.5, page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: *id004
+  uncertainty: *id005
   source:
     key: massoud1985b_part1
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
@@ -1100,7 +1113,7 @@ records:
   code_units: angstrom
   registry: ox.massoud.I.110.L2
   runtime: []
-  uncertainty: *id002
+  uncertainty: *id006
   source:
     key: massoud1985b_part1
     citation: 'Massoud, Hisham Z.; Plummer, James D.; Irene, Eugene A., "Thermal Oxidation of Silicon in Dry Oxygen: Growth-Rate
@@ -1121,7 +1134,10 @@ records:
   quantity: Massoud-Plummer 1987 K1_0 (100)
   code_units: angstrom**2/min
   registry: ox.mp87.100.K1_pre
-  uncertainty: *id002
+  uncertainty: &id007
+    status: not_stated
+    checked: 'massoud1987 PDF p.4 (Table I, printed p.3418) page image read 2026-12-11: Arrhenius parameters printed with
+      no uncertainty'
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1142,7 +1158,7 @@ records:
   quantity: Massoud-Plummer 1987 EaK1 (100)
   code_units: eV
   registry: ox.mp87.100.K1_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1163,7 +1179,7 @@ records:
   quantity: Massoud-Plummer 1987 K2_0 (100)
   code_units: angstrom**2/min
   registry: ox.mp87.100.K2_pre
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1184,7 +1200,7 @@ records:
   quantity: Massoud-Plummer 1987 EaK2 (100)
   code_units: eV
   registry: ox.mp87.100.K2_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1205,7 +1221,7 @@ records:
   quantity: Massoud-Plummer 1987 tau1_0 (100)
   code_units: min
   registry: ox.mp87.100.tau1_pre
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1227,7 +1243,7 @@ records:
   quantity: Massoud-Plummer 1987 Etau1 (100)
   code_units: eV
   registry: ox.mp87.100.tau1_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1249,7 +1265,7 @@ records:
   quantity: Massoud-Plummer 1987 tau2_0 (100)
   code_units: min
   registry: ox.mp87.100.tau2_pre
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1271,7 +1287,7 @@ records:
   quantity: Massoud-Plummer 1987 Etau2 (100)
   code_units: eV
   registry: ox.mp87.100.tau2_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1293,7 +1309,7 @@ records:
   quantity: Massoud-Plummer 1987 K1_0 (111)
   code_units: angstrom**2/min
   registry: ox.mp87.111.K1_pre
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1314,7 +1330,7 @@ records:
   quantity: Massoud-Plummer 1987 EaK1 (111)
   code_units: eV
   registry: ox.mp87.111.K1_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1335,7 +1351,7 @@ records:
   quantity: Massoud-Plummer 1987 K2_0 (111)
   code_units: angstrom**2/min
   registry: ox.mp87.111.K2_pre
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1356,7 +1372,7 @@ records:
   quantity: Massoud-Plummer 1987 EaK2 (111)
   code_units: eV
   registry: ox.mp87.111.K2_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1377,7 +1393,7 @@ records:
   quantity: Massoud-Plummer 1987 tau1_0 (111)
   code_units: min
   registry: ox.mp87.111.tau1_pre
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1399,7 +1415,7 @@ records:
   quantity: Massoud-Plummer 1987 Etau1 (111)
   code_units: eV
   registry: ox.mp87.111.tau1_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1421,7 +1437,7 @@ records:
   quantity: Massoud-Plummer 1987 tau2_0 (111)
   code_units: min
   registry: ox.mp87.111.tau2_pre
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1443,7 +1459,7 @@ records:
   quantity: Massoud-Plummer 1987 Etau2 (111)
   code_units: eV
   registry: ox.mp87.111.tau2_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1465,7 +1481,7 @@ records:
   quantity: Massoud-Plummer 1987 K1_0 (110)
   code_units: angstrom**2/min
   registry: ox.mp87.110.K1_pre
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1486,7 +1502,7 @@ records:
   quantity: Massoud-Plummer 1987 EaK1 (110)
   code_units: eV
   registry: ox.mp87.110.K1_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1507,7 +1523,7 @@ records:
   quantity: Massoud-Plummer 1987 K2_0 (110)
   code_units: angstrom**2/min
   registry: ox.mp87.110.K2_pre
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1528,7 +1544,7 @@ records:
   quantity: Massoud-Plummer 1987 EaK2 (110)
   code_units: eV
   registry: ox.mp87.110.K2_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1549,7 +1565,7 @@ records:
   quantity: Massoud-Plummer 1987 tau1_0 (110)
   code_units: min
   registry: ox.mp87.110.tau1_pre
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1571,7 +1587,7 @@ records:
   quantity: Massoud-Plummer 1987 Etau1 (110)
   code_units: eV
   registry: ox.mp87.110.tau1_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1593,7 +1609,7 @@ records:
   quantity: Massoud-Plummer 1987 tau2_0 (110)
   code_units: min
   registry: ox.mp87.110.tau2_pre
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1615,7 +1631,7 @@ records:
   quantity: Massoud-Plummer 1987 Etau2 (110)
   code_units: eV
   registry: ox.mp87.110.tau2_Ea
-  uncertainty: *id002
+  uncertainty: *id007
   source:
     key: massoud1987
     citation: Massoud, Hisham Z.; Plummer, James D., "Analytical Relationship for the Oxidation of Silicon in Dry Oxygen in
@@ -1641,7 +1657,7 @@ records:
     text: '301.1'
     units: (min/um)**0.5
     transcribed_from: antoniadis1982 PDF p.4 eq 5a text, page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: &id005
+  uncertainty: &id008
     status: not_stated
     checked: 'antoniadis1982 PDF p.4 (eq 5a and Table I, printed p.6790): no uncertainty printed with the value'
   source:
@@ -1664,7 +1680,7 @@ records:
     text: '56.3'
     units: (min/um)**0.5
     transcribed_from: antoniadis1982 PDF p.4 eq 5a text, page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: *id005
+  uncertainty: *id008
   source:
     key: antoniadis1982
     citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
@@ -1685,7 +1701,7 @@ records:
     text: '45.8'
     units: (min/um)**0.5
     transcribed_from: antoniadis1982 PDF p.4 eq 5a text, page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: *id005
+  uncertainty: *id008
   source:
     key: antoniadis1982
     citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
@@ -1716,13 +1732,16 @@ records:
   verified_by:
     ref: R1-2026-12-04
     method: page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: *id005
+  uncertainty: *id008
   notes: data/oed.yaml cites eq 15 / Appendix A as second-hand; eq 5a prints the same exponent
 - site: data/oed.yaml#/am82/f_I/values/phosphorus
   quantity: AM82 f_I phosphorus
   code_units: '1'
   registry: ox.oed.am82.fI.P
-  uncertainty: *id002
+  uncertainty: &id009
+    status: not_stated
+    checked: 'antoniadis1982 PDF p.7 (Table III, printed p.6793) page image read 2026-12-11: f_I values printed with no uncertainty;
+      the error bars of Fig. 5 belong to the Sb data, not to f_I'
   source:
     key: antoniadis1982
     citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
@@ -1743,7 +1762,7 @@ records:
   quantity: AM82 f_I boron
   code_units: '1'
   registry: ox.oed.am82.fI.B
-  uncertainty: *id002
+  uncertainty: *id009
   source:
     key: antoniadis1982
     citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
@@ -1764,7 +1783,7 @@ records:
   quantity: AM82 f_I arsenic
   code_units: '1'
   registry: ox.oed.am82.fI.As
-  uncertainty: *id002
+  uncertainty: *id009
   source:
     key: antoniadis1982
     citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
@@ -1785,7 +1804,7 @@ records:
   quantity: AM82 f_I antimony
   code_units: '1'
   registry: ox.oed.am82.fI.Sb
-  uncertainty: *id002
+  uncertainty: *id009
   source:
     key: antoniadis1982
     citation: 'Antoniadis, D. A.; Moskowitz, I., "Diffusion of Substitutional Impurities in Silicon at Short Oxidation Times:
@@ -1824,7 +1843,7 @@ records:
   verified_by:
     ref: R1-2026-12-04
     method: page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: *id005
+  uncertainty: *id008
 - site: data/oed.yaml#/am82/tau_V_s/values
   quantity: AM82 vacancy lifetime tau_V
   code_units: s
@@ -1853,7 +1872,10 @@ records:
   quantity: ICF Table 7.4 f_I boron
   code_units: '1'
   registry: diff.icf.t74.fI.B
-  uncertainty: *id002
+  uncertainty: &id010
+    status: not_stated
+    checked: 'plummer2023icf PDF p.343 (Table 7.4, printed p.331) page image read 2026-12-11: no uncertainty; the caption
+      calls them approximate values'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -1876,7 +1898,7 @@ records:
   quantity: ICF Table 7.4 f_I phosphorus
   code_units: '1'
   registry: diff.icf.t74.fI.P
-  uncertainty: *id002
+  uncertainty: *id010
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -1899,7 +1921,7 @@ records:
   quantity: ICF Table 7.4 f_I arsenic
   code_units: '1'
   registry: diff.icf.t74.fI.As
-  uncertainty: *id002
+  uncertainty: *id010
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -1922,7 +1944,7 @@ records:
   quantity: ICF Table 7.4 f_I antimony
   code_units: '1'
   registry: diff.icf.t74.fI.Sb
-  uncertainty: *id002
+  uncertainty: *id010
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -1996,7 +2018,12 @@ records:
   quantity: Boltzmann constant (exact mode)
   code_units: eV/K
   registry: fund.kB.eV_K.exact
-  uncertainty: *id002
+  uncertainty:
+    status: stated
+    value: 0.0
+    kind: absolute_1sigma
+    printed: 'k = 1.380 649 x 10^-23 J K^-1 (exact); (1 K)k = 8.617 333 262... x 10^-5 eV with no parenthesised uncertainty
+      (card header: parentheses give the 1-sigma uncertainty); codata2022 PDF p.1 page image read 2026-12-11'
   source:
     key: codata2022
     citation: 'National Institute of Standards; Technology, CODATA Recommended Values of the Fundamental Physical Constants:
@@ -2029,7 +2056,10 @@ records:
   quantity: Boltzmann constant as printed in book examples
   code_units: eV/K
   registry: fund.kB.eV_K.book
-  uncertainty: *id002
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.612 (Appendix A.4, printed p.600) page image read 2026-12-11: k = 8.617 x 10^-5 eV K^-1,
+      no uncertainty printed'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -2146,8 +2176,8 @@ records:
     key: dealgrove1965
     page_pdf: 5
     locator: 'section 3, printed p.3773: temperature controlled to +-1 C over the range 700 to 1200 C'
-    citation: 'Deal, B. E.; Grove, A. S., "General Relationship for the Thermal Oxidation of Silicon", Journal of Applied Physics
-      36, 3770-3778 (1965)'
+    citation: Deal, B. E.; Grove, A. S., "General Relationship for the Thermal Oxidation of Silicon", Journal of Applied Physics
+      36, 3770-3778 (1965)
     doi: 10.1063/1.1713945
   printed:
     cells:
@@ -2160,7 +2190,8 @@ records:
     method: page image viewed 2026-12-05
   uncertainty:
     status: not_stated
-    checked: 'dealgrove1965 PDF p.5 viewed 2026-12-05: no uncertainty on the range limits (the +-1 C there is temperature control)'
+    checked: 'dealgrove1965 PDF p.5 viewed 2026-12-05: no uncertainty on the range limits (the +-1 C there is temperature
+      control)'
   notes: use of the range as a refusal bound is DECISIONS D-27
 - site: kinetics.py#SI_CONSUMED_FRACTION
   quantity: silicon consumed per unit oxide grown
@@ -2179,9 +2210,9 @@ records:
       Press (2023)'
     doi: 10.1017/9781009303606
     isbn: 978-1-009-30358-3
-  notes: 'The book never prints 0.44. Fig. 6.4 (PDF p.258) draws 1 unit of silicon becoming 1 below plus 1.2 above the original
-    surface (2.2 total, text p.257), i.e. 1/2.2 = 0.4545; the 0.44 follows from the two rounded densities above. Default 0.44 chosen
-    by the maintainer, C-51 settled 2026-12-08; 0.455 kept in DISPUTES.md.'
+  notes: The book never prints 0.44. Fig. 6.4 (PDF p.258) draws 1 unit of silicon becoming 1 below plus 1.2 above the original
+    surface (2.2 total, text p.257), i.e. 1/2.2 = 0.4545; the 0.44 follows from the two rounded densities above. Default 0.44
+    chosen by the maintainer, C-51 settled 2026-12-08; 0.455 kept in DISPUTES.md.
   conflicts:
   - C-51
   dispute:
@@ -2194,7 +2225,9 @@ records:
   quantity: boron intrinsic D0 (ICF Table 7.2)
   code_units: cm**2/s
   registry: diff.icf.t72.B.D0_pre
-  uncertainty: *id002
+  uncertainty: &id011
+    status: not_stated
+    checked: 'plummer2023icf PDF p.321 (Table 7.2, printed p.309) page image read 2026-12-11: D0 and EA printed with no uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -2215,7 +2248,7 @@ records:
   quantity: boron intrinsic Ea (ICF Table 7.2)
   code_units: eV
   registry: diff.icf.t72.B.D0_Ea
-  uncertainty: *id002
+  uncertainty: *id011
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -2353,4 +2386,4 @@ records:
   verified_by:
     ref: R1-2026-12-04
     method: page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: *id005
+  uncertainty: *id008

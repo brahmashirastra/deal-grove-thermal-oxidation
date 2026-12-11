@@ -5,6 +5,7 @@ All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; 2.0.0 is
 ## [Unreleased]
 
 ### Changed
+- Provenance: uncertainty read on the page for all 60 values that lacked it (Massoud 1985 and 1987, Antoniadis Table III, PDG Table 6.2, ICF eq 6.20 and Tables 7.2 and 7.4, ICF Appendix A.4, CODATA). None prints an uncertainty for these parameters except CODATA, which marks k exact. Checker: 208 of 209 pass; the one left is the disputed 0.44 (C-51). No code value changed.
 - Provenance: the Si consumed fraction is now an own calculation from two densities read on ICF pages 262 and 613 (the book never prints 0.44; its Fig. 6.4 gives 1/2.2); the wet 900 C bound and the AM82 vacancy lifetimes are read on their pages; recipe defaults are recorded in D-30. Checker: 0 broken, 0 incomplete, 0 unverified.
 - The exported OED supersaturation states its f_I set, K set and Si-consumption basis. A substrate concentration at or above 5e22 cm^-3 is refused. README has a Scope section. D-29.
 
