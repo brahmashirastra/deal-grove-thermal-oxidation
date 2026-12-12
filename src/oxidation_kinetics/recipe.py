@@ -13,7 +13,7 @@ from .errors import ExtrapolationWarning, RefusalError
 from .kinetics import *  # noqa: F401,F403
 from .thin import *  # noqa: F401,F403
 from .kinetics import DG_RANGE_C, SI_MELTING_C
-from .thin import dry_dg_set_for, massoud_delta_rate, resolve_thin
+from .thin import dry_dg_set_for, massoud_delta_rate, resolve_thin, warn_massoud_thickness
 
 # ----------------------------------------------------------------------------
 # Section 4 -- Non-Isothermal Furnace Recipes
@@ -87,6 +87,7 @@ def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0
     seg_growth, seg_dt_cm2, boundaries = [], [], [0.0]
 
     t0, x0 = 0.0, x_init_um
+    x_dry_max = 0.0                     # thickest oxide a dry step reached (D-30 Massoud range warning)
     for seg in segments:
         # Local time array for this segment, and the corresponding linear temperature ramp.
         tt = np.linspace(0.0, seg.duration_min, pts_per_segment)
@@ -117,6 +118,8 @@ def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0
             if not sol.success:
                 raise RuntimeError(f"ODE solver failed in segment {seg.name}: {sol.message}")
             xx = sol.y[0]
+            if seg.ambient.lower() == "dry":
+                x_dry_max = max(x_dry_max, float(xx[-1]))
 
         # Boron diffusion: integrate D(t) over the segment to get the diffusion length squared.
         # This runs even for inert steps because boron diffusion occurs regardless of the ambient.
@@ -133,6 +136,7 @@ def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0
         x0 = xx[-1]                     # Hand final thickness to next segment
         boundaries.append(t0)           # Segment edge, for plotting
 
+    warn_massoud_thickness(x_dry_max, thin_name, " in a dry step")
     # Stitch all segments into single arrays for output.
     return {
         "t"            : np.concatenate(t_all),

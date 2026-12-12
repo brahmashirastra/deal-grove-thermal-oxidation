@@ -2174,6 +2174,15 @@ records:
     checked: 'plummer2023icf PDF p.142 viewed 2026-12-12: no uncertainty printed'
   notes: physical bound for recipe steps (referee audit B2, Dec 11); the common handbook value is 1414 C, a 3 C difference
     that moves no result here
+- site: thin.py#MASSOUD_FIT_MAX_UM
+  quantity: warning bound for massoud_1985* sets, the thickest dry oxide in the data Massoud fitted his B, B/A on
+  code_units: um
+  status: design choice
+  decision: D-30
+  uncertainty:
+    status: design choice
+  notes: 'eye-read from massoud1985a_kinetics PDF p.6 Fig. 5b (1000 C (100) dry data to about 650 A at 80 min, +-10 A), page image
+    viewed 2026-12-12; Lie 1982 Fig. 7 thick dry oxide (reader 2) sits 16-30 % below massoud_1985 past it'
 - site: kinetics.py#SI_CONSUMED_FRACTION
   quantity: silicon consumed per unit oxide grown
   code_units: '1'

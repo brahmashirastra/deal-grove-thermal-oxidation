@@ -14,7 +14,9 @@ from scipy.optimize import brentq
 
 from . import paramdata
 from .constants import C_TO_K
-from .errors import RefusalError
+import warnings
+
+from .errors import ExtrapolationWarning, RefusalError
 from .kinetics import *  # noqa: F401,F403
 from .kinetics import A_TO_UM, MASSOUD, MASSOUD_DG_SETS, arrhenius, rate_constants
 
@@ -45,6 +47,19 @@ def massoud_delta_rate(x_um, temp_c, orientation="100"):
 THIN_SETS = ("massoud_1985", "massoud_1985_fit", "icf_massoud", "none")
 THIN_FORMS = ("c2", "time_1987")
 CROSS_SOURCE_THIN_SETS = ("icf_massoud",)   # Massoud C2 on ICF B, B/A: labelled cross-source (C-26)
+# Thickest oxide in the data Massoud fitted his own B, B/A on: Fig. 5b of massoud1985a_kinetics (PDF p.6, 1000 C (100),
+# data to about 650 A at 80 min). Beyond it the massoud_1985* B is an extrapolation and grows thicker than measured
+# thick dry oxide (Lie 1982: +16 % at 780 A, +30 % at 3100 A, 1000 C) and ICF Table 6-1. Warn by default (D-30).
+MASSOUD_FIT_MAX_UM = 0.065
+
+
+def warn_massoud_thickness(x_max_um, thin_set, where=""):
+    """Warn (ExtrapolationWarning) when a massoud_1985* set grew dry oxide past the thickness Massoud fitted on."""
+    if thin_set in MASSOUD_DG_SETS and x_max_um > MASSOUD_FIT_MAX_UM:
+        warnings.warn(f"{thin_set!r} grew dry oxide to {x_max_um * 1e4:.0f} A{where}, past the {MASSOUD_FIT_MAX_UM * 1e4:.0f} A "
+                      "Massoud fitted his B, B/A on; thick dry oxide here runs about 15-30 % thicker than measured "
+                      "(Lie 1982) and than ICF Table 6-1. Use thin_set 'icf_massoud' for thick dry steps.",
+                      ExtrapolationWarning, stacklevel=3)
 
 
 def resolve_thin(thin_set=None, use_massoud=True):
@@ -143,6 +158,8 @@ def simulate_isothermal(t_total_min, temp_c, environment, orientation="100",
                     max_step=max(t_total_min / 200.0, 1e-3))    # Limit step size to avoid overshooting in thin regime
     if not sol.success:
         raise RuntimeError(f"ODE solver failed: {sol.message}")
+    if thin:
+        warn_massoud_thickness(float(sol.y[0][-1]), name)
     return sol.t, sol.y[0]
 
 def final_thickness(t_total_min, temp_c, environment, **kw):

@@ -129,3 +129,22 @@ def test_inert_step_outside_dg_range_warns_by_default():
     with _warnings.catch_warnings():
         _warnings.simplefilter("error", _XW)
         simulate_recipe(_inert(900.0))   # inside the range: silent
+
+
+def test_massoud_set_warns_past_fitted_thickness():
+    # D-30: massoud1985a Fig. 5b fitted data end near 650 A; thick dry steps under massoud_1985 warn, thin ones do not
+    from oxidation_kinetics import thin as _thin
+    with _warnings.catch_warnings(record=True) as w:
+        _warnings.simplefilter("always")
+        _thin.final_thickness(30.0, 1000.0, "dry", thin_set="massoud_1985")      # about 330 A
+        assert not [x for x in w if issubclass(x.category, _XW)]
+        _thin.final_thickness(600.0, 1000.0, "dry", thin_set="massoud_1985")     # about 2900 A
+        assert [x for x in w if issubclass(x.category, _XW) and "650 A" in str(x.message)]
+        n = len(w)
+        _thin.final_thickness(600.0, 1000.0, "dry", thin_set="icf_massoud")      # ICF B: no warning
+        assert len([x for x in w[n:] if issubclass(x.category, _XW)]) == 0
+    seg = [_Seg("dry", 600.0, 1000.0, 1000.0, "dry")]
+    with _warnings.catch_warnings(record=True) as w:
+        _warnings.simplefilter("always")
+        simulate_recipe(seg, thin_set="massoud_1985")
+        assert [x for x in w if issubclass(x.category, _XW) and "dry step" in str(x.message)]
