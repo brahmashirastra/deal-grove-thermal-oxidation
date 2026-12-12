@@ -202,10 +202,16 @@ def run_recipe(recipe, pts_per_segment: int = 150) -> dict:
         warnings.warn(msg, ExtrapolationWarning, stacklevel=2)
 
     segs = recipe_segments(r)
-    res = simulate_recipe(segs, orientation=cond["orientation"], pressure_atm=cond["pressure_atm"],
-                          x_init_um=cond["initial_oxide_um"], thin_set=sets["oxidation.thin"],
-                          dg_dry=sets["oxidation.dg.dry"], dg_wet=sets["oxidation.dg.wet"],
-                          pts_per_segment=pts_per_segment)
+    with warnings.catch_warnings(record=True) as caught:      # inert-step range warnings (audit B2) join `warnings`
+        warnings.simplefilter("always", ExtrapolationWarning)
+        res = simulate_recipe(segs, orientation=cond["orientation"], pressure_atm=cond["pressure_atm"],
+                              x_init_um=cond["initial_oxide_um"], thin_set=sets["oxidation.thin"],
+                              dg_dry=sets["oxidation.dg.dry"], dg_wet=sets["oxidation.dg.wet"],
+                              pts_per_segment=pts_per_segment)
+    for w in caught:
+        if issubclass(w.category, ExtrapolationWarning):
+            warns.append(str(w.message))
+        warnings.warn_explicit(w.message, w.category, w.filename, w.lineno)
     grown = res["final_um"] - cond["initial_oxide_um"]
     consumed, above = (float(v) for v in silicon_consumed_um(grown))
     mode = r["constants_mode"]

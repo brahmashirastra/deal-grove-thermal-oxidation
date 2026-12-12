@@ -269,3 +269,23 @@ Context: a re-check on 2026-12-08 found that `monte_carlo`, `recipe_monte_carlo`
 Chosen: pass the set names through; add `recipe_monte_carlo_from_file`; refuse recipes the closed-form soak cannot describe; refuse negative time and thickness and non-positive pressure. Defaults stay `icf` for wet growth and 0.44 for the silicon consumed fraction.
 Decided by: the assistant under the maintainer's delegation, 2026-12-08; the maintainer chose the two defaults. Acceptance of specs O1-O8 stays delegated; the maintainer has not reviewed them row by row.
 Consequence: results with `icf` sets are unchanged. New tests in `tests/test_capability_sets.py`.
+
+## D-29 oxidation: referee-audit fixes B1-B3 with defaults (Dec 12)
+Context: the Dec 11 referee audit (tcad-plan research/1211/referee-audit.md) found (B1) the OED export applied AM82's (100) K_I/C_I* to any orientation, (111) 10.42 vs (100) 9.27 while measured OED is weakest on (111); (B2) inert steps had no temperature check (1500 C gave boron Dt 470x nominal, -300 C gave infinite Dt); (B3) the README Fig. 2 caption said the limits cross at A²/4B.
+Chosen: (B1) the export gives no value for non-(100) wafers, with a reason. (B2) every step must be finite, above absolute zero and not above the silicon melting point, 1417 C (plummer2023icf p.142, same value as the implant repo), refused otherwise; inert steps outside 700-1200 C warn (ExtrapolationWarning, also listed in run_recipe warnings). (B3) caption fixed: the limit lines cross at A²/B = 310 min; A²/4B = 77 min is the transition time.
+Decided by: the assistant, as defaults. Refuse-or-warn for non-(100) OED and for inert steps are the maintainer's choices (Track tcad-defer-1211-oxchoices items b, c); pressure_atm meaning (item a) is untouched.
+Consequence: in-range results unchanged; 204 tests pass (test_derivations needs sympy, not run).
+
+## D-30 oxidation: warn when a massoud_1985* set grows dry oxide past Massoud's fitted thickness (Dec 12)
+Context: Massoud fitted his own B, B/A (massoud1985a_kinetics Fig. 5b, PDF p.6) on dry oxide up to about 650 A at 1000 C. The massoud_1985* sets use that B everywhere, so thick dry oxide is an extrapolation: against Lie 1982 Fig. 7 (dry 1 atm, reader 2, tcad-plan research/1212/ox-discrepancies/lie1atm.py) massoud_1985 grows +16 % at 777 A, +22 % at 1239 A and +30 % at 3075 A (1000 C (100)), +15-17 % at 900 C past 1000 A, while icf_massoud stays within -6 to +5 % past 500 A. Massoud's B at 1000 C is about 1.6x ICF's.
+Options: A warn (ExtrapolationWarning) past 650 A, numbers unchanged; B hand over to ICF B, B/A past a crossover (changes numbers, needs a continuity rule); C refuse past 650 A.
+Chosen: A, as a default; the maintainer's choice (Track tcad-defer-1212-massoudthick). The bound (thin.py MASSOUD_FIT_MAX_UM = 0.065 um) is a design choice eye-read from the figure (+-10 A).
+Consequence: no current output changes (the README, Table I OED rerun and Fig. 5 benchmark all stay below 650 A); a YAML recipe that names no thin set gets massoud_1985 (D-4) and now warns on a thick dry step.
+
+## D-31 oxidation: option B drafted, crossover to the Deal-Grove set past 650 A, off by default (Dec 12)
+Context: D-30 option B. Second, independent read of Lie 1982 Fig. 7 (tcad-plan research/1212/ox-second-read/, 61 points, agrees with the first read within 0.9 % rms) used to check it.
+Rule: with massoud_thick="crossover" and a massoud_1985* thin set, a dry step uses Massoud's B, B/A while x <= MASSOUD_FIT_MAX_UM (0.065 um) and the call's dry Deal-Grove set (ICF Table 6-1 unless dg_set/dg_dry says otherwise) beyond it; Massoud's C2 term is kept throughout (at 650 A it is below 3e-4 of its surface value). Thickness is continuous; the growth rate steps down at 650 A by the ratio of the two sets' rates there: 0.77 (100) and 0.71 (111) at 1000 C, 0.86 and 0.73 at 900 C, 0.94 and 0.70 at 800 C. A smooth blend would need a width no source gives, so none is used. time_1987 with the crossover is refused (that closed form uses Massoud's own B, B/A throughout).
+Effect on Lie 1982 Fig. 7 past 650 A (model/data - 1): warn mode +1 to +29 % (+15 to +29 % at 1000 C); crossover -3 to +11 % except 900 C (100) at 3030 A, +16.5 % (icf_massoud also +15 % there); icf_massoud -20 to +5 %, low at 800 C. Script: tcad-plan research/1212/ox-second-read/run/xover.py.
+Chosen: drafted only, default stays A (warn). The maintainer picks A, B or C (Track tcad-defer-1212-massoudthick).
+Consequence: no output changes unless massoud_thick="crossover" is passed; YAML recipes cannot select it yet (would need a schema field once B is picked).
+

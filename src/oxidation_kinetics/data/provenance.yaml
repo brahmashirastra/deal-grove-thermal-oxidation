@@ -2150,6 +2150,39 @@ records:
     status: not_stated
     checked: 'dealgrove1965 PDF p.5 viewed 2026-12-05: no uncertainty on the range limits (the +-1 C there is temperature control)'
   notes: use of the range as a refusal bound is DECISIONS D-27
+- site: kinetics.py#SI_MELTING_C
+  quantity: melting point of silicon, upper bound of every temperature input
+  code_units: degC
+  registry: fund.si.melt_C
+  status: verified in print
+  source:
+    key: plummer2023icf
+    page_pdf: 142
+    locator: printed p.130, text above eq 4.11
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+  printed:
+    units: degC
+    text: '1417'
+    transcribed_from: plummer2023icf PDF p.142, page image viewed 2026-12-12
+  verified_by:
+    ref: VP1212
+    method: page image viewed 2026-12-12 (same value as the implant repo, refusals.py#SI_MELTING_C)
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.142 viewed 2026-12-12: no uncertainty printed'
+  notes: physical bound for recipe steps (referee audit B2, Dec 11); the common handbook value is 1414 C, a 3 C difference
+    that moves no result here
+- site: thin.py#MASSOUD_FIT_MAX_UM
+  quantity: warning bound for massoud_1985* sets, the thickest dry oxide in the data Massoud fitted his B, B/A on
+  code_units: um
+  status: design choice
+  decision: D-30
+  uncertainty:
+    status: design choice
+  notes: 'eye-read from massoud1985a_kinetics PDF p.6 Fig. 5b (1000 C (100) dry data to about 650 A at 80 min, +-10 A), page image
+    viewed 2026-12-12; Lie 1982 Fig. 7 thick dry oxide (reader 2) sits 16-30 % below massoud_1985 past it'
 - site: kinetics.py#SI_CONSUMED_FRACTION
   quantity: silicon consumed per unit oxide grown
   code_units: '1'

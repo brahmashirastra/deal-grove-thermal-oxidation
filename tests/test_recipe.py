@@ -100,3 +100,52 @@ def test_recipe_hash_in_provenance(example):
     r = load_recipe(EXAMPLE)
     r["steps"][2]["duration"] = 151
     assert run_recipe(r)["provenance"]["recipe_hash"] != p["recipe_hash"]
+
+
+# ---- Referee audit B2 (Dec 11): inert steps had no temperature check ----
+import warnings as _warnings  # noqa: E402
+
+from oxidation_kinetics.errors import ExtrapolationWarning as _XW  # noqa: E402
+from oxidation_kinetics.errors import RefusalError  # noqa: E402
+from oxidation_kinetics.recipe import Segment as _Seg  # noqa: E402
+from oxidation_kinetics.recipe import simulate_recipe  # noqa: E402
+
+
+def _inert(T, dur=30.0):
+    return [_Seg("ox", 10.0, 1000.0, 1000.0, "dry"), _Seg("anneal", dur, T, T, "inert")]
+
+
+@pytest.mark.parametrize("T", [3000.0, 1418.0, -300.0, float("nan")])
+def test_inert_step_physical_refusal(T):
+    # Physical bounds, not fitted ranges: above absolute zero (-273.15 C) and not above the silicon melting point,
+    # 1417 C (plummer2023icf PDF p.142, read; registry fund.si.melt_C). 1500 C gave a boron Dt 470x nominal before.
+    with pytest.raises(RefusalError):
+        simulate_recipe(_inert(T))
+
+
+def test_inert_step_outside_dg_range_warns_by_default():
+    # Same limits as the oxidizing steps (700-1200 C, kinetics.DG_RANGE_C), warn by default (Adé's choice pending).
+    with pytest.warns(_XW, match="inert step"):
+        simulate_recipe(_inert(1300.0))
+    with _warnings.catch_warnings():
+        _warnings.simplefilter("error", _XW)
+        simulate_recipe(_inert(900.0))   # inside the range: silent
+
+
+def test_massoud_set_warns_past_fitted_thickness():
+    # D-30: massoud1985a Fig. 5b fitted data end near 650 A; thick dry steps under massoud_1985 warn, thin ones do not
+    from oxidation_kinetics import thin as _thin
+    with _warnings.catch_warnings(record=True) as w:
+        _warnings.simplefilter("always")
+        _thin.final_thickness(30.0, 1000.0, "dry", thin_set="massoud_1985")      # about 330 A
+        assert not [x for x in w if issubclass(x.category, _XW)]
+        _thin.final_thickness(600.0, 1000.0, "dry", thin_set="massoud_1985")     # about 2900 A
+        assert [x for x in w if issubclass(x.category, _XW) and "650 A" in str(x.message)]
+        n = len(w)
+        _thin.final_thickness(600.0, 1000.0, "dry", thin_set="icf_massoud")      # ICF B: no warning
+        assert len([x for x in w[n:] if issubclass(x.category, _XW)]) == 0
+    seg = [_Seg("dry", 600.0, 1000.0, 1000.0, "dry")]
+    with _warnings.catch_warnings(record=True) as w:
+        _warnings.simplefilter("always")
+        simulate_recipe(seg, thin_set="massoud_1985")
+        assert [x for x in w if issubclass(x.category, _XW) and "dry step" in str(x.message)]

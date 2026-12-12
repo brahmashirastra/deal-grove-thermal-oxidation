@@ -43,3 +43,14 @@ def test_oed_block_present_at_1000C():
     assert blk["temperature_C"] == 1000.0 and blk["method"] == "am82_eq5a_dry_step_average"
     assert abs(blk["value"] - 9.27) <= 0.005
     assert blk["value"] == pytest.approx(oed.average_supersaturation(60.0, 1000.0, thin_set="icf_massoud"), rel=1e-3)
+
+
+def test_oed_block_null_for_non_100():
+    # Referee audit B1 (Dec 11): AM82 measured K_I/C_I* on (100) wafers only (antoniadis1982 p.3, conditions), and
+    # measured OED is weakest on (111) (Fahey 1989 p.347), so applying the (100) value to (111) moved it the wrong
+    # way (10.42 vs 9.27). The export now gives no value, with a reason (default of Adé's refuse-or-warn choice).
+    import yaml
+    raw = yaml.safe_load(EXPORT.read_text())
+    raw["conditions"]["orientation"] = "111"
+    d = thermal_history(run_recipe(raw))
+    assert d["oed_supersaturation"] is None and "(100) silicon only" in d["oed_supersaturation_reason"]

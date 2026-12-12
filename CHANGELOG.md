@@ -5,9 +5,12 @@ All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; 2.0.0 is
 ## [Unreleased]
 
 ### Added
+- Opt-in `massoud_thick="crossover"` (simulate_isothermal, final_thickness, time_for_thickness_numeric, simulate_recipe): a `massoud_1985*` set hands its dry B, B/A over to the Deal-Grove set past 650 A. Off by default; the warning (D-30) stays the default until the maintainer picks. D-31.
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). D-25.
 
 ### Fixed
+- `massoud_1985*` sets warn when dry oxide grows past 650 A, the thickest oxide Massoud fitted his B on; past it they run 15-30 % thicker than Lie 1982 thick dry data. D-30.
+- OED export gives no value for non-(100) wafers (AM82 measured (100) only); every recipe step is refused above the silicon melting point or below absolute zero, and inert steps outside 700-1200 C warn; README Fig. 2 caption corrected (limits cross at A²/B). D-29.
 - The Monte Carlo and tornado now use the named parameter sets; before, they always ran `icf` whatever the recipe chose. New `recipe_monte_carlo_from_file` reads sets, orientation and pressure from the recipe. D-28.
 - Negative time or thickness and non-positive pressure are refused in the direct functions too. D-28.
 - README Fig. 5 text now matches the 12.5 A start of the figure (worst point 7.8 %, not 3.2 %).

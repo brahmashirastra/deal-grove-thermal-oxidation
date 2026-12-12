@@ -183,7 +183,7 @@ def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_
     tc = np.asarray(temp_c, dtype=float)
     if np.any(tc < DG_RANGE_C[0] - 1e-9) or np.any(tc > DG_RANGE_C[1] + 1e-9):
         raise RefusalError(f"Deal-Grove sets are measured over {DG_RANGE_C[0]:g}-{DG_RANGE_C[1]:g} C only; "
-                           f"got {temp_c} C (no extrapolation; silicon melts at 1414 C)")
+                           f"got {temp_c} C (no extrapolation; silicon melts at {SI_MELTING_C:g} C)")
     temp_k = tc + C_TO_K
 
     # Base rate constants at 1 atm.
@@ -213,6 +213,9 @@ def rate_constants(temp_c, environment: str, orientation: str = "100", pressure_
 # oxides over 700-1200 C (p.3773, text). Wet below 900 C stays an allowed, flagged
 # extrapolation (WET_TABLE_VALID_MIN_C, C-04); outside 700-1200 C every set refuses.
 DG_RANGE_C = (700.0, 1200.0)
+# Melting point of silicon, plummer2023icf PDF p.142 (printed p.130), registry fund.si.melt_C (VP1212).
+# Upper physical bound of every temperature input; the implant repo uses the same value.
+SI_MELTING_C = 1417.0
 
 MASSOUD_DG_SETS = ("massoud_1985", "massoud_1985_fit")
 
