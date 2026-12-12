@@ -13,7 +13,8 @@ from .errors import ExtrapolationWarning, RefusalError
 from .kinetics import *  # noqa: F401,F403
 from .thin import *  # noqa: F401,F403
 from .kinetics import DG_RANGE_C, SI_MELTING_C
-from .thin import dry_dg_set_for, massoud_delta_rate, resolve_thin, warn_massoud_thickness
+from .thin import (MASSOUD_FIT_MAX_UM, crossover_active, dry_dg_set_for, massoud_delta_rate, resolve_thin,
+                   warn_massoud_thickness)
 
 # ----------------------------------------------------------------------------
 # Section 4 -- Non-Isothermal Furnace Recipes
@@ -58,7 +59,8 @@ def check_segment_temperatures(segments):
 
 
 def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0,
-                    use_massoud=True, pts_per_segment=150, thin_set=None, dg_dry="icf", dg_wet="icf"):
+                    use_massoud=True, pts_per_segment=150, thin_set=None, dg_dry="icf", dg_wet="icf",
+                    massoud_thick="warn"):
     """
     Integrate the oxide growth over a multi-segment furnace recipe.
     The oxide thickness x is the state variable, so it carries correctly
@@ -69,6 +71,8 @@ def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0
 
     O3/O4: `dg_dry`, `dg_wet` name the Deal-Grove sets and `thin_set` the thin-regime set (default: the v1 meaning
     of `use_massoud`, i.e. `icf_massoud` or `none`). A massoud_1985* thin set supplies the dry B, B/A too.
+    massoud_thick ("warn" default, or "crossover"): past MASSOUD_FIT_MAX_UM a dry step either keeps Massoud's
+    B, B/A and warns (D-30) or hands them over to `dg_dry` (D-31).
     """
     if not x_init_um >= 0.0:
         raise RefusalError(f"initial oxide must be >= 0, got {x_init_um}")
@@ -80,6 +84,7 @@ def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0
     check_segment_temperatures(segments)
     thin_name = resolve_thin(thin_set, use_massoud)
     dry_set = dry_dg_set_for(thin_name, dg_dry)
+    cross = crossover_active(thin_name, massoud_thick)
     # Initialize arrays to hold the time, thickness, temperature, and segment boundaries.
     t_all = [np.array([0.0])]
     x_all = [np.array([x_init_um])]
@@ -104,8 +109,10 @@ def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0
                 T_loc = seg.temp_start_c + (seg.temp_end_c - seg.temp_start_c) * (
                     t_loc / seg.duration_min)
                 dry = seg.ambient.lower() == "dry"
-                B, _, A = rate_constants(T_loc, seg.ambient, orientation, pressure_atm,
-                                         dg_set=dry_set if dry else dg_wet)
+                use_set = dry_set if dry else dg_wet
+                if dry and cross and y[0] > MASSOUD_FIT_MAX_UM:
+                    use_set = dg_dry
+                B, _, A = rate_constants(T_loc, seg.ambient, orientation, pressure_atm, dg_set=use_set)
                 rate = B / (2.0 * y[0] + A)
                 if dry and thin_name != "none":
                     rate += massoud_delta_rate(y[0], T_loc, orientation)
@@ -136,7 +143,8 @@ def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0
         x0 = xx[-1]                     # Hand final thickness to next segment
         boundaries.append(t0)           # Segment edge, for plotting
 
-    warn_massoud_thickness(x_dry_max, thin_name, " in a dry step")
+    if not cross:
+        warn_massoud_thickness(x_dry_max, thin_name, " in a dry step")
     # Stitch all segments into single arrays for output.
     return {
         "t"            : np.concatenate(t_all),

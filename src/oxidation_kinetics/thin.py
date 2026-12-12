@@ -51,6 +51,23 @@ CROSS_SOURCE_THIN_SETS = ("icf_massoud",)   # Massoud C2 on ICF B, B/A: labelled
 # data to about 650 A at 80 min). Beyond it the massoud_1985* B is an extrapolation and grows thicker than measured
 # thick dry oxide (Lie 1982: +16 % at 780 A, +30 % at 3100 A, 1000 C) and ICF Table 6-1. Warn by default (D-30).
 MASSOUD_FIT_MAX_UM = 0.065
+# What a massoud_1985* set does past MASSOUD_FIT_MAX_UM (D-31, option B of Track tcad-defer-1212-massoudthick):
+# "warn" (default, D-30) keeps Massoud's B, B/A and warns; "crossover" hands the dry B, B/A over to the call's
+# Deal-Grove set (ICF Table 6-1 unless dg_set says otherwise) once the oxide is thicker than the bound. Thickness
+# stays continuous; the growth rate steps at the bound (Massoud's B is about 1.6x ICF's at 1000 C). C2 is kept.
+MASSOUD_THICK_MODES = ("warn", "crossover")
+
+
+def check_massoud_thick(mode):
+    """Refuse an unknown massoud_thick mode."""
+    if mode not in MASSOUD_THICK_MODES:
+        raise ValueError(f"unknown massoud_thick {mode!r}; choose one of {', '.join(MASSOUD_THICK_MODES)}")
+    return mode
+
+
+def crossover_active(thin_set, mode):
+    """True when a dry step should hand Massoud's B, B/A over to the Deal-Grove set past MASSOUD_FIT_MAX_UM."""
+    return check_massoud_thick(mode) == "crossover" and thin_set in MASSOUD_DG_SETS
 
 
 def warn_massoud_thickness(x_max_um, thin_set, where=""):
@@ -58,7 +75,7 @@ def warn_massoud_thickness(x_max_um, thin_set, where=""):
     if thin_set in MASSOUD_DG_SETS and x_max_um > MASSOUD_FIT_MAX_UM:
         warnings.warn(f"{thin_set!r} grew dry oxide to {x_max_um * 1e4:.0f} A{where}, past the {MASSOUD_FIT_MAX_UM * 1e4:.0f} A "
                       "Massoud fitted his B, B/A on; thick dry oxide here runs about 15-30 % thicker than measured "
-                      "(Lie 1982) and than ICF Table 6-1. Use thin_set 'icf_massoud' for thick dry steps.",
+                      "(Lie 1982) and than ICF Table 6-1. Use thin_set 'icf_massoud' or massoud_thick='crossover' for thick dry steps.",
                       ExtrapolationWarning, stacklevel=3)
 
 
@@ -110,10 +127,12 @@ def time_form_constants(temp_c, orientation="100"):
 
 def simulate_isothermal(t_total_min, temp_c, environment, orientation="100",
                         pressure_atm=1.0, x_init_um=0.0, use_massoud=True, n_pts=500,
-                        thin_set=None, thin_form="c2", dg_set="icf"):
+                        thin_set=None, thin_form="c2", dg_set="icf", massoud_thick="warn"):
     """
     Numerically integrate dx/dt = B/(2x+A) + C2 * exp(-x / L2).
     Returns (t array [min], x array [um]).
+
+    massoud_thick ("warn" default, or "crossover"): what a massoud_1985* set does past MASSOUD_FIT_MAX_UM (D-31).
 
     Numerical integration is required because adding the Massoud term makes the rate equation
     have no closed-form solution.
@@ -135,18 +154,27 @@ def simulate_isothermal(t_total_min, temp_c, environment, orientation="100",
             "here scales them with pressure, while ICF chapter 6 notes the "
             "thin regime has its own nonlinear pressure dependence. Pass "
             "use_massoud=False to run away from 1 atm.")
+    cross = dry and crossover_active(name, massoud_thick)
+    if cross and thin_form == "time_1987":
+        raise RefusalError("massoud_thick='crossover' changes B, B/A inside the run; the time_1987 form is Massoud's "
+                           "closed form with his own B, B/A throughout, so use thin_form 'c2' with the crossover")
     if thin and thin_form == "time_1987":
         t_eval = np.linspace(0.0, t_total_min, n_pts)
         return t_eval, time_form_thickness(t_eval, temp_c, orientation, name, x_native_um=x_init_um)
     B, _, A = rate_constants(temp_c, environment, orientation, pressure_atm,
                              dg_set=dry_dg_set_for(name, dg_set) if dry else dg_set)
+    if cross:
+        B_x, _, A_x = rate_constants(temp_c, environment, orientation, pressure_atm, dg_set=dg_set)
 
     # rhs represents the right-hand side of the ODE. The ODE solver will call this function repeatedly
     # to compute the growth rate at each time step. _t is the current time, required by the ODE solver
     # but not used in the calculation because rate depends only on current oxide thickness (stored in y[0]).
     def rhs(_t, y):
         x = y[0]
-        rate = B / (2.0 * x + A)
+        if cross and x > MASSOUD_FIT_MAX_UM:
+            rate = B_x / (2.0 * x + A_x)
+        else:
+            rate = B / (2.0 * x + A)
         if thin:
             rate += massoud_delta_rate(x, temp_c, orientation)
         return [rate]
@@ -158,7 +186,7 @@ def simulate_isothermal(t_total_min, temp_c, environment, orientation="100",
                     max_step=max(t_total_min / 200.0, 1e-3))    # Limit step size to avoid overshooting in thin regime
     if not sol.success:
         raise RuntimeError(f"ODE solver failed: {sol.message}")
-    if thin:
+    if thin and not cross:
         warn_massoud_thickness(float(sol.y[0][-1]), name)
     return sol.t, sol.y[0]
 
@@ -175,7 +203,8 @@ def final_thickness(t_total_min, temp_c, environment, **kw):
 
 def time_for_thickness_numeric(x_target_um, temp_c, environment, orientation="100",
                                pressure_atm=1.0, x_init_um=0.0, use_massoud=True,
-                               t_max_min=2000.0, thin_set=None, thin_form="c2", dg_set="icf"):
+                               t_max_min=2000.0, thin_set=None, thin_form="c2", dg_set="icf",
+                               massoud_thick="warn"):
     """
     Inverse solver with Massoud enhancement. Returns the time in minutes to reach x_target_um.
 
@@ -193,7 +222,7 @@ def time_for_thickness_numeric(x_target_um, temp_c, environment, orientation="10
     f = lambda t: final_thickness(t, temp_c, environment, orientation=orientation,
                                   pressure_atm=pressure_atm, x_init_um=x_init_um,
                                   use_massoud=use_massoud, thin_set=thin_set, thin_form=thin_form,
-                                  dg_set=dg_set) - x_target_um
+                                  dg_set=dg_set, massoud_thick=massoud_thick) - x_target_um
     # brentq requires that f(a) and f(b) have opposite signs.
     # At lo~0 thickness~0 so f(lo) < 0. Grow hi until f(hi) > 0 (target reached),
     # meaning the root is guaranteed to be bracketed between lo and hi.

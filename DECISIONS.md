@@ -281,3 +281,11 @@ Context: Massoud fitted his own B, B/A (massoud1985a_kinetics Fig. 5b, PDF p.6) 
 Options: A warn (ExtrapolationWarning) past 650 A, numbers unchanged; B hand over to ICF B, B/A past a crossover (changes numbers, needs a continuity rule); C refuse past 650 A.
 Chosen: A, as a default; the maintainer's choice (Track tcad-defer-1212-massoudthick). The bound (thin.py MASSOUD_FIT_MAX_UM = 0.065 um) is a design choice eye-read from the figure (+-10 A).
 Consequence: no current output changes (the README, Table I OED rerun and Fig. 5 benchmark all stay below 650 A); a YAML recipe that names no thin set gets massoud_1985 (D-4) and now warns on a thick dry step.
+
+## D-31 oxidation: option B drafted, crossover to the Deal-Grove set past 650 A, off by default (Dec 12)
+Context: D-30 option B. Second, independent read of Lie 1982 Fig. 7 (tcad-plan research/1212/ox-second-read/, 61 points, agrees with the first read within 0.9 % rms) used to check it.
+Rule: with massoud_thick="crossover" and a massoud_1985* thin set, a dry step uses Massoud's B, B/A while x <= MASSOUD_FIT_MAX_UM (0.065 um) and the call's dry Deal-Grove set (ICF Table 6-1 unless dg_set/dg_dry says otherwise) beyond it; Massoud's C2 term is kept throughout (at 650 A it is below 3e-4 of its surface value). Thickness is continuous; the growth rate steps down at 650 A by the ratio of the two sets' rates there: 0.77 (100) and 0.71 (111) at 1000 C, 0.86 and 0.73 at 900 C, 0.94 and 0.70 at 800 C. A smooth blend would need a width no source gives, so none is used. time_1987 with the crossover is refused (that closed form uses Massoud's own B, B/A throughout).
+Effect on Lie 1982 Fig. 7 past 650 A (model/data - 1): warn mode +11 to +29 %; crossover -3 to +10 % except 900 C (100) at 3030 A, +16.5 % (icf_massoud also +15 % there); icf_massoud -20 to +5 %, low at 800 C. Script: tcad-plan research/1212/ox-second-read/run/xover.py.
+Chosen: drafted only, default stays A (warn). The maintainer picks A, B or C (Track tcad-defer-1212-massoudthick).
+Consequence: no output changes unless massoud_thick="crossover" is passed; YAML recipes cannot select it yet (would need a schema field once B is picked).
+
