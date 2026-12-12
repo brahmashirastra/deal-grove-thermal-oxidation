@@ -158,6 +158,14 @@ def _oed_block(result: dict):
     """AM82 eq 5a time average of eq 15 over the last dry step held at a tabulated temperature, or (None, reason).
     AM82 measured K_I/C_I* in dry O2, so wet steps give no value (D-16)."""
     arr = result["arrays"]
+    orient = str(result.get("provenance", {}).get("conditions", {}).get("orientation", "100"))
+    if orient != "100":
+        # Referee audit B1 (Dec 11): AM82 measured K_I/C_I* on (100) wafers (antoniadis1982 p.3) and oed.py runs (100)
+        # only, but the export applied it to any orientation: (111) gave 10.42 against 9.27 for (100), while measured
+        # OED is smallest on (111) (Fahey 1989 p.347), so the sign of the change was wrong. Default: no value, with
+        # this reason (Adé's refuse-or-warn choice, Track tcad-defer-1211-oxchoices item b).
+        return None, (f"AM82 K_I/C_I* was measured on (100) silicon only; no source here gives it for "
+                      f"({orient}), where OED is weaker, so no value is exported")
     t, x = np.asarray(arr["t_min"]), np.asarray(arr["x_um"])
     t0, chosen, seen = 0.0, None, []
     for s in result["segments"]:

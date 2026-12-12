@@ -269,3 +269,9 @@ Context: a re-check on 2026-12-08 found that `monte_carlo`, `recipe_monte_carlo`
 Chosen: pass the set names through; add `recipe_monte_carlo_from_file`; refuse recipes the closed-form soak cannot describe; refuse negative time and thickness and non-positive pressure. Defaults stay `icf` for wet growth and 0.44 for the silicon consumed fraction.
 Decided by: the assistant under the maintainer's delegation, 2026-12-08; the maintainer chose the two defaults. Acceptance of specs O1-O8 stays delegated; the maintainer has not reviewed them row by row.
 Consequence: results with `icf` sets are unchanged. New tests in `tests/test_capability_sets.py`.
+
+## D-29 oxidation: referee-audit fixes B1-B3 with defaults (Dec 12)
+Context: the Dec 11 referee audit (tcad-plan research/1211/referee-audit.md) found (B1) the OED export applied AM82's (100) K_I/C_I* to any orientation, (111) 10.42 vs (100) 9.27 while measured OED is weakest on (111); (B2) inert steps had no temperature check (1500 C gave boron Dt 470x nominal, -300 C gave infinite Dt); (B3) the README Fig. 2 caption said the limits cross at A²/4B.
+Chosen: (B1) the export gives no value for non-(100) wafers, with a reason. (B2) every step must be finite, above absolute zero and not above the silicon melting point, 1417 C (plummer2023icf p.142, same value as the implant repo), refused otherwise; inert steps outside 700-1200 C warn (ExtrapolationWarning, also listed in run_recipe warnings). (B3) caption fixed: the limit lines cross at A²/B = 310 min; A²/4B = 77 min is the transition time.
+Decided by: the assistant, as defaults. Refuse-or-warn for non-(100) OED and for inert steps are the maintainer's choices (Track tcad-defer-1211-oxchoices items b, c); pressure_atm meaning (item a) is untouched.
+Consequence: in-range results unchanged; 204 tests pass (test_derivations needs sympy, not run).

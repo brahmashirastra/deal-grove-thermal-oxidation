@@ -100,3 +100,32 @@ def test_recipe_hash_in_provenance(example):
     r = load_recipe(EXAMPLE)
     r["steps"][2]["duration"] = 151
     assert run_recipe(r)["provenance"]["recipe_hash"] != p["recipe_hash"]
+
+
+# ---- Referee audit B2 (Dec 11): inert steps had no temperature check ----
+import warnings as _warnings
+
+from oxidation_kinetics.errors import ExtrapolationWarning as _XW
+from oxidation_kinetics.errors import RefusalError
+from oxidation_kinetics.recipe import Segment as _Seg, simulate_recipe
+
+
+def _inert(T, dur=30.0):
+    return [_Seg("ox", 10.0, 1000.0, 1000.0, "dry"), _Seg("anneal", dur, T, T, "inert")]
+
+
+@pytest.mark.parametrize("T", [3000.0, 1418.0, -300.0, float("nan")])
+def test_inert_step_physical_refusal(T):
+    # Physical bounds, not fitted ranges: above absolute zero (-273.15 C) and not above the silicon melting point,
+    # 1417 C (plummer2023icf PDF p.142, read; registry fund.si.melt_C). 1500 C gave a boron Dt 470x nominal before.
+    with pytest.raises(RefusalError):
+        simulate_recipe(_inert(T))
+
+
+def test_inert_step_outside_dg_range_warns_by_default():
+    # Same limits as the oxidizing steps (700-1200 C, kinetics.DG_RANGE_C), warn by default (Adé's choice pending).
+    with pytest.warns(_XW, match="inert step"):
+        simulate_recipe(_inert(1300.0))
+    with _warnings.catch_warnings():
+        _warnings.simplefilter("error", _XW)
+        simulate_recipe(_inert(900.0))   # inside the range: silent

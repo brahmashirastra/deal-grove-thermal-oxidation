@@ -120,7 +120,9 @@ coincide and the PDG wet rows lie below ICF; the grey band marks where the wet t
 
 **Figure 2.** (a) Oxide thickness at 1000 °C from the ODE integrator (RK45, rtol 1e-8, crosses) and from the closed
 form (lines), wet and dry, with set `icf` (ICF Table 6-1), thin set `none`, (100), 1 atm and a bare start. (b) The dry
-curve on log axes with its linear (slope 1) and parabolic (slope 1/2) limits, which cross at A²/4B = 77 min.
+curve on log axes with its linear (slope 1) and parabolic (slope 1/2) limits. The dash-dot line marks A²/4B = 77 min,
+the time scale on which the closed form turns from the linear to the parabolic limit; the two limit lines themselves
+cross later, at A²/B = 310 min.
 [PDF](docs/figures/pdf/fig02_kinetics_and_validation.pdf)
 
 ![Parameter-set deltas](docs/figures/fig03_parameter_set_deltas.png)

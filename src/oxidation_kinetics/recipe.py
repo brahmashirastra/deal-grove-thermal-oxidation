@@ -3,14 +3,16 @@ example recipe is the file examples/example_wet_1000C.yaml, loaded and run throu
 from __future__ import annotations
 
 from dataclasses import dataclass
+import warnings
 
 import numpy as np
 from scipy.integrate import solve_ivp
 
 from .constants import C_TO_K, K_B
-from .errors import RefusalError
+from .errors import ExtrapolationWarning, RefusalError
 from .kinetics import *  # noqa: F401,F403
 from .thin import *  # noqa: F401,F403
+from .kinetics import DG_RANGE_C, SI_MELTING_C
 from .thin import dry_dg_set_for, massoud_delta_rate, resolve_thin
 
 # ----------------------------------------------------------------------------
@@ -32,6 +34,29 @@ class Segment:
     temp_end_c  : float
     ambient     : str    # 'inert', 'dry', or 'wet'
 
+def check_segment_temperatures(segments):
+    """Physical bounds for every step, and the Deal-Grove range for inert steps (referee audit B2, Dec 11).
+
+    Every step: a finite temperature above absolute zero and not above the silicon melting point is required
+    (refused otherwise). Oxidizing steps are already refused outside DG_RANGE_C by `rate_constants`. Inert steps
+    only feed the boron thermal budget, whose source range is not stated here, so outside DG_RANGE_C they warn
+    (ExtrapolationWarning) by default. Refuse-or-warn for inert steps is Adé's choice (Track
+    tcad-defer-1211-oxchoices item c); warn is the default until she picks."""
+    for s in segments:
+        for T in (s.temp_start_c, s.temp_end_c):
+            if not (np.isfinite(T) and -C_TO_K < T <= SI_MELTING_C):
+                raise RefusalError(f"step {s.name!r}: temperature {T!r} C is refused; it must be finite, above "
+                                   f"absolute zero and not above the silicon melting point {SI_MELTING_C:g} C")
+    lo, hi = DG_RANGE_C
+    off = [s.name for s in segments if s.ambient.lower() == "inert"
+           and (min(s.temp_start_c, s.temp_end_c) < lo or max(s.temp_start_c, s.temp_end_c) > hi)]
+    if off:
+        warnings.warn(f"inert step(s) {', '.join(repr(n) for n in off)} go outside {lo:g}-{hi:g} C, the range the "
+                      f"oxidizing steps are held to; the boron thermal budget there is an extrapolation",
+                      ExtrapolationWarning, stacklevel=3)
+    return off
+
+
 def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0,
                     use_massoud=True, pts_per_segment=150, thin_set=None, dg_dry="icf", dg_wet="icf"):
     """
@@ -52,6 +77,7 @@ def simulate_recipe(segments, orientation="100", pressure_atm=1.0, x_init_um=0.0
     bad = [s.name for s in segments if not s.duration_min > 0.0]
     if bad:
         raise RefusalError(f"segment duration must be > 0 min: {', '.join(bad)}")
+    check_segment_temperatures(segments)
     thin_name = resolve_thin(thin_set, use_massoud)
     dry_set = dry_dg_set_for(thin_name, dg_dry)
     # Initialize arrays to hold the time, thickness, temperature, and segment boundaries.
