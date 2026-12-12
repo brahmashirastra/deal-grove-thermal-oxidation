@@ -2,8 +2,8 @@
 example recipe is the file examples/example_wet_1000C.yaml, loaded and run through `recipe_io`."""
 from __future__ import annotations
 
-from dataclasses import dataclass
 import warnings
+from dataclasses import dataclass
 
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -11,10 +11,16 @@ from scipy.integrate import solve_ivp
 from .constants import C_TO_K, K_B
 from .errors import ExtrapolationWarning, RefusalError
 from .kinetics import *  # noqa: F401,F403
-from .thin import *  # noqa: F401,F403
 from .kinetics import DG_RANGE_C, SI_MELTING_C
-from .thin import (MASSOUD_FIT_MAX_UM, crossover_active, dry_dg_set_for, massoud_delta_rate, resolve_thin,
-                   warn_massoud_thickness)
+from .thin import *  # noqa: F401,F403
+from .thin import (
+    MASSOUD_FIT_MAX_UM,
+    crossover_active,
+    dry_dg_set_for,
+    massoud_delta_rate,
+    resolve_thin,
+    warn_massoud_thickness,
+)
 
 # ----------------------------------------------------------------------------
 # Section 4 -- Non-Isothermal Furnace Recipes

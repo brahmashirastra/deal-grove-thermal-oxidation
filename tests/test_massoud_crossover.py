@@ -7,9 +7,9 @@ import warnings
 import pytest
 
 from oxidation_kinetics import RefusalError
+from oxidation_kinetics.constants import C_TO_K
 from oxidation_kinetics.errors import ExtrapolationWarning
 from oxidation_kinetics.kinetics import MASSOUD, arrhenius, dg_thickness_analytic, rate_constants
-from oxidation_kinetics.constants import C_TO_K
 from oxidation_kinetics.recipe import Segment, simulate_recipe
 from oxidation_kinetics.thin import MASSOUD_FIT_MAX_UM, final_thickness
 

@@ -103,11 +103,12 @@ def test_recipe_hash_in_provenance(example):
 
 
 # ---- Referee audit B2 (Dec 11): inert steps had no temperature check ----
-import warnings as _warnings
+import warnings as _warnings  # noqa: E402
 
-from oxidation_kinetics.errors import ExtrapolationWarning as _XW
-from oxidation_kinetics.errors import RefusalError
-from oxidation_kinetics.recipe import Segment as _Seg, simulate_recipe
+from oxidation_kinetics.errors import ExtrapolationWarning as _XW  # noqa: E402
+from oxidation_kinetics.errors import RefusalError  # noqa: E402
+from oxidation_kinetics.recipe import Segment as _Seg  # noqa: E402
+from oxidation_kinetics.recipe import simulate_recipe  # noqa: E402
 
 
 def _inert(T, dur=30.0):

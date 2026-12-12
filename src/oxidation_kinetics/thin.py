@@ -8,14 +8,14 @@ Massoud Part I eq 9 without C1) and `time_1987` (Massoud-Plummer 1987 eqs 5 and 
 The legacy keyword `use_massoud` still selects `icf_massoud` / `none` when `thin_set` is not given."""
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 
 from . import paramdata
 from .constants import C_TO_K
-import warnings
-
 from .errors import ExtrapolationWarning, RefusalError
 from .kinetics import *  # noqa: F401,F403
 from .kinetics import A_TO_UM, MASSOUD, MASSOUD_DG_SETS, arrhenius, rate_constants
