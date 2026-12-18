@@ -3,6 +3,8 @@
 All notable changes to this project. From 2026-12-18 versions restart as v0.00, v0.01, v0.02 ... one step per batch of
 updates (package version 0.0.N for v0.0N). v0.00 is the code as of 2026-12-12 (main at PR #15); the old 2.0.0 tag stays as history.
 
+## [Unreleased]
+
 ## [v0.01] - 2026-12-18
 
 ### Added
