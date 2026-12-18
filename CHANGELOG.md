@@ -15,8 +15,6 @@ updates (package version 0.0.N for v0.0N). v0.00 is the code as of 2026-12-12 (m
 
 ## [v0.00] - 2026-12-12 (everything below, up to PR #15)
 
-### Changed
-
 ### Added
 - Opt-in `massoud_thick="crossover"` (simulate_isothermal, final_thickness, time_for_thickness_numeric, simulate_recipe): a `massoud_1985*` set hands its dry B, B/A over to the Deal-Grove set past 650 A. Off by default; the warning (D-30) stays the default until the maintainer picks. D-31.
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). D-25.
