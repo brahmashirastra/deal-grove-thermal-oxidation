@@ -5,6 +5,20 @@ updates (package version 0.0.N for v0.0N). v0.00 is the code as of 2026-12-12 (m
 
 ## [Unreleased]
 
+## [v0.02] - 2026-12-18
+
+### Fixed
+- Provenance: every BROKEN, INCOMPLETE and UNVERIFIED record is cleared (page images read 2026-12-18: ICF PDF p.257, 258, 262, 265, 405; AM82 PDF p.7). Two design constants get their entry (D-33). The silicon-consumption fraction is now recorded as its own calculation, N_SiO2 / N_Si = 2.2e22 / 5e22 = 0.44, with the dispute kept: ICF Fig. 6.4 prints a 2.2x thickness expansion, i.e. 0.4545, and no ICF page prints 0.44.
+
+### Added
+- `tests/test_l0_ode_vs_analytic.py`: the ODE integrator matches the closed-form Deal-Grove solution to 1e-6 (worst observed 1.5e-11 over 24 recipes).
+
+### Changed
+- Thermal-history export and OED record frozen for the device code (D-34).
+
+### Not run
+- OX-V3/OX-V4 (Dutta 1991, Muduli 2020 thin-oxide data): core.ac.uk refused the cloud browser at its bot check, so the PDFs could not be read. Pre-registered bands stand for when they arrive.
+
 ## [v0.01] - 2026-12-18
 
 ### Added
