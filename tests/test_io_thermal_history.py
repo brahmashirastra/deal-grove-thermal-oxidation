@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from oxidation_kinetics import oed, run_recipe
+from oxidation_kinetics.errors import RecipeValidationError
 from oxidation_kinetics.io import thermal_history, write_thermal_history
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,3 +55,21 @@ def test_oed_block_null_for_non_100():
     raw["conditions"]["orientation"] = "111"
     d = thermal_history(run_recipe(raw))
     assert d["oed_supersaturation"] is None and "(100) silicon only" in d["oed_supersaturation_reason"]
+def test_oed_block_states_its_convention():
+    # D11 / C-49: the value travels with the sets it was made under (AM82 f_I and K) and the Si-consumption basis
+    blk = thermal_history(run_recipe(EXPORT))["oed_supersaturation"]
+    assert (blk["quantity"], blk["f_I_set"], blk["K_set"]) == ("C_I/C_I*", "am82", "am82_eq5a")
+    assert blk["si_consumed_fraction"] == 0.44          # N(SiO2)/N(Si) = 2.2e22 / 5.0e22
+
+
+@pytest.mark.parametrize("conc,ok", [(1e20, True), (5.1e22, False)])
+def test_substrate_above_silicon_atom_density_is_refused(conc, ok):
+    # more dopant atoms than silicon has sites, 5e22 cm^-3 (plummer2023icf PDF p405), is not a wafer
+    recipe = {"recipe_version": "1.1", "name": "doped", "units": {"time": "min", "temperature": "C",
+              "thickness": "um"}, "conditions": {"substrate": {"species": "boron", "concentration_cm3": conc}},
+              "steps": [{"name": "dry", "kind": "furnace", "duration": 10, "temp": 1000, "ambient": "dry"}]}
+    if ok:
+        run_recipe(recipe)
+    else:
+        with pytest.raises(RecipeValidationError, match="concentration_cm3|maximum"):
+            run_recipe(recipe)

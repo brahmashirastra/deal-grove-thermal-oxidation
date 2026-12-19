@@ -1,0 +1,61 @@
+group,case,quantity,our_set,ours,suprem,ratio,band,inside
+OX-D,dry 900 C 30 min,oxide thickness (um),icf,0.004701,0.01198,0.392,0.3,NO
+OX-D,dry 900 C 30 min,oxide thickness (um),pdg2000,0.004693,0.01198,0.392,0.3,NO
+OX-D,dry 900 C 30 min,oxide thickness (um),icf+massoud_1985 thin,0.01156,0.01198,0.964,0.3,yes
+OX-D,dry 900 C 60 min,oxide thickness (um),icf,0.009301,0.01853,0.502,0.3,NO
+OX-D,dry 900 C 60 min,oxide thickness (um),pdg2000,0.009287,0.01853,0.501,0.3,NO
+OX-D,dry 900 C 60 min,oxide thickness (um),icf+massoud_1985 thin,0.01865,0.01853,1.006,0.3,yes
+OX-D,dry 900 C 120 min,oxide thickness (um),icf,0.01823,0.02836,0.643,0.3,NO
+OX-D,dry 900 C 120 min,oxide thickness (um),pdg2000,0.0182,0.02836,0.642,0.3,NO
+OX-D,dry 900 C 120 min,oxide thickness (um),icf+massoud_1985 thin,0.03004,0.02836,1.059,0.3,yes
+OX-D,dry 900 C 240 min,oxide thickness (um),icf,0.03511,0.04507,0.779,0.15,NO
+OX-D,dry 900 C 240 min,oxide thickness (um),pdg2000,0.03506,0.04507,0.778,0.15,NO
+OX-D,dry 900 C 240 min,oxide thickness (um),icf+massoud_1985 thin,0.04951,0.04507,1.098,0.15,yes
+OX-D,dry 1000 C 30 min,oxide thickness (um),icf,0.02065,0.03203,0.645,0.15,NO
+OX-D,dry 1000 C 30 min,oxide thickness (um),pdg2000,0.02062,0.03203,0.644,0.15,NO
+OX-D,dry 1000 C 30 min,oxide thickness (um),icf+massoud_1985 thin,0.0332,0.03203,1.037,0.15,yes
+OX-D,dry 1000 C 60 min,oxide thickness (um),icf,0.03856,0.04924,0.783,0.15,NO
+OX-D,dry 1000 C 60 min,oxide thickness (um),pdg2000,0.03851,0.04924,0.782,0.15,NO
+OX-D,dry 1000 C 60 min,oxide thickness (um),icf+massoud_1985 thin,0.05394,0.04924,1.095,0.15,yes
+OX-D,dry 1000 C 120 min,oxide thickness (um),icf,0.06927,0.07855,0.882,0.15,yes
+OX-D,dry 1000 C 120 min,oxide thickness (um),pdg2000,0.06919,0.07855,0.881,0.15,yes
+OX-D,dry 1000 C 120 min,oxide thickness (um),icf+massoud_1985 thin,0.0901,0.07855,1.147,0.15,yes
+OX-D,dry 1000 C 240 min,oxide thickness (um),icf,0.1189,0.1267,0.939,0.15,yes
+OX-D,dry 1000 C 240 min,oxide thickness (um),pdg2000,0.1188,0.1267,0.938,0.15,yes
+OX-D,dry 1000 C 240 min,oxide thickness (um),icf+massoud_1985 thin,0.1502,0.1267,1.186,0.15,NO
+OX-D,dry 1100 C 30 min,oxide thickness (um),icf,0.05944,0.06931,0.858,0.15,yes
+OX-D,dry 1100 C 30 min,oxide thickness (um),pdg2000,0.05938,0.06931,0.857,0.15,yes
+OX-D,dry 1100 C 30 min,oxide thickness (um),icf+massoud_1985 thin,refused,0.069313,,0.15,
+OX-D,dry 1100 C 60 min,oxide thickness (um),icf,0.0991,0.1072,0.925,0.15,yes
+OX-D,dry 1100 C 60 min,oxide thickness (um),pdg2000,0.09902,0.1072,0.924,0.15,yes
+OX-D,dry 1100 C 60 min,oxide thickness (um),icf+massoud_1985 thin,refused,0.107182,,0.15,
+OX-D,dry 1100 C 120 min,oxide thickness (um),icf,0.1586,0.1651,0.960,0.15,yes
+OX-D,dry 1100 C 120 min,oxide thickness (um),pdg2000,0.1585,0.1651,0.960,0.15,yes
+OX-D,dry 1100 C 120 min,oxide thickness (um),icf+massoud_1985 thin,refused,0.165127,,0.15,
+OX-D,dry 1100 C 240 min,oxide thickness (um),icf,0.2455,0.2508,0.979,0.15,yes
+OX-D,dry 1100 C 240 min,oxide thickness (um),pdg2000,0.2454,0.2508,0.978,0.15,yes
+OX-D,dry 1100 C 240 min,oxide thickness (um),icf+massoud_1985 thin,refused,0.250833,,0.15,
+OX-W,wet 900 C 30 min,oxide thickness (um),icf,0.07701,0.07721,0.997,0.15,yes
+OX-W,wet 900 C 30 min,oxide thickness (um),pdg2000_h2o,0.07125,0.07721,0.923,0.15,yes
+OX-W,wet 900 C 60 min,oxide thickness (um),icf,0.1458,0.1443,1.010,0.15,yes
+OX-W,wet 900 C 60 min,oxide thickness (um),pdg2000_h2o,0.1353,0.1443,0.938,0.15,yes
+OX-W,wet 900 C 120 min,oxide thickness (um),icf,0.2665,0.2605,1.023,0.15,yes
+OX-W,wet 900 C 120 min,oxide thickness (um),pdg2000_h2o,0.2485,0.2605,0.954,0.15,yes
+OX-W,wet 900 C 240 min,oxide thickness (um),icf,0.4666,0.4507,1.035,0.15,yes
+OX-W,wet 900 C 240 min,oxide thickness (um),pdg2000_h2o,0.4374,0.4507,0.970,0.15,yes
+OX-W,wet 1000 C 30 min,oxide thickness (um),icf,0.2532,0.2546,0.994,0.15,yes
+OX-W,wet 1000 C 30 min,oxide thickness (um),pdg2000_h2o,0.2383,0.2546,0.936,0.15,yes
+OX-W,wet 1000 C 60 min,oxide thickness (um),icf,0.4109,0.4124,0.996,0.15,yes
+OX-W,wet 1000 C 60 min,oxide thickness (um),pdg2000_h2o,0.3884,0.4124,0.942,0.15,yes
+OX-W,wet 1000 C 120 min,oxide thickness (um),icf,0.6431,0.6448,0.997,0.15,yes
+OX-W,wet 1000 C 120 min,oxide thickness (um),pdg2000_h2o,0.6102,0.6448,0.946,0.15,yes
+OX-W,wet 1000 C 240 min,oxide thickness (um),icf,0.9786,0.9805,0.998,0.15,yes
+OX-W,wet 1000 C 240 min,oxide thickness (um),pdg2000_h2o,0.9313,0.9805,0.950,0.15,yes
+OX-W,wet 1100 C 30 min,oxide thickness (um),icf,0.453,0.455,0.996,0.15,yes
+OX-W,wet 1100 C 30 min,oxide thickness (um),pdg2000_h2o,0.4313,0.455,0.948,0.15,yes
+OX-W,wet 1100 C 60 min,oxide thickness (um),icf,0.6731,0.6753,0.997,0.15,yes
+OX-W,wet 1100 C 60 min,oxide thickness (um),pdg2000_h2o,0.6421,0.6753,0.951,0.15,yes
+OX-W,wet 1100 C 120 min,oxide thickness (um),icf,0.9859,0.9882,0.998,0.15,yes
+OX-W,wet 1100 C 120 min,oxide thickness (um),pdg2000_h2o,0.9419,0.9882,0.953,0.15,yes
+OX-W,wet 1100 C 240 min,oxide thickness (um),icf,1.429,1.432,0.998,0.15,yes
+OX-W,wet 1100 C 240 min,oxide thickness (um),pdg2000_h2o,1.367,1.432,0.955,0.15,yes

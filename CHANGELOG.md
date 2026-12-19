@@ -1,8 +1,21 @@
 # Changelog
 
-All notable changes to this project. Versions follow MAJOR.MINOR.PATCH; 2.0.0 is the first tagged release.
+All notable changes to this project. From 2026-12-18 versions restart as v0.00, v0.01, v0.02 ... one step per batch of
+updates (package version 0.0.N for v0.0N). v0.00 is the code as of 2026-12-12 (main at PR #15); the old 2.0.0 tag stays as history.
 
 ## [Unreleased]
+
+## [v0.01] - 2026-12-18
+
+### Added
+- `validation/suprem4gs/`: oxidation compared with SUPREM-IV.GS 1993 defaults on 24 recipes (dry and wet, 900-1100 C, 30-240 min), bands fixed before the runs. Wet `icf` agrees within 4 %; dry agrees within 6 % below 30 nm once the Massoud thin term is on.
+- OX-V1: Deal-Grove 1965 figure points and deviation tests (consistency only).
+- The exported OED supersaturation states its f_I set, K set and Si-consumption basis; substrate doping at or above 5e22 cm^-3 is refused; README Scope section (D-32).
+
+### Changed
+- Version numbering restarts at v0.00 (package 0.0.1 for v0.01).
+
+## [v0.00] - 2026-12-12 (everything below, up to PR #15)
 
 ### Added
 - Opt-in `massoud_thick="crossover"` (simulate_isothermal, final_thickness, time_for_thickness_numeric, simulate_recipe): a `massoud_1985*` set hands its dry B, B/A over to the Deal-Grove set past 650 A. Off by default; the warning (D-30) stays the default until the maintainer picks. D-31.
