@@ -1,7 +1,7 @@
 # SUPREM-IV.GS 1993 defaults: oxidation comparison (v0.01)
 
 A code-against-code check (model-form spread), not validation against measurements. SUPREM-IV.GS (cogenda/Suprem4
-`eb25a07`, Stanford 1993) was built and run in 1-D with its default `modelrc`; numbers are quoted as "SUPREM-IV.GS 1993
+`eb25a07`, Stanford 1993, public source) was compiled unchanged (only Makefile paths fixed) and run in 1-D with its default `modelrc`; numbers are quoted as "SUPREM-IV.GS 1993
 default" and are not used as parameters anywhere in this package. Bands were fixed before the runs (pre-registration in
 the private planning repo, research/1218/suprem4/PREREG.md); `oxidation_comparison.csv` holds every row.
 
