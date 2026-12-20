@@ -89,7 +89,7 @@ def demo_recipe_growth(outdir, n_frames=80):
     axW.set_xticks([])
     axW.tick_params(axis="x", which="both", bottom=False, top=False)
     axW.axhline(0.0, color="black", lw=ps.LW_THIN, ls=mf.DASHED, zorder=4)
-    axW.text(0.03, 0.0, "original\nsurface", transform=axW.get_yaxis_transform(), ha="left", va="bottom",
+    axW.text(0.97, -0.02 * lim, "original\nsurface", transform=axW.get_yaxis_transform(), ha="right", va="top",
              fontsize=6, zorder=5, bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.8))
     axW.set_ylabel("Position from original surface (nm)")
     si = axW.add_patch(Rectangle((0.15, -lim), 0.7, lim, color=ps.tint(mf.GREY, 0.25), lw=0))
