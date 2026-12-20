@@ -105,9 +105,9 @@ Linear-parabolic growth (ICF eqs 6.9-6.11):
 B = B_0\thinspace e^{-E_B/kT}, \quad \frac{B}{A} = \left(\frac{B}{A}\right)_0 e^{-E_{B/A}/kT}
 ```
 
-$B$ is the parabolic constant (oxidant diffusion through the oxide), $B/A$ the linear constant (interface reaction),
-$\tau$ the time offset of a starting oxide. Orientation enters by ICF eq 6.20, pressure by eqs 6.18-6.19. The
-package has the closed form $x(t)$ and its inverse $t(x)$.
+$`B`$ is the parabolic constant (oxidant diffusion through the oxide), $`B/A`$ the linear constant (interface reaction),
+$`\tau`$ the time offset of a starting oxide. Orientation enters by ICF eq 6.20, pressure by eqs 6.18-6.19. The
+package has the closed form $`x(t)`$ and its inverse $`t(x)`$.
 
 | set | source | range | default |
 |---|---|---|---|
@@ -118,17 +118,17 @@ package has the closed form $x(t)$ and its inverse $t(x)$.
 
 <p align="center"><img src="docs/figures/fig01_arrhenius_rate_constants.png" width="100%" alt="Rate constants of every named set"></p>
 
-**Figure 1.** (a) $B$ and (b) $B/A$ against $1000/T$ for every Deal-Grove set, (100), 1 atm: `icf` (ICF Table
+**Figure 1.** (a) $`B`$ and (b) $`B/A`$ against $`1000/T`$ for every Deal-Grove set, (100), 1 atm: `icf` (ICF Table
 6-1), the `pdg2000` rows (PDG Table 6.2), `massoud_1985` (Massoud 1985 Table III nodes) and `massoud_1985_fit` (its
 Arrhenius fits; both 800-1000 °C only). Solid: dry; dashed: wet. Dry `icf` and `pdg2000` coincide; the PDG wet rows
 lie below `icf`. Grey band: wet table extrapolated. [PDF](docs/figures/pdf/fig01_arrhenius_rate_constants.pdf)
 
 <p align="center"><img src="docs/figures/fig02_kinetics_and_validation.png" width="100%" alt="ODE against closed form"></p>
 
-**Figure 2.** (a) Oxide at 1000 °C from the ODE integrator (RK45, rtol $10^{-8}$, crosses) and the closed form
+**Figure 2.** (a) Oxide at 1000 °C from the ODE integrator (RK45, rtol $`10^{-8}`$, crosses) and the closed form
 (lines), set `icf`, thin set `none`, (100), 1 atm, bare start. (b) The dry curve on log axes with its linear (slope 1)
-and parabolic (slope 1/2) limits; $A^2/4B = 77$ min marks the turn from linear to parabolic, and the two limit
-lines cross at $A^2/B = 310$ min. [PDF](docs/figures/pdf/fig02_kinetics_and_validation.pdf)
+and parabolic (slope 1/2) limits; $`A^2/4B = 77`$ min marks the turn from linear to parabolic, and the two limit
+lines cross at $`A^2/B = 310`$ min. [PDF](docs/figures/pdf/fig02_kinetics_and_validation.pdf)
 
 <p align="center"><img src="docs/figures/fig03_parameter_set_deltas.png" width="100%" alt="Parameter-set deltas"></p>
 
@@ -140,23 +140,23 @@ lines cross at $A^2/B = 310$ min. [PDF](docs/figures/pdf/fig02_kinetics_and_vali
 <p align="center"><img src="docs/figures/fig04_orientation_and_consumption.png" width="100%" alt="Orientation and consumption"></p>
 
 **Figure 4.** (a) Dry oxide at 1000 °C on (111), (110) and (100), set `icf` with the ICF eq 6.20 orientation chain;
-only $B/A$ depends on orientation, $(B/A)_{111}/(B/A)_{100} = 1.68$. (b) Film position against the original surface:
-silicon consumed per unit oxide $N_{\mathrm{SiO_2}}/N_\mathrm{Si} = 2.2\times10^{22}/5\times10^{22} = 0.44$ (own
+only $`B/A`$ depends on orientation, $`(B/A)_{111}/(B/A)_{100} = 1.68`$. (b) Film position against the original surface:
+silicon consumed per unit oxide $`N_{\mathrm{SiO_2}}/N_\mathrm{Si} = 2.2\times10^{22}/5\times10^{22} = 0.44`$ (own
 calculation); 44 % of the oxide lies below the original surface, 56 % above. ICF Fig. 6.4's 2.2× expansion gives
 0.455 instead (DISPUTES). [PDF](docs/figures/pdf/fig04_orientation_and_consumption.pdf)
 
 ### Thin-oxide regime (Massoud)
 
-In dry O₂ the rate gains a term that decays over a length $L_2$ (Massoud et al. 1985 Part I Table I; ICF eqs
+In dry O₂ the rate gains a term that decays over a length $`L_2`$ (Massoud et al. 1985 Part I Table I; ICF eqs
 6.15-6.16):
 
 ```math
 \frac{dx}{dt} = \frac{B}{2x + A} + C_2\thinspace e^{-x/L_2}, \qquad C_2 = C_{2,0}\thinspace e^{-E_{C_2}/kT}
 ```
 
-Each thin set fixes which $B$ and $B/A$ go with $C_2$:
+Each thin set fixes which $`B`$ and $`B/A`$ go with $`C_2`$:
 
-| set | $B$, $B/A$ from | range | default |
+| set | $`B`$, $`B/A`$ from | range | default |
 |---|---|---|---|
 | `massoud_1985` | Massoud 1985 Table III | 800-1000 °C, 1 atm, (100) (111) | yes, in recipes |
 | `massoud_1985_fit` | Massoud 1985 Arrhenius fits | 800-1000 °C, 1 atm, (100) | |
@@ -175,15 +175,15 @@ Circles: Massoud and Plummer 1987 Fig. 5, eye-read ±5 Å. `massoud_1985` is wit
 
 <p align="center"><img src="docs/figures/demo_massoud_switch.gif" width="71%" alt="The thin-regime term fading"></p>
 
-Dry 900 °C, (100), bare start, with and without $C_2$ on the same $B$, $B/A$ (thin sets `none` and `icf_massoud`;
-$C_2$, $L_2$ from Massoud 1985 Part I Table I). Right: the two rate terms against thickness; dots mark the current
-film. The $C_2$ term dominates the first tens of ångström and fades over $L_2 = 69$ Å (dash-dot line).
+Dry 900 °C, (100), bare start, with and without $`C_2`$ on the same $`B`$, $`B/A`$ (thin sets `none` and `icf_massoud`;
+$`C_2`$, $`L_2`$ from Massoud 1985 Part I Table I). Right: the two rate terms against thickness; dots mark the current
+film. The $`C_2`$ term dominates the first tens of ångström and fades over $`L_2 = 69`$ Å (dash-dot line).
 
 ### Furnace recipes
 
 A recipe is a YAML file checked against `src/oxidation_kinetics/schemas/recipe_v1.json`: steps with a duration, a
 temperature or linear ramp and an ambient (inert, dry, wet), plus the parameter sets. `run_recipe` validates the
-file, integrates growth step by step, sums the boron thermal budget $\int D_B\thinspace dt$ (ICF Table 7.2) and returns a
+file, integrates growth step by step, sums the boron thermal budget $`\int D_B\thinspace dt`$ (ICF Table 7.2) and returns a
 provenance block.
 
 <p align="center"><img src="docs/figures/fig06_furnace_recipe.png" width="71%" alt="Example furnace recipe"></p>
@@ -207,26 +207,26 @@ wet extrapolation below 900 °C. [PDF](docs/figures/pdf/fig08_recipe_design_map.
 
 The Monte Carlo varies furnace temperature, soak time, pressure, native oxide and ramp duration (seeded
 `numpy.random.Generator`). Capability is
-$C_\mathrm{pk} = \min(\mathrm{USL} - \mu,~\mu - \mathrm{LSL})/3\sigma$, and every value carries its scenario:
+$`C_\mathrm{pk} = \min(\mathrm{USL} - \mu,~\mu - \mathrm{LSL})/3\sigma`$, and every value carries its scenario:
 `A_whole_recipe` (whole recipe, ±2 % of 0.7406 µm) or `B_isothermal_soak` (soak alone from native oxide, ±2.5 % of
 0.7381 µm). All sigmas and spec limits are assumptions (D-11).
 
 <p align="center"><img src="docs/figures/fig09_monte_carlo_cpk.png" width="71%" alt="Scenario A histograms"></p>
 
 **Figure 9.** Final thickness for scenario `A_whole_recipe`, wet `icf`, 20 000 runs per panel (seeds 1-3), spec
-±2 % (LSL, USL), normal fits. $C_\mathrm{pk}$: (a) baseline 0.64, (b) with pressure feed-forward 0.78, (c) also
-$\sigma_T = 0.5$ °C 1.90. [PDF](docs/figures/pdf/fig09_monte_carlo_cpk.pdf)
+±2 % (LSL, USL), normal fits. $`C_\mathrm{pk}`$: (a) baseline 0.64, (b) with pressure feed-forward 0.78, (c) also
+$`\sigma_T = 0.5`$ °C 1.90. [PDF](docs/figures/pdf/fig09_monte_carlo_cpk.pdf)
 
 <p align="center"><img src="docs/figures/fig10_cpk_vs_temperature_sigma.png" width="71%" alt="Cpk against temperature sigma"></p>
 
-**Figure 10.** $C_\mathrm{pk}$ of scenario A (whole recipe) and scenario B (isothermal soak) against $\sigma_T$, at
+**Figure 10.** $`C_\mathrm{pk}`$ of scenario A (whole recipe) and scenario B (isothermal soak) against $`\sigma_T`$, at
 pressure sigma 1 % (solid) and 0.1 % (dashed); wet 150 min at 1000 °C, (100), `icf`; 20 000 runs per point, fixed
 seeds. Dotted: 1.33 and 1.67. Without feed-forward neither scenario reaches 1.33; scenario B gives 0.47 at 3 °C.
 [PDF](docs/figures/pdf/fig10_cpk_vs_temperature_sigma.pdf)
 
 <p align="center"><img src="docs/figures/demo_cpk_vs_sigma.gif" width="71%" alt="Cpk demo"></p>
 
-Deviation from target of both scenarios as $\sigma_T$ grows, with each scenario's $C_\mathrm{pk}$ (wet 1000 °C,
+Deviation from target of both scenarios as $`\sigma_T`$ grows, with each scenario's $`C_\mathrm{pk}`$ (wet 1000 °C,
 150 min, `icf`, pressure sigma 1 %, fixed seeds; D-11).
 
 <p align="center"><img src="docs/figures/fig11_sensitivity_tornado.png" width="71%" alt="Sensitivity tornado"></p>
@@ -237,7 +237,7 @@ duration move it about 1 Å. [PDF](docs/figures/pdf/fig11_sensitivity_tornado.pd
 
 ### Oxidation-enhanced diffusion
 
-A growing oxide injects silicon interstitials. With $f_I$ the interstitial fraction of a dopant's diffusion
+A growing oxide injects silicon interstitials. With $`f_I`$ the interstitial fraction of a dopant's diffusion
 (Antoniadis and Moskowitz 1982, AM82, eqs 1, 3, 15):
 
 ```math
@@ -245,7 +245,7 @@ A growing oxide injects silicon interstitials. With $f_I$ the interstitial fract
 \frac{C_I}{C_I^*} = 1 + \frac{K_I}{C_I^*}\left(\frac{dx}{dt}\right)^{1/2}
 ```
 
-time-averaged by AM82 eqs 5a and 17; the vacancy side follows eq 14. $`K_I/C_I^*`$, $f_I$ and $\tau_V$ exist at 1000,
+time-averaged by AM82 eqs 5a and 17; the vacancy side follows eq 14. $`K_I/C_I^*`$, $`f_I`$ and $`\tau_V`$ exist at 1000,
 1090 and 1100 °C only, and the package uses them there alone.
 
 <p align="center"><img src="docs/figures/fig12_oxidation_enhanced_diffusion.png" width="100%" alt="Oxidation-enhanced diffusion"></p>
@@ -309,7 +309,7 @@ Refused (`RefusalError`):
   recipe;
 - OED at a temperature AM82 did not tabulate, a species away from its AM82 temperature, or `f_I` set `icf`;
 - a Cpk without a scenario label; unknown set names; units that differ from the engine's; unreadable recipe versions;
-- a substrate concentration at or above the Si atom density, $5\times10^{22}~\mathrm{cm^{-3}}$.
+- a substrate concentration at or above the Si atom density, $`5\times10^{22}~\mathrm{cm^{-3}}`$.
 
 Wet oxidation below 900 °C runs with an `ExtrapolationWarning`; the figures shade it.
 
@@ -392,7 +392,7 @@ Cite with [`CITATION.cff`](CITATION.cff) and cite the physics sources in `PROVEN
    **36** (1965) 3770.
 3. J. D. Plummer, M. D. Deal and P. B. Griffin, *Silicon VLSI Technology*, Table 6.2 (web draft; register C-05).
 4. H. Z. Massoud, J. D. Plummer and E. A. Irene, "Thermal oxidation of silicon in dry oxygen: growth-rate
-   enhancement in the thin regime, I," *J. Electrochem. Soc.* **132** (1985) 2685. $C_2$, $L_2$ (Table I).
+   enhancement in the thin regime, I," *J. Electrochem. Soc.* **132** (1985) 2685. $`C_2`$, $`L_2`$ (Table I).
 5. H. Z. Massoud, J. D. Plummer and E. A. Irene, dry-oxidation kinetics, *J. Electrochem. Soc.* **132** (1985),
    Table III and Arrhenius fits.
 6. H. Z. Massoud and J. D. Plummer, *J. Appl. Phys.* **62** (1987); time form, Fig. 5 data.
