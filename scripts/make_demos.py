@@ -36,14 +36,21 @@ from oxidation_kinetics.kinetics import (  # noqa: E402
 )
 from oxidation_kinetics.thin import massoud_delta_rate, simulate_isothermal  # noqa: E402
 
-FPS, DPI, SIZE = 12, 120, ps.figsize(ps.ONEHALF, 0.5)    # README display; each GIF stays under 1 MB
+# 1000 px wide frames (ONEHALF width at 200 dpi), shown at 71 % of the README width so the text matches the figures;
+# gifsicle -O3 (when installed) shrinks each file losslessly.
+FPS, DPI, SIZE = 12, 200, ps.figsize(ps.ONEHALF, 0.5)
 N_MC = 20000
 
 
 def save(anim, fig, outdir, name):
+    import shutil
+    import subprocess
+
     path = Path(outdir) / name
     anim.save(path, writer=PillowWriter(fps=FPS), dpi=DPI)
     plt.close(fig)
+    if shutil.which("gifsicle"):
+        subprocess.run(["gifsicle", "-O3", "--batch", str(path)], check=True)
     return path
 
 
@@ -82,12 +89,13 @@ def demo_recipe_growth(outdir, n_frames=80):
     axW.set_xticks([])
     axW.tick_params(axis="x", which="both", bottom=False, top=False)
     axW.axhline(0.0, color="black", lw=ps.LW_THIN, ls=mf.DASHED, zorder=4)
-    axW.text(0.5, 8, "original surface", ha="center", va="bottom", fontsize=6.5, zorder=5)
-    axW.set_ylabel("Position (nm)")
+    axW.text(0.97, -0.02 * lim, "original\nsurface", transform=axW.get_yaxis_transform(), ha="right", va="top",
+             fontsize=6, zorder=5, bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.8))
+    axW.set_ylabel("Position from original surface (nm)")
     si = axW.add_patch(Rectangle((0.15, -lim), 0.7, lim, color=ps.tint(mf.GREY, 0.25), lw=0))
     ox = axW.add_patch(Rectangle((0.15, 0.0), 0.7, 0.0, color=mf.BLUE, alpha=0.45, lw=0))
-    lab = axW.text(0.5, -lim * 0.9, "", ha="center", fontsize=7)
-    axW.text(0.5, -lim * 0.55, "Si", ha="center", fontsize=8)
+    lab = axW.text(0.5, 0.0, "", ha="center", va="bottom", fontsize=7, zorder=6)
+    axW.text(0.5, -lim * 0.9, "Si", ha="center", va="bottom", fontsize=8)
     fig.tight_layout(pad=0.3, h_pad=0.3, w_pad=0.6)
 
     def update(k):
@@ -104,7 +112,8 @@ def demo_recipe_growth(outdir, n_frames=80):
         si.set_height(lim - e)
         ox.set_y(-e)
         ox.set_height(e + a)
-        lab.set_text(f"oxide {xk * 1e3:.0f} nm")
+        lab.set_text(f"SiO$_2$\n{xk * 1e3:.0f} nm")
+        lab.set_y(a + 0.02 * lim)                         # just above the oxide surface
         return lT, lX, banner, si, ox, lab
 
     anim = FuncAnimation(fig, update, frames=n_frames, blit=False)
@@ -201,12 +210,14 @@ def demo_massoud_switch(outdir, n_frames=72):
     axr.semilogy(xs / A_TO_UM, r_c2, color=mf.SKY, ls=mf.DOTTED, label=r"$C_2\,e^{-x/L_2}$")
     axr.semilogy(xs / A_TO_UM, r_dg + r_c2, color=mf.BLUE, label="total")
     axr.axvline(MASSOUD["100"]["L2_um"] / A_TO_UM, color=mf.GREY, lw=ps.LW_THIN, ls=mf.DASHDOT)
-    vline = axr.axvline(0.0, color="black", lw=ps.LW)
+    axr.text(MASSOUD["100"]["L2_um"] / A_TO_UM, 0.97, r" $L_2$", transform=axr.get_xaxis_transform(), ha="left",
+             va="top", fontsize=7, color=mf.GREY)
+    dots, = axr.plot([], [], "o", ms=3.5, color="black", zorder=5)        # the current film on each rate curve
     axr.set_xlim(0.0, xs[-1] / A_TO_UM)
     axr.set_ylim(min(r_c2) * 0.05, max(r_dg + r_c2) * 1.5)
     axr.set_xlabel(r"Oxide thickness $x$ (" + mf.ANG + ")")
     axr.set_ylabel(r"$dx/dt$ (" + mf.ANG + "/min)")
-    mf.frame_legend(axr, loc="lower center", bbox_to_anchor=(0.62, 0.0), fontsize=6.5)
+    mf.frame_legend(axr, loc="lower left", fontsize=6.5)
     fig.tight_layout(pad=0.3, w_pad=0.8)
 
     def update(k):
@@ -216,10 +227,10 @@ def demo_massoud_switch(outdir, n_frames=72):
         xk = float(np.interp(frames[k], t, x_c2))
         rd = float(B / (2.0 * xk + A))
         rc = float(massoud_delta_rate(xk, temp, "100"))
-        vline.set_xdata([xk / A_TO_UM, xk / A_TO_UM])
+        dots.set_data([xk / A_TO_UM] * 3, [rd / A_TO_UM, rc / A_TO_UM, (rd + rc) / A_TO_UM])
         clock.set_text(f"$t = {frames[k]:.0f}$ min\n" + r"$C_2$ term: " + f"{100.0 * rc / (rd + rc):.0f}"
                        + r"$\,\%$ of rate")
-        return lD, lC, vline, clock
+        return lD, lC, dots, clock
 
     anim = FuncAnimation(fig, update, frames=n_frames, blit=False)
     return save(anim, fig, outdir, "demo_massoud_switch.gif"), {

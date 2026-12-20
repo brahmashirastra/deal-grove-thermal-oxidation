@@ -289,3 +289,38 @@ Effect on Lie 1982 Fig. 7 past 650 A (model/data - 1): warn mode +1 to +29 % (+1
 Chosen: drafted only, default stays A (warn). The maintainer picks A, B or C (Track tcad-defer-1212-massoudthick).
 Consequence: no output changes unless massoud_thick="crossover" is passed; YAML recipes cannot select it yet (would need a schema field once B is picked).
 
+## D-32 oxidation: the OED record states its convention; impossible doping is refused; README scope
+Context: tcad-plan DONE.md D10-D12. The exported supersaturation did not say which f_I and K sets made it, a substrate doping of 1e30 cm^-3 was accepted, and the README had no Scope section.
+Options: doping A refuse or warn above a level where growth is enhanced (no sourced level); B refuse only at or above the silicon atom density.
+Chosen: B. The record adds `quantity`, `f_I_set` `am82`, `K_set` `am82_eq5a` and `si_consumed_fraction`; fields are added only, so the thermal-history schema stays 1.0. A warning level for doping-enhanced oxidation stays open.
+Consequence: `tests/test_io_thermal_history.py`; README Scope section; implant D-40 refuses this record.
+Register: C-49 (open).
+
+## D-33 oxidation: two design constants get their entry (provenance BROKEN x2, Dec 18)
+Context: `scripts/check_provenance.py` flagged two design choices that named no DECISIONS entry: `io.py#NET_DOPING_RTOL` and `recipe_io.py#DEFAULT_CONDITIONS`.
+Chosen: (a) `NET_DOPING_RTOL = 1e-12`: the relative tolerance for Vol I ch01 invariant 3 (net doping in the export equals net doping in the run). The export only copies and sums arrays, so the only legitimate difference is floating-point round-off; 1e-12 is about 10^4 times double-precision epsilon, room for summing a few thousand cells, and far below any physical difference. (b) `DEFAULT_CONDITIONS`: a recipe that names no conditions means a bare (100) wafer at 1 atm, the common lab case and the conditions every built-in parameter set was measured at; any other value must be written in the recipe.
+Decided by: the assistant, as design choices with no printed source; the maintainer may change them.
+Consequence: no output changes; provenance BROKEN 2 -> 0.
+
+## D-34 oxidation: the thermal-history export and the OED record are frozen at v0.02 (Dec 18)
+Context: planned versions stop after v0.02 and the device code starts (2027-01-02); the implant and device codes read this export.
+Chosen: thermal-history schema 1.0 and the OED record fields (quantity, value, temperature_C, f_I_set, K_set, si_consumed_fraction; D-32) change only with a new schema version and a DECISIONS entry. Later versions are small (v0.0N): new data, bug fixes, the maintainer's decisions. Twin entry: D-49 in the implant repo.
+Decided by: the maintainer (plan), recorded by the assistant.
+
+## D-35 oxidation: v0.01, v0.02 and the planned v0.03 ship as one v0.01; comparison data in the package (Dec 20)
+Context: the maintainer asked to condense PRs #16 (v0.01) and #17 (v0.02) and to fold in the planned v0.03 (live-page
+upgrade; figures comparing printed results, SUPREM-IV and this package) as one release, v0.01. D-34 said "frozen at
+v0.02"; the frozen content is unchanged, now released as v0.01.
+Options: (data) A keep comparison data only in tests/ and validation/; B ship it in the package so the figures, the
+live page and the tests read one copy. (figures in the README) A plain markdown images, scaled to the page width; B
+HTML images at a width proportional to the figure's physical width.
+Chosen: one version, v0.01 = package 0.0.1. Data B: `src/oxidation_kinetics/data/reference/`, loaded by
+`oxidation_kinetics.reference`; measurement files are byte-identical copies of tests/data (tests/test_reference_data.py;
+specs keep pointing at tests/data); never used as parameters. SUPREM-IV.GS rebuilt from cogenda/Suprem4 `eb25a07`
+(32-bit, unchanged source); `validation/suprem4gs/run_suprem4.py` runs one point per run, because a restarted
+`diffuse` step gives 1.2 % less oxide than one step of the same total time (dry 900 C, 2 x 30 min), and it stops if
+any v0.01 value is not reproduced. Figures B: SINGLE 49 %, ONEHALF 71 %, DOUBLE 100 %, so text sizes match. GIFs:
+1000 px wide (200 dpi), gifsicle -O3, the D-20 1 MB budget kept.
+Decided by: the maintainer (one release, scope); the assistant (data location, widths, GIF size: design choices).
+Consequence: Figures 13-15 and their report blocks; package 0.0.1; no model output changes.
+Register: none.

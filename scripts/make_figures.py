@@ -37,8 +37,10 @@ from scipy.stats import norm  # noqa: E402
 from oxidation_kinetics import examples, load_recipe, recipe_segments, run_recipe, validate_recipe  # noqa: E402
 from oxidation_kinetics import oed as oedm  # noqa: E402
 from oxidation_kinetics import paperstyle as ps  # noqa: E402
+from oxidation_kinetics import reference as ref  # noqa: E402
 from oxidation_kinetics.capability import VariationModel, capability, monte_carlo, recipe_monte_carlo  # noqa: E402
 from oxidation_kinetics.constants import C_TO_K  # noqa: E402
+from oxidation_kinetics.errors import RefusalError  # noqa: E402
 from oxidation_kinetics.kinetics import (  # noqa: E402
     A_TO_UM,
     SI_CONSUMED_FRACTION,
@@ -49,7 +51,7 @@ from oxidation_kinetics.kinetics import (  # noqa: E402
 )
 from oxidation_kinetics.recipe import Segment, simulate_recipe  # noqa: E402
 from oxidation_kinetics.sensitivity import sensitivity_tornado  # noqa: E402
-from oxidation_kinetics.thin import simulate_isothermal, time_form_thickness  # noqa: E402
+from oxidation_kinetics.thin import final_thickness, simulate_isothermal, time_form_thickness  # noqa: E402
 
 # ---------------------------------------------------------------------------------------------------------------
 # Style: src/oxidation_kinetics/paperstyle.py (identical in both process repositories) plus the names used here
@@ -385,9 +387,10 @@ def thin_curve(name, t, temp, x0_um):
 def fig05(outdir):
     stem = "fig05_thin_oxide_massoud"
     caption = "Thin dry oxide at 800-1000 °C: the thin-regime sets against Massoud 1987 Fig. 5"
-    source = ("Data: Massoud & Plummer 1987 Fig. 5 (eye-read, ±5 Å). Models: thin sets none, icf_massoud, "
-              "massoud_1985, massoud_1985_fit (C2 form) and the 1987 time form; dry (100), 1 atm, 20 Å start.")
     data = yaml.safe_load(FIG5.read_text(encoding="utf-8"))
+    source = ("Data: Massoud & Plummer 1987 Fig. 5 (eye-read, ±5 Å). Models: thin sets none, icf_massoud, "
+              f"massoud_1985, massoud_1985_fit (C2 form) and the 1987 time form; dry (100), 1 atm, {data['x0_A']:g} Å "
+              "start.")
     x0 = data["x0_A"] * A_TO_UM
     nums = {"start thickness A": data["x0_A"]}
     fig, axes = plt.subplots(1, 3, figsize=(ps.DOUBLE, PANEL_H + 0.4))
@@ -464,7 +467,9 @@ def fig06(outdir):
         t0 += sg["duration_min"]
     for b0, b1, amb in bands:
         name = AMBIENT_LABEL[amb] if b1 - b0 > 25.0 else AMBIENT_SHORT[amb]
-        ax1.text(0.5 * (b0 + b1), 0.95, name, transform=ax1.get_xaxis_transform(), ha="center", va="top", fontsize=7)
+        at_edge = b0 == 0.0 and b1 - b0 < 15.0          # a narrow first band: left-align so the name stays inside
+        ax1.text(b0 + 1.0 if at_edge else 0.5 * (b0 + b1), 0.95, name, transform=ax1.get_xaxis_transform(),
+                 ha="left" if at_edge else "center", va="top", fontsize=7)
     ax2.plot(arr["t_min"], arr["x_um"] * 1e3, color=BLUE, lw=ps.LW)
     ax2.set_ylabel(r"Oxide thickness $x_\mathrm{ox}$ (nm)")
     ax2.set_xlabel(r"Time $t$ (min)")
@@ -559,8 +564,13 @@ def fig08(outdir):
     cs = ax.contour(t_soak, T_soak, Z, levels=levels[1:-1], colors="#222222", linewidths=ps.LW_THIN)
     labels = ax.clabel(cs, fmt=lambda v: f"{v * 1e3:.0f} nm" if v < 1 else f"{v:g} " + UM, fontsize=7,
                        inline_spacing=3)
+    fig.canvas.draw()
+    inside = ax.get_window_extent()
     for lab in labels:
         lab.set_path_effects([patheffects.withStroke(linewidth=2.0, foreground="white")])
+        bb = lab.get_window_extent(fig.canvas.get_renderer())
+        if bb.x0 < inside.x0 or bb.y0 < inside.y0 or bb.x1 > inside.x1 or bb.y1 > inside.y1:
+            lab.remove()                                # a contour label cut by the frame is dropped
     # Below the wet table's valid range: greyed out, with its boundary drawn.
     ax.axhspan(800.0, WET_TABLE_VALID_MIN_C, facecolor="white", alpha=0.55, lw=0)
     ax.axhline(WET_TABLE_VALID_MIN_C, color=GREY, lw=ps.LW_THIN, ls=DASHED)
@@ -577,9 +587,9 @@ def fig08(outdir):
     T0, t0 = wet.temp_start_c, wet.duration_min
     x_nom = run_recipe(EXAMPLE)["final_um"]
     ax.plot(t0, T0, "o", ms=4.5, mfc="white", mec="#222222", mew=0.7)
-    txt = ax.annotate(f"example recipe, {x_nom * 1e3:.0f} nm", (t0, T0), xytext=(-6, -6), textcoords="offset points",
-                      ha="right", va="top", color="#222222", fontsize=7)
-    txt.set_path_effects([patheffects.withStroke(linewidth=2.0, foreground="white")])
+    ax.annotate(f"example recipe, {x_nom * 1e3:.0f} nm", (t0, T0), xytext=(-6, -6), textcoords="offset points",
+                ha="right", va="top", color="#222222", fontsize=7,
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.9))
     ax.set_xlabel(r"Wet soak time (min)")
     ax.set_ylabel("Soak temperature (" + DEGC + ")")
     fig.tight_layout()
@@ -634,8 +644,10 @@ def fig09(outdir):
         ax.text(0.97, 0.72, r"$C_\mathrm{pk} = " + f"{cap['cpk']:.2f}$", transform=ax.transAxes, ha="right",
                 va="top", color=c)
         if k == 0:                                   # spec limits labelled once
-            ax.text(lsl, 0.5, "LSL", transform=ax.get_xaxis_transform(), ha="right", va="center", fontsize=7)
-            ax.text(usl, 0.5, "USL", transform=ax.get_xaxis_transform(), ha="left", va="center", fontsize=7)
+            ax.annotate("LSL", (lsl, 0.5), xycoords=ax.get_xaxis_transform(), xytext=(-3, 0),
+                        textcoords="offset points", ha="right", va="center", fontsize=7)
+            ax.annotate("USL", (usl, 0.5), xycoords=ax.get_xaxis_transform(), xytext=(3, 0),
+                        textcoords="offset points", ha="left", va="center", fontsize=7)
         ps.panel_label(ax, "abc"[k])
         nums[f"{name} Cpk"] = cap["cpk"]
         nums[f"{name} sigma A"] = sd
@@ -788,7 +800,176 @@ def fig12(outdir):
     return stem, caption, source, nums
 
 
-FIGURES = [fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08, fig09, fig10, fig11, fig12]
+# ---------------------------------------------------------------------------------------------------------------
+# Comparison with printed data and SUPREM-IV.GS (data in src/oxidation_kinetics/data/reference/)
+# ---------------------------------------------------------------------------------------------------------------
+
+SUPREM = dict(color="black", ls=(0, (3.0, 1.6)), lw=ps.LW_THIN)       # SUPREM-IV.GS 1993 curves, every figure
+SUPREM_LABEL = "SUPREM-IV.GS 1993"
+
+
+def temp_colors(temps):
+    """One colour per temperature, light (cold) to dark magenta (hot), from the paper ramp."""
+    cmap = ps.ramp_cmap()
+    lo, hi = min(temps), max(temps)
+    return {t: cmap(0.3 + 0.7 * (t - lo) / max(hi - lo, 1)) for t in temps}
+
+
+def loglog_interp(t_new, t, x):
+    return np.exp(np.interp(np.log(t_new), np.log(t), np.log(x)))
+
+
+def dg1965_model(env, temp, t_min):
+    """This package under Deal and Grove 1965's conditions (as tests/test_validation_dg1965.py): set icf, (111),
+    dry from 230 A, wet at 640 Torr H2O."""
+    p_atm = 640 / 760 if env == "wet" else 1.0
+    B, _, A = rate_constants(float(temp), env, "111", p_atm, "icf")
+    return dg_thickness_analytic(np.asarray(t_min, float), B, A, 0.023 if env == "dry" else 0.0)
+
+
+def fig13(outdir):
+    stem = "fig13_dg1965_suprem"
+    caption = "Deal and Grove 1965 measurements, SUPREM-IV.GS and this package, (111) silicon"
+    source = ("Data: Deal & Grove 1965 Figs. 1 (wet, 640 Torr H2O) and 2 (dry), 103 points. This package: set icf, "
+              "(111), dry from 230 Å, wet at 0.842 atm. SUPREM-IV.GS 1993 default modelrc, same conditions "
+              "(validation/suprem4gs/run_suprem4.py). Deviations over points >= 300 Å.")
+    pts = ref.dg1965_points()
+    col = temp_colors(sorted(set(pts["dry"]) | set(pts["wet"])))     # one colour per temperature in both panels
+    nums = {}
+    fig, axes = plt.subplots(1, 2, figsize=(ps.DOUBLE, PANEL_H + 0.7))
+    for k, (ax, env) in enumerate(zip(axes, ("dry", "wet"))):
+        sup = ref.suprem4gs_curves(f"dg1965_{env}")
+        temps = sorted(pts[env])
+        dev_ours, dev_sup = [], []
+        for temp in temps:
+            d = np.array(pts[env][temp])
+            ts, xs = sup[temp]
+            t = np.geomspace(min(d[:, 0].min(), ts[0]) * 0.8, max(d[:, 0].max(), ts[-1]) * 1.1, 200)
+            ax.plot(t, dg1965_model(env, temp, t), color=col[temp], lw=ps.LW)
+            ax.plot(ts, xs, **SUPREM)
+            ax.plot(d[:, 0], d[:, 1], marker="o", color=col[temp], **ps.DATA_MARKER)
+            keep = d[:, 1] >= 0.030
+            dev_ours += list(dg1965_model(env, temp, d[keep, 0]) / d[keep, 1] - 1)
+            dev_sup += list(loglog_interp(d[keep, 0], ts, xs) / d[keep, 1] - 1)
+        nums[f"{env} this package median |dev| %"] = 100 * np.median(np.abs(dev_ours))
+        nums[f"{env} SUPREM-IV median |dev| %"] = 100 * np.median(np.abs(dev_sup))
+        nums[f"{env} points >= 300 A"] = len(dev_ours)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlabel(r"Oxidation time $t$ (min)")
+        ax.set_title("dry O$_2$" if env == "dry" else "wet, 640 Torr H$_2$O", fontsize=8)
+        ps.panel_label(ax, "ab"[k])
+    axes[0].set_ylabel(r"Oxide thickness $x_\mathrm{ox}$ (" + UM + ")")
+    handles = [Line2D([], [], color=GREY, lw=ps.LW, label="this package, " + ps.setname("icf")),
+               Line2D([], [], label=SUPREM_LABEL, **SUPREM),
+               Line2D([], [], marker="o", color=GREY, label="Deal and Grove 1965", **ps.DATA_MARKER)]
+    handles += [Line2D([], [], color=c, lw=ps.LW + 0.4, label=f"{tc} " + DEGC) for tc, c in col.items()]
+    fig.tight_layout(rect=(0, 0.13, 1, 1))
+    frame_legend(fig, handles=handles, loc="lower center", ncol=5, bbox_to_anchor=(0.5, 0.0), fontsize=7,
+                 handlelength=1.8, columnspacing=1.4)
+    finish(fig, outdir, stem)
+    return stem, caption, source, nums
+
+
+def fig14(outdir):
+    stem = "fig14_massoud1987_suprem"
+    caption = "Thin dry oxide: Massoud 1987 measurements, SUPREM-IV.GS and this package, (100) silicon"
+    source = ("Data: Massoud & Plummer 1987 Fig. 5 (eye-read, ±5 Å). This package: thin sets massoud_1985 and none "
+              "(Deal-Grove only, icf), dry (100), 1 atm, 12.5 Å start. SUPREM-IV.GS 1993 default modelrc from "
+              "12.5 Å (its own thin-oxide term on).")
+    m = ref.massoud1987_points()
+    x0 = m["x0_A"] * A_TO_UM
+    sup = ref.suprem4gs_curves("massoud1987_dry")
+    nums = {}
+    fig, axes = plt.subplots(1, 3, figsize=(ps.DOUBLE, PANEL_H + 0.4))
+    for k, (ax, temp) in enumerate(zip(axes, (800, 900, 1000))):
+        pts = np.array(m["points"][temp], dtype=float)
+        t = np.linspace(0.0, pts[-1, 0] * 1.04, 200)
+        for name, ls in (("massoud_1985", SOLID), ("none", DASHED)):
+            ax.plot(t, thin_curve(name, t, float(temp), x0) / A_TO_UM, color=SET_COLOR[name], ls=ls)
+        ts, xs = sup[temp]
+        ax.plot(np.r_[0.0, ts], np.r_[m["x0_A"], np.asarray(xs) / A_TO_UM], **SUPREM)
+        ax.plot(pts[:, 0], pts[:, 1], marker="o", color="black", **ps.DATA_MARKER)
+        s_at = np.interp(pts[:, 0], ts, xs) / A_TO_UM
+        o_at = np.array([thin_curve("massoud_1985", np.array([0.0, tt]), float(temp), x0)[-1] / A_TO_UM
+                         for tt in pts[:, 0]])
+        nums[f"{temp} C SUPREM-IV worst deviation %"] = 100 * max((s_at - pts[:, 1]) / pts[:, 1], key=abs)
+        nums[f"{temp} C massoud_1985 worst deviation %"] = 100 * max((o_at - pts[:, 1]) / pts[:, 1], key=abs)
+        ax.set_xlim(0.0, t[-1])
+        ax.set_ylim(0.0, None)
+        ax.text(0.95, 0.06, f"{temp} " + DEGC, transform=ax.transAxes, ha="right", va="bottom")
+        ax.set_xlabel(r"Oxidation time $t$ (min)")
+        ps.panel_label(ax, "abc"[k])
+    axes[0].set_ylabel(r"Oxide thickness $x_\mathrm{ox}$ (" + ANG + ")")
+    handles = [Line2D([], [], color=SET_COLOR["massoud_1985"], ls=SOLID, label=ps.setname("massoud_1985")),
+               Line2D([], [], color=SET_COLOR["none"], ls=DASHED, label=ps.setname("none") + " (Deal-Grove only)"),
+               Line2D([], [], label=SUPREM_LABEL, **SUPREM),
+               Line2D([], [], marker="o", color="black", label="Massoud and Plummer 1987, Fig. 5", **ps.DATA_MARKER)]
+    fig.tight_layout(rect=(0, 0.11, 1, 1))
+    frame_legend(fig, handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.0), fontsize=7)
+    finish(fig, outdir, stem)
+    return stem, caption, source, nums
+
+
+SUPREM_GRID_SETS = {"dry": (("icf", dict(dg_set="icf", use_massoud=False)),
+                            ("icf + massoud_1985", dict(dg_set="icf", thin_set="massoud_1985"))),
+                    "wet": (("icf", dict(dg_set="icf", use_massoud=False)),
+                            ("pdg2000_h2o", dict(dg_set="pdg2000_h2o", use_massoud=False)))}
+
+
+def fig15(outdir):
+    stem = "fig15_suprem_ratio"
+    caption = "This package against SUPREM-IV.GS on the 24-recipe grid, (100) silicon"
+    source = ("SUPREM-IV.GS 1993 default modelrc (starts at 10 Å); this package from bare silicon; 900-1100 °C, "
+              "30-240 min, 1 atm. Bands fixed before the runs: 30 % below 30 nm, 15 % above "
+              "(validation/suprem4gs/README.md).")
+    nums = {}
+    fig, axes = plt.subplots(1, 2, figsize=(ps.DOUBLE, PANEL_H + 0.2), sharey=True)
+    markers = {900: "o", 1000: "s", 1100: "^"}
+    for k, (ax, env) in enumerate(zip(axes, ("dry", "wet"))):
+        sup = ref.suprem4gs_curves(f"grid100_{env}")
+        x_lo, x_hi = 0.008, 2.0
+        ax.fill_between([x_lo, 0.030], 0.70, 1.30, color=ps.tint(GREY, 0.12), lw=0)
+        ax.fill_between([0.030, x_hi], 0.85, 1.15, color=ps.tint(GREY, 0.12), lw=0)
+        ax.axhline(1.0, color=GREY, lw=ps.LW_THIN, ls=DOTTED)
+        for j, (name, kw) in enumerate(SUPREM_GRID_SETS[env]):
+            c = (BLUE, GREEN)[j] if env == "dry" else (BLUE, VIOLET)[j]
+            ratios = []
+            for temp in (900, 1000, 1100):
+                ts, xs = sup[temp]
+                for tm in (30.0, 60.0, 120.0, 240.0):
+                    xs_t = xs[ts.index(tm)]
+                    try:
+                        ours = float(final_thickness(tm, float(temp), env, **kw))
+                    except RefusalError:
+                        continue                       # massoud_1985 refuses 1100 C: not plotted
+                    ratios.append(ours / xs_t)
+                    ax.plot(xs_t, ours / xs_t, marker=markers[temp], color=c, ms=3.2, mfc="white" if j else c,
+                            mew=0.6, ls="none")
+            nums[f"{env} {name} ratio min"] = min(ratios)
+            nums[f"{env} {name} ratio max"] = max(ratios)
+            nums[f"{env} {name} points"] = len(ratios)
+        ax.set_xscale("log")
+        ax.set_xlim(x_lo, x_hi)
+        ax.set_ylim(0.3, 1.3)
+        ax.set_xlabel(r"SUPREM-IV.GS oxide $x_\mathrm{SUPREM}$ (" + UM + ")")
+        ax.set_title("dry O$_2$" if env == "dry" else "wet (H$_2$O), 1 atm", fontsize=8)
+        ps.panel_label(ax, "ab"[k])
+        h = [Line2D([], [], marker="o", color=((BLUE, GREEN)[j] if env == "dry" else (BLUE, VIOLET)[j]), ms=3.2,
+                    mfc="white" if j else None, ls="none", label=ps.setname(n.split(" + ")[0]) +
+                    (" + " + ps.setname("massoud_1985") if " + " in n else ""))
+             for j, (n, _) in enumerate(SUPREM_GRID_SETS[env])]
+        h += [Line2D([], [], marker=mk, color=GREY, ls="none", ms=3.2, label=f"{t} " + DEGC)
+              for t, mk in markers.items()]
+        ax.legend(handles=h, loc="lower right", fontsize=7, ncol=2)
+    axes[0].set_ylabel(r"$x_\mathrm{ox}$ this package / SUPREM-IV.GS")
+    fig.tight_layout()
+    finish(fig, outdir, stem)
+    return stem, caption, source, nums
+
+
+FIGURES = [fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08, fig09, fig10, fig11, fig12, fig13, fig14,
+           fig15]
 
 
 def main(argv=None):

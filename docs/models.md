@@ -52,6 +52,12 @@ reading). Each point lies within the model band over the printed 10-15 Å native
 reading error. From 12.5 Å the worst point is off by 7.8 percent, at 800 °C. Massoud fitted this set to the same
 runs, so it is a consistency check, not a validation.
 
+Comparison with SUPREM-IV.GS 1993 and with the printed data is in the README (Figures 13-15) and
+`docs/ANALYSIS.md`. The data behind it ship in `src/oxidation_kinetics/data/reference/` and load through
+`oxidation_kinetics.reference`; they are never used as parameters. Against Deal and Grove 1965 (111) the median
+deviation is 3.3 % dry and 5.1 % wet (SUPREM-IV 4.0 % and 5.4 %); against Massoud 1987 Fig. 5 SUPREM-IV's default
+thin-oxide term reads up to 18.6 % low at 800 C where `massoud_1985` is within 7.8 %.
+
 ## Scope
 
 The model covers oxide growth: how thick a film gets and how fast, under which conditions, with what variability,
