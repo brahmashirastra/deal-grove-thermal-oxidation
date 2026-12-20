@@ -30,9 +30,12 @@ def test_called_functions_exist():
         src = "".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
         called = set(re.findall(r"\box\.(\w+)", src))
         assert called, p.name
-        assert called <= set(interactive.FUNCTIONS), called - set(interactive.FUNCTIONS)
+        allowed = set(interactive.FUNCTIONS) | {"MEASURED", "measured_datasets", "OED_SPECIES"}
+        assert called <= allowed, called - allowed
         for name in called:
-            assert callable(getattr(interactive, name))
+            assert hasattr(interactive, name)
+            if name in interactive.FUNCTIONS or name == "measured_datasets":
+                assert callable(getattr(interactive, name))
 
 
 def test_colab_cell_installs_this_repo_with_interactive_extra():

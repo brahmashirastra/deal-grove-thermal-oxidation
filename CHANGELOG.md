@@ -24,6 +24,10 @@ One release for the work first planned as v0.01, v0.02 and v0.03 (PRs #16 and #1
   over 24 recipes).
 - `tests/test_reference_data.py`: shipped reference copies identical to the test data; SUPREM-IV data reproduce the
   v0.01 table.
+- Live page: two panels, `measured_comparison` (Deal-Grove 1965, Massoud 1987 and the SUPREM-IV grid at one
+  temperature, with the deviation) and `oed_enhancement` (AM82 eq 5a and eq 17 against Table I). Every panel now has
+  a typed input beside each slider, numeric readouts under the figure, Reset, Copy link (state in the URL) and PNG,
+  and redraws at most once per drag step. The page code is shared with the implant and device repositories.
 
 ### Changed
 - Package version 0.0.1.
