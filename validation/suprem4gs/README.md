@@ -16,3 +16,16 @@ the private planning repo, research/1218/suprem4/PREREG.md); `oxidation_comparis
 
 All runs: <100> Si, 1 atm, bare silicon (ours start at 0; SUPREM-IV's model file starts at 10 A). The `massoud_1985`
 set refuses 1100 C (outside 800-1000 C); those rows say so.
+
+## Rerun (v0.01)
+
+`validation/suprem4gs/run_suprem4.py` reruns every SUPREM-IV.GS case behind the comparison figures and writes them to
+`src/oxidation_kinetics/data/reference/`; it stops if an earlier SUPREM-IV value is not reproduced
+(`tests/test_reference_data.py` checks the stored files the same way).
+
+Build (Linux, 32-bit: a 64-bit build compiles but crashes): clone `https://github.com/cogenda/Suprem4`, check out
+`eb25a07`, install `gcc-multilib gfortran-multilib`, set in the top `Makefile` `CC = gcc -m32 -fcommon -std=gnu89 -w`
+and `FC = gfortran -m32 -std=legacy`, remove the `/usr/include/*.h` dependencies from `src/*/Makefile`, create
+`src/arlib/` and `bin/`, then `SUPREM4_HOME=$PWD make depend install`. No source file is changed.
+
+    SUPREM4_HOME=/path/to/Suprem4 python validation/suprem4gs/run_suprem4.py

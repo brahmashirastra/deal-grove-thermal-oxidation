@@ -270,7 +270,7 @@ default `modelrc`) is code-against-code and shows model-form spread only. SUPREM
 | AM82 Table I | measurement (consistency) | within 13 % with the thin term |
 | SUPREM-IV, 24 recipes, 900-1100 °C | code | wet `icf` 0.994-1.035; dry `icf` + `massoud_1985` 0.96-1.19; dry `icf` alone 0.39-0.98 |
 
-None of these is an independent measured validation yet ([`LIMITATIONS.md`](LIMITATIONS.md)).
+None of these is an independent measured validation yet ([`LIMITATIONS.md`](LIMITATIONS.md)); each gap is analysed in [`docs/ANALYSIS.md`](docs/ANALYSIS.md).
 
 <p align="center"><img src="docs/figures/fig13_dg1965_suprem.png" width="100%" alt="Deal and Grove 1965, SUPREM-IV and this package"></p>
 

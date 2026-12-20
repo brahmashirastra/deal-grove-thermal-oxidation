@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oxidation-kinetics-sim"
-version = "0.0.2"
+version = "0.0.1"
 description = "Extended Deal-Grove and Massoud thin-oxide thermal oxidation model for silicon, with OED and process capability"
 readme = "README.md"
 license = { file = "LICENSE" }

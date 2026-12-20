@@ -306,3 +306,21 @@ Consequence: no output changes; provenance BROKEN 2 -> 0.
 Context: planned versions stop after v0.02 and the device code starts (2027-01-02); the implant and device codes read this export.
 Chosen: thermal-history schema 1.0 and the OED record fields (quantity, value, temperature_C, f_I_set, K_set, si_consumed_fraction; D-32) change only with a new schema version and a DECISIONS entry. Later versions are small (v0.0N): new data, bug fixes, the maintainer's decisions. Twin entry: D-49 in the implant repo.
 Decided by: the maintainer (plan), recorded by the assistant.
+
+## D-35 oxidation: v0.01, v0.02 and the planned v0.03 ship as one v0.01; comparison data in the package (Dec 20)
+Context: the maintainer asked to condense PRs #16 (v0.01) and #17 (v0.02) and to fold in the planned v0.03 (live-page
+upgrade; figures comparing printed results, SUPREM-IV and this package) as one release, v0.01. D-34 said "frozen at
+v0.02"; the frozen content is unchanged, now released as v0.01.
+Options: (data) A keep comparison data only in tests/ and validation/; B ship it in the package so the figures, the
+live page and the tests read one copy. (figures in the README) A plain markdown images, scaled to the page width; B
+HTML images at a width proportional to the figure's physical width.
+Chosen: one version, v0.01 = package 0.0.1. Data B: `src/oxidation_kinetics/data/reference/`, loaded by
+`oxidation_kinetics.reference`; measurement files are byte-identical copies of tests/data (tests/test_reference_data.py;
+specs keep pointing at tests/data); never used as parameters. SUPREM-IV.GS rebuilt from cogenda/Suprem4 `eb25a07`
+(32-bit, unchanged source); `validation/suprem4gs/run_suprem4.py` runs one point per run, because a restarted
+`diffuse` step gives 1.2 % less oxide than one step of the same total time (dry 900 C, 2 x 30 min), and it stops if
+any v0.01 value is not reproduced. Figures B: SINGLE 49 %, ONEHALF 71 %, DOUBLE 100 %, so text sizes match. GIFs:
+1000 px wide (200 dpi), gifsicle -O3, the D-20 1 MB budget kept.
+Decided by: the maintainer (one release, scope); the assistant (data location, widths, GIF size: design choices).
+Consequence: Figures 13-15 and their report blocks; package 0.0.1; no model output changes.
+Register: none.
