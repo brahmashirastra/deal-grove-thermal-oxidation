@@ -33,7 +33,7 @@ Repository = "https://github.com/brahmashirastra/deal-grove-thermal-oxidation"
 where = ["src"]
 
 [tool.setuptools.package-data]
-oxidation_kinetics = ["schemas/*.json", "data/*.yaml", "data/examples/*.yaml"]
+oxidation_kinetics = ["schemas/*.json", "data/*.yaml", "data/examples/*.yaml", "data/reference/*.csv", "data/reference/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

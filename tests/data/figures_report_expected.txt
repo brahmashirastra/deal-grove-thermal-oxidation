@@ -51,7 +51,7 @@ fig04_orientation_and_consumption.png
 
 fig05_thin_oxide_massoud.png
   caption: Thin dry oxide at 800-1000 °C: the thin-regime sets against Massoud 1987 Fig. 5
-  source: Data: Massoud & Plummer 1987 Fig. 5 (eye-read, ±5 Å). Models: thin sets none, icf_massoud, massoud_1985, massoud_1985_fit (C2 form) and the 1987 time form; dry (100), 1 atm, 20 Å start.
+  source: Data: Massoud & Plummer 1987 Fig. 5 (eye-read, ±5 Å). Models: thin sets none, icf_massoud, massoud_1985, massoud_1985_fit (C2 form) and the 1987 time form; dry (100), 1 atm, 12.5 Å start.
   start thickness A: 12.5
   none 800 C at 1250 min A: 314.436
   icf_massoud 800 C at 1250 min A: 377.886
@@ -146,3 +146,39 @@ fig12_oxidation_enhanced_diffusion.png
   <D/D*> boron 1000 C 60 min (massoud_1985): 3.16217
   <D/D*> arsenic 1090 C 60 min (icf_massoud): 1.42337
   <D/D*> antimony 1100 C 60 min (icf_massoud): 0.486323
+
+fig13_dg1965_suprem.png
+  caption: Deal and Grove 1965 measurements, SUPREM-IV.GS and this package, (111) silicon
+  source: Data: Deal & Grove 1965 Figs. 1 (wet, 640 Torr H2O) and 2 (dry), 103 points. This package: set icf, (111), dry from 230 Å, wet at 0.842 atm. SUPREM-IV.GS 1993 default modelrc, same conditions (validation/suprem4gs/run_suprem4.py). Deviations over points >= 300 Å.
+  dry this package median |dev| %: 3.25119
+  dry SUPREM-IV median |dev| %: 3.98427
+  dry points >= 300 A: 55
+  wet this package median |dev| %: 5.0765
+  wet SUPREM-IV median |dev| %: 5.41217
+  wet points >= 300 A: 42
+
+fig14_massoud1987_suprem.png
+  caption: Thin dry oxide: Massoud 1987 measurements, SUPREM-IV.GS and this package, (100) silicon
+  source: Data: Massoud & Plummer 1987 Fig. 5 (eye-read, ±5 Å). This package: thin sets massoud_1985 and none (Deal-Grove only, icf), dry (100), 1 atm, 12.5 Å start. SUPREM-IV.GS 1993 default modelrc from 12.5 Å (its own thin-oxide term on).
+  800 C SUPREM-IV worst deviation %: -18.6368
+  800 C massoud_1985 worst deviation %: -7.83763
+  900 C SUPREM-IV worst deviation %: -8.83983
+  900 C massoud_1985 worst deviation %: -3.96949
+  1000 C SUPREM-IV worst deviation %: -11.2164
+  1000 C massoud_1985 worst deviation %: -2.8117
+
+fig15_suprem_ratio.png
+  caption: This package against SUPREM-IV.GS on the 24-recipe grid, (100) silicon
+  source: SUPREM-IV.GS 1993 default modelrc (starts at 10 Å); this package from bare silicon; 900-1100 °C, 30-240 min, 1 atm. Bands fixed before the runs: 30 % below 30 nm, 15 % above (validation/suprem4gs/README.md).
+  dry icf ratio min: 0.392244
+  dry icf ratio max: 0.978911
+  dry icf points: 12
+  dry icf + massoud_1985 ratio min: 0.964396
+  dry icf + massoud_1985 ratio max: 1.18591
+  dry icf + massoud_1985 points: 8
+  wet icf ratio min: 0.994476
+  wet icf ratio max: 1.03511
+  wet icf points: 12
+  wet pdg2000_h2o ratio min: 0.922785
+  wet pdg2000_h2o ratio max: 0.970345
+  wet pdg2000_h2o points: 12
