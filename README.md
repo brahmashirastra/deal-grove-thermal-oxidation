@@ -15,6 +15,7 @@ film's position against the original silicon surface; steps shaded by ambient. S
 
 **Live demo:** [brahmashirastra.github.io/deal-grove-thermal-oxidation](https://brahmashirastra.github.io/deal-grove-thermal-oxidation/).
 Pyodide runs this package in the page; each panel calls one function of `oxidation_kinetics.interactive`.
+
 **Suite:** oxidation (this repository) ·
 [implant](https://github.com/brahmashirastra/ion-implantation-ted-simulator) ·
 [device](https://github.com/brahmashirastra/drift-diffusion-tcad).
@@ -99,8 +100,8 @@ lists every named set with source and range. `scripts/make_figures.py` draws eve
 
 Linear-parabolic growth (ICF eqs 6.9-6.11):
 
-$$\frac{dx}{dt} = \frac{B}{2x + A}, \qquad x^2 + A x = B\,(t + \tau), \qquad
-B = B_0\,e^{-E_B/kT}, \quad \frac{B}{A} = \left(\frac{B}{A}\right)_0 e^{-E_{B/A}/kT}$$
+$$\frac{dx}{dt} = \frac{B}{2x + A}, \qquad x^2 + A x = B\thinspace (t + \tau), \qquad
+B = B_0\thinspace e^{-E_B/kT}, \quad \frac{B}{A} = \left(\frac{B}{A}\right)_0 e^{-E_{B/A}/kT}$$
 
 $B$ is the parabolic constant (oxidant diffusion through the oxide), $B/A$ the linear constant (interface reaction),
 $\tau$ the time offset of a starting oxide. Orientation enters by ICF eq 6.20, pressure by eqs 6.18-6.19. The
@@ -147,7 +148,7 @@ calculation); 44 % of the oxide lies below the original surface, 56 % above. ICF
 In dry O₂ the rate gains a term that decays over a length $L_2$ (Massoud et al. 1985 Part I Table I; ICF eqs
 6.15-6.16):
 
-$$\frac{dx}{dt} = \frac{B}{2x + A} + C_2\,e^{-x/L_2}, \qquad C_2 = C_{2,0}\,e^{-E_{C_2}/kT}$$
+$$\frac{dx}{dt} = \frac{B}{2x + A} + C_2\thinspace e^{-x/L_2}, \qquad C_2 = C_{2,0}\thinspace e^{-E_{C_2}/kT}$$
 
 Each thin set fixes which $B$ and $B/A$ go with $C_2$:
 
@@ -178,7 +179,7 @@ film. The $C_2$ term dominates the first tens of ångström and fades over $L_2 
 
 A recipe is a YAML file checked against `src/oxidation_kinetics/schemas/recipe_v1.json`: steps with a duration, a
 temperature or linear ramp and an ambient (inert, dry, wet), plus the parameter sets. `run_recipe` validates the
-file, integrates growth step by step, sums the boron thermal budget $\int D_B\,dt$ (ICF Table 7.2) and returns a
+file, integrates growth step by step, sums the boron thermal budget $\int D_B\thinspace dt$ (ICF Table 7.2) and returns a
 provenance block.
 
 <p align="center"><img src="docs/figures/fig06_furnace_recipe.png" width="71%" alt="Example furnace recipe"></p>
@@ -202,7 +203,7 @@ wet extrapolation below 900 °C. [PDF](docs/figures/pdf/fig08_recipe_design_map.
 
 The Monte Carlo varies furnace temperature, soak time, pressure, native oxide and ramp duration (seeded
 `numpy.random.Generator`). Capability is
-$C_\mathrm{pk} = \min(\mathrm{USL} - \mu,\ \mu - \mathrm{LSL})/3\sigma$, and every value carries its scenario:
+$C_\mathrm{pk} = \min(\mathrm{USL} - \mu,~\mu - \mathrm{LSL})/3\sigma$, and every value carries its scenario:
 `A_whole_recipe` (whole recipe, ±2 % of 0.7406 µm) or `B_isothermal_soak` (soak alone from native oxide, ±2.5 % of
 0.7381 µm). All sigmas and spec limits are assumptions (D-11).
 
@@ -235,7 +236,7 @@ duration move it about 1 Å. [PDF](docs/figures/pdf/fig11_sensitivity_tornado.pd
 A growing oxide injects silicon interstitials. With $f_I$ the interstitial fraction of a dopant's diffusion
 (Antoniadis and Moskowitz 1982, AM82, eqs 1, 3, 15):
 
-$$\frac{D_A}{D_A^*} = f_I\,\frac{C_I}{C_I^*} + (1 - f_I)\,\frac{C_V}{C_V^*}, \qquad
+$$\frac{D_A}{D_A^*} = f_I\thinspace \frac{C_I}{C_I^*} + (1 - f_I)\thinspace \frac{C_V}{C_V^*}, \qquad
 \frac{C_I}{C_I^*} = 1 + \frac{K_I}{C_I^*}\left(\frac{dx}{dt}\right)^{1/2}$$
 
 time-averaged by AM82 eqs 5a and 17; the vacancy side follows eq 14. $K_I/C_I^*$, $f_I$ and $\tau_V$ exist at 1000,
@@ -302,7 +303,7 @@ Refused (`RefusalError`):
   recipe;
 - OED at a temperature AM82 did not tabulate, a species away from its AM82 temperature, or `f_I` set `icf`;
 - a Cpk without a scenario label; unknown set names; units that differ from the engine's; unreadable recipe versions;
-- a substrate concentration at or above the Si atom density, $5\times10^{22}\ \mathrm{cm^{-3}}$.
+- a substrate concentration at or above the Si atom density, $5\times10^{22}~\mathrm{cm^{-3}}$.
 
 Wet oxidation below 900 °C runs with an `ExtrapolationWarning`; the figures shade it.
 
