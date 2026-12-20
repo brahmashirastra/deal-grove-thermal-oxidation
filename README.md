@@ -100,8 +100,10 @@ lists every named set with source and range. `scripts/make_figures.py` draws eve
 
 Linear-parabolic growth (ICF eqs 6.9-6.11):
 
-$$\frac{dx}{dt} = \frac{B}{2x + A}, \qquad x^2 + A x = B\thinspace (t + \tau), \qquad
-B = B_0\thinspace e^{-E_B/kT}, \quad \frac{B}{A} = \left(\frac{B}{A}\right)_0 e^{-E_{B/A}/kT}$$
+```math
+\frac{dx}{dt} = \frac{B}{2x + A}, \qquad x^2 + A x = B\thinspace (t + \tau), \qquad
+B = B_0\thinspace e^{-E_B/kT}, \quad \frac{B}{A} = \left(\frac{B}{A}\right)_0 e^{-E_{B/A}/kT}
+```
 
 $B$ is the parabolic constant (oxidant diffusion through the oxide), $B/A$ the linear constant (interface reaction),
 $\tau$ the time offset of a starting oxide. Orientation enters by ICF eq 6.20, pressure by eqs 6.18-6.19. The
@@ -148,7 +150,9 @@ calculation); 44 % of the oxide lies below the original surface, 56 % above. ICF
 In dry O₂ the rate gains a term that decays over a length $L_2$ (Massoud et al. 1985 Part I Table I; ICF eqs
 6.15-6.16):
 
-$$\frac{dx}{dt} = \frac{B}{2x + A} + C_2\thinspace e^{-x/L_2}, \qquad C_2 = C_{2,0}\thinspace e^{-E_{C_2}/kT}$$
+```math
+\frac{dx}{dt} = \frac{B}{2x + A} + C_2\thinspace e^{-x/L_2}, \qquad C_2 = C_{2,0}\thinspace e^{-E_{C_2}/kT}
+```
 
 Each thin set fixes which $B$ and $B/A$ go with $C_2$:
 
@@ -236,10 +240,12 @@ duration move it about 1 Å. [PDF](docs/figures/pdf/fig11_sensitivity_tornado.pd
 A growing oxide injects silicon interstitials. With $f_I$ the interstitial fraction of a dopant's diffusion
 (Antoniadis and Moskowitz 1982, AM82, eqs 1, 3, 15):
 
-$$\frac{D_A}{D_A^*} = f_I\thinspace \frac{C_I}{C_I^*} + (1 - f_I)\thinspace \frac{C_V}{C_V^*}, \qquad
-\frac{C_I}{C_I^*} = 1 + \frac{K_I}{C_I^*}\left(\frac{dx}{dt}\right)^{1/2}$$
+```math
+\frac{D_A}{D_A^*} = f_I\thinspace \frac{C_I}{C_I^*} + (1 - f_I)\thinspace \frac{C_V}{C_V^*}, \qquad
+\frac{C_I}{C_I^*} = 1 + \frac{K_I}{C_I^*}\left(\frac{dx}{dt}\right)^{1/2}
+```
 
-time-averaged by AM82 eqs 5a and 17; the vacancy side follows eq 14. $K_I/C_I^*$, $f_I$ and $\tau_V$ exist at 1000,
+time-averaged by AM82 eqs 5a and 17; the vacancy side follows eq 14. $`K_I/C_I^*`$, $f_I$ and $\tau_V$ exist at 1000,
 1090 and 1100 °C only, and the package uses them there alone.
 
 <p align="center"><img src="docs/figures/fig12_oxidation_enhanced_diffusion.png" width="100%" alt="Oxidation-enhanced diffusion"></p>
