@@ -1,4 +1,4 @@
-# SUPREM-IV.GS 1993 defaults: oxidation comparison (v0.01)
+# SUPREM-IV.GS 1993 defaults: oxidation comparison (v0.0.1)
 
 A code-against-code check (model-form spread), not validation against measurements. SUPREM-IV.GS (cogenda/Suprem4
 `eb25a07`, Stanford 1993, public source) was compiled unchanged (only Makefile paths fixed) and run in 1-D with its default `modelrc`; numbers are quoted as "SUPREM-IV.GS 1993
@@ -17,7 +17,7 @@ the private planning repo, research/1218/suprem4/PREREG.md); `oxidation_comparis
 All runs: <100> Si, 1 atm, bare silicon (ours start at 0; SUPREM-IV's model file starts at 10 A). The `massoud_1985`
 set refuses 1100 C (outside 800-1000 C); those rows say so.
 
-## Rerun (v0.01)
+## Rerun (v0.0.1)
 
 `validation/suprem4gs/run_suprem4.py` reruns every SUPREM-IV.GS case behind the comparison figures and writes them to
 `src/oxidation_kinetics/data/reference/`; it stops if an earlier SUPREM-IV value is not reproduced

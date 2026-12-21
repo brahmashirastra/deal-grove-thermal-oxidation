@@ -49,7 +49,7 @@ GRID = sorted(set(log_times(1, 1000, 16)) | {30.0, 60.0, 120.0, 240.0})
 # case: (orientation, pressure atm, starting oxide um or None for the modelrc default 10 A, {temp C: times min})
 CASES = {
     # (100), 1 atm, bare start: the grid of the dry and wet comparison panels.
-    # The v0.01 comparison times (30, 60, 120, 240 min; oxidation_comparison.csv) are included and re-checked.
+    # The Dec 18 comparison times (30, 60, 120, 240 min; oxidation_comparison.csv) are included and re-checked.
     "grid100_dry": ("100", 1.0, None, "dry", {T: GRID for T in (800, 900, 1000, 1100, 1200)}),
     "grid100_wet": ("100", 1.0, None, "wet", {T: GRID for T in (800, 900, 1000, 1100, 1200)}),
     # Deal and Grove 1965 conditions, (111): dry from 230 A (their p.6), wet in 640 Torr H2O (their bubbler).
@@ -82,7 +82,7 @@ def run(home: Path, deck: str) -> str:
 
 
 def check_against_v001(rows: list[dict]) -> None:
-    """The (100) grid must reproduce every SUPREM-IV value of oxidation_comparison.csv (v0.01 runs) to its last
+    """The (100) grid must reproduce every SUPREM-IV value of oxidation_comparison.csv (Dec 18 runs) to its last
     printed decimal."""
     ref = {}
     with (Path(__file__).parent / "oxidation_comparison.csv").open() as f:
@@ -96,8 +96,8 @@ def check_against_v001(rows: list[dict]) -> None:
     bad = [(k, v, got.get(k)) for k, (v, dec) in ref.items()
            if got.get(k) is None or abs(got[k] - v) > 0.5 * 10 ** -dec]
     if bad:
-        sys.exit(f"SUPREM-IV does not reproduce the v0.01 runs: {bad[:5]}")
-    print(f"reproduces all {len(ref)} v0.01 SUPREM-IV values", file=sys.stderr)
+        sys.exit(f"SUPREM-IV does not reproduce the Dec 18 runs: {bad[:5]}")
+    print(f"reproduces all {len(ref)} Dec 18 SUPREM-IV values", file=sys.stderr)
 
 
 def main() -> None:

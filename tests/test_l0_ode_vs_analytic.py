@@ -1,4 +1,4 @@
-"""L0 code verification (Dec 18, now part of v0.01): the ODE integrator against the closed-form Deal-Grove solution.
+"""L0 code verification (Dec 18, now part of v0.0.1): the ODE integrator against the closed-form Deal-Grove solution.
 
 With no thin-oxide term, dx/dt = B / (2x + A) integrates exactly to x = (A/2)(sqrt(1 + 4B t / A^2) - 1) from bare
 silicon (Deal & Grove 1965 eq 9 with tau = 0), an independent derivation of the code's analytic helper.
