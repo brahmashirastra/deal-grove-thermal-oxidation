@@ -5,7 +5,7 @@ source. Where the model needs a value that no source supplies, that is said
 here and no code uses it.
 
 Unqualified equation, table and figure numbers cite Plummer and Griffin,
-*Integrated Circuit Fabrication: Science and Technology* (ICF).
+*Integrated Circuit Fabrication: Science and Technology* (ICF, `plummer2023icf`).
 
 This file follows the one in the ion implantation project, and the two share
 sources. Where a quantity appears in both, they are required to agree; see
@@ -13,26 +13,24 @@ Cross-project alignment.
 
 ## Sources
 
-1. ICF chapters 6 and 7. Chapter 6 is the oxidation source; chapter 7
-   supplies the boron diffusivity used for the thermal budget.
-2. B. E. Deal and A. S. Grove, "General Relationship for the Thermal
-   Oxidation of Silicon," J. Appl. Phys. 36, 3770 (1965). The original
-   linear-parabolic derivation. ICF section 6.2 reproduces it as eqs 6.3 to
-   6.11, which is the form implemented.
-3. H. Z. Massoud, J. D. Plummer and E. A. Irene, "Thermal Oxidation of
-   Silicon in Dry Oxygen: Growth-Rate Enhancement in the Thin Regime, I,"
-   J. Electrochem. Soc. 132, 2685 (1985). Table I coefficients.
-4. L. N. Lie, R. R. Razouk and B. E. Deal, "High Pressure Oxidation of
-   Silicon in Dry Oxygen," J. Electrochem. Soc. 129, 2828 (1982). The dry
-   pressure exponent, also given as a range by ICF eq 6.19.
-5. D. A. Antoniadis and I. Moskowitz, "Diffusion of substitutional
-   impurities in silicon at short oxidation times: an insight into point
-   defect kinetics," J. Appl. Phys. 53, 6788 (1982). Source of the
-   interstitial supersaturation against growth rate, the
-   vacancy recombination kinetics, the fractional interstitialcy per
-   element, and the Table I validation data. Consumed by `oed.py`.
-6. ICF chapter 3, for the charged point defect populations, eqs 3.8 to 3.13.
-   See the doping-effect entry under Known limits for why no code uses it.
+Every work the code, data, tests, figures or README cite. Keys are the planning library's `refs.bib`; records in
+`src/oxidation_kinetics/data/provenance.yaml` carry the page and table cell of each number. "UNVERIFIED details" means
+the library has not checked those citation fields against the paper; the numbers used were read from the page.
+
+| key | work | used for |
+|---|---|---|
+| plummer2023icf | J. D. Plummer and P. B. Griffin, *Integrated Circuit Fabrication: Science and Technology* (ICF), 1st ed., Cambridge University Press (online 2023, hardback 2024), chapters 3, 6, 7 | Deal-Grove form (eqs 6.9-6.11), Table 6-1 sets `icf`, orientation (eq 6.20), pressure (eqs 6.18, 6.19), Si consumed 0.44 (ch. 6), boron diffusivity (Table 7.2), OED comparison set `icf` (Table 7.4); ch. 3 charged defects (no code) |
+| dealgrove1965 | B. E. Deal and A. S. Grove, "General relationship for the thermal oxidation of silicon," *J. Appl. Phys.* **36** (1965) 3770-3778 | the linear-parabolic model; Figs. 1-2 (111) data for the comparison (`data/reference/dg1965_figs.csv`, Fig. 13) |
+| plummer2000vlsi | J. D. Plummer, M. D. Deal and P. B. Griffin, *Silicon VLSI Technology: Fundamentals, Practice and Modeling*, Prentice Hall (2000; UNVERIFIED details) | Table 6.2 sets `pdg2000`, `pdg2000_h2o`, `pdg2000_wet_o2` (1999 web draft, C-05) |
+| massoud1985a_kinetics | H. Z. Massoud, J. D. Plummer and E. A. Irene, "Thermal oxidation of silicon in dry oxygen: accurate determination of the kinetic rate constants," *J. Electrochem. Soc.* **132** (1985) 1745-1753 (UNVERIFIED details) | Table III B and B/A and the p.1751 Arrhenius fits: sets `massoud_1985`, `massoud_1985_fit` |
+| massoud1985b_part1 | H. Z. Massoud, J. D. Plummer and E. A. Irene, "Thermal oxidation of silicon in dry oxygen: growth-rate enhancement in the thin regime. I. Experimental results," *J. Electrochem. Soc.* **132** (1985) 2685-2693 (UNVERIFIED details) | Table I C2 and L2; eq 9 thin form `c2` (C1 term dropped, section III) |
+| massoud1987 | H. Z. Massoud and J. D. Plummer, "Analytical relationship for the oxidation of silicon in dry oxygen in the thin-film regime," *J. Appl. Phys.* **62** (1987) 3416-3423 | time form `time_1987` (eqs 5 and 9, Table I); Fig. 5 thin-oxide data, eye-read (O5 tests, Fig. 14) |
+| lie1982 | L. N. Lie, R. R. Razouk and B. E. Deal, "High pressure oxidation of silicon in dry oxygen," *J. Electrochem. Soc.* **129** (1982) 2828-2834 | measured dry pressure exponent, about 0.7; 0.75 is used (D-7) |
+| antoniadis1982 | D. A. Antoniadis and I. Moskowitz, "Diffusion of substitutional impurities in silicon at short oxidation times: an insight into point defect kinetics," *J. Appl. Phys.* **53** (1982) 6788-6796 (AM82) | OED in `oed.py`: K_I/C_I* (eq 5a), f_I (Table III), Table I validation data; tau_V and growth-rate exponent second-hand |
+| fahey1989 | P. M. Fahey, P. B. Griffin and J. D. Plummer, "Point defects and dopant diffusion in silicon," *Rev. Mod. Phys.* **61** (1989) 289-384 (UNVERIFIED details) | p.347: OED weakest on (111), why the thermal-history export gives no (111) value (`io.py`) |
+| codata2022 | NIST, CODATA recommended values of the fundamental physical constants: 2022, NIST SP 961 (2024) | Boltzmann constant in the `exact` mode (`constants.py`) |
+| (no key) | SUPREM-IV.GS B.9305, Stanford University 1993; public source `github.com/cogenda/Suprem4`, commit `eb25a07`, compiled unchanged, default `modelrc` | code-against-code comparison (`validation/suprem4gs/`, `data/reference/suprem4gs_growth.csv`, Figs. 13-15) |
+| (no key) | S. M. Sze, *Physics of Semiconductor Devices*, section 3.2 (edition not recorded here) | why the vacancy levels in ICF eq 6.21 have no measured values (Known limits; no code) |
 
 ## Ledger
 

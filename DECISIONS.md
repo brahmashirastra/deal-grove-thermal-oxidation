@@ -324,3 +324,13 @@ any v0.01 value is not reproduced. Figures B: SINGLE 49 %, ONEHALF 71 %, DOUBLE 
 Decided by: the maintainer (one release, scope); the assistant (data location, widths, GIF size: design choices).
 Consequence: Figures 13-15 and their report blocks; package 0.0.1; no model output changes.
 Register: none.
+
+## D-36 oxidation: release tags follow the package version, v0.0.N (Dec 21)
+Context: D-35 named the releases v0.00 and v0.01 while the package is 0.0.0 and 0.0.1; the tag and the version read
+differently, and the v0.00 tag was first placed on the wrong commit.
+Options: A keep v0.0N; B tags equal to the package version, v0.0.0, v0.0.1.
+Chosen: B (proposed Dec 21; merging this entry is the maintainer's approval). Earlier entries keep their wording; v0.00 there means v0.0.0 and v0.01 means v0.0.1.
+The branches once named v0.01 and v0.02 (PRs #16, #17) are history and are called the Dec 18 work where text needs them.
+Consequence: CHANGELOG headings [v0.0.1], [v0.0.0]; release tags v0.0.0 (main at PR #15) and v0.0.1; no code or number
+changes.
+Register: none.

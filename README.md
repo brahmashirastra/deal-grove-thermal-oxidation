@@ -369,7 +369,7 @@ importing the package, and compared with it in `tests/test_derivations_vs_code.p
 
 [`PROVENANCE.md`](PROVENANCE.md): source and status word of every constant. [`DECISIONS.md`](DECISIONS.md): every
 choice a source left open, append-only. [`specs/`](specs/): the milestone specs the code implements.
-[`CHANGELOG.md`](CHANGELOG.md): versions (v0.0N = package 0.0.N).
+[`CHANGELOG.md`](CHANGELOG.md): versions (tag v0.0.N = package 0.0.N).
 
 ```mermaid
 flowchart LR
@@ -401,3 +401,8 @@ Cite with [`CITATION.cff`](CITATION.cff) and cite the physics sources in `PROVEN
 8. L. N. Lie, R. R. Razouk and B. E. Deal, "High pressure oxidation of silicon in dry oxygen," *J. Electrochem.
    Soc.* **129** (1982) 2828.
 9. SUPREM-IV.GS B.9305, Stanford University 1993; public source `github.com/cogenda/Suprem4`, commit `eb25a07`.
+10. P. M. Fahey, P. B. Griffin and J. D. Plummer, "Point defects and dopant diffusion in silicon," *Rev. Mod. Phys.*
+    **61** (1989) 289-384. OED orientation dependence.
+11. CODATA 2022 recommended values, NIST SP 961 (2024). Boltzmann constant.
+
+These are the main sources. Every source, with what it supplies: [`PROVENANCE.md`](PROVENANCE.md), section Sources.

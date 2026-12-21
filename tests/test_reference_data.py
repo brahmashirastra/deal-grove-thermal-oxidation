@@ -32,7 +32,7 @@ def test_suprem_cases(case):
 
 
 def test_suprem_reproduces_v001_runs():
-    """The (100) grid holds the v0.01 SUPREM-IV values (validation/suprem4gs/oxidation_comparison.csv)."""
+    """The (100) grid holds the Dec 18 SUPREM-IV values (validation/suprem4gs/oxidation_comparison.csv)."""
     import csv
     import re
 
@@ -48,7 +48,7 @@ def test_suprem_reproduces_v001_runs():
         decimals = len(printed.split(".")[1]) if "." in printed else 0
         assert abs(x[t.index(float(m[3]))] - float(printed)) <= 0.5 * 10 ** -decimals
         n += 1
-    assert n == 60      # every SUPREM-IV value of the v0.01 table
+    assert n == 60      # every SUPREM-IV value of the Dec 18 table
 
 
 def test_unknown_case_refused():

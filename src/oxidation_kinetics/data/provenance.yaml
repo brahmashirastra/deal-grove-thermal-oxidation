@@ -545,7 +545,7 @@ records:
   printed:
     text: '900'
     units: degC
-    transcribed_from: plummer2023icf PDF p.265, page image read 2026-12-18 (v0.02)
+    transcribed_from: plummer2023icf PDF p.265, page image read 2026-12-18 (Dec 18 work)
   verified_by:
     ref: page image 2026-12-18
     method: page image, tcad-plan tools/page.sh plummer2023icf 265
@@ -1841,7 +1841,7 @@ records:
       '1090.0': 3.0e3
       '1100.0': 2.0e3
     units: s
-    transcribed_from: antoniadis1982 PDF p.7, page image read 2026-12-18 (v0.02)
+    transcribed_from: antoniadis1982 PDF p.7, page image read 2026-12-18 (Dec 18 work)
   verified_by:
     ref: page image 2026-12-18
     method: page image, tcad-plan tools/page.sh antoniadis1982 7
@@ -2203,7 +2203,7 @@ records:
     N_Si: 5.0e+22
   source:
     key: plummer2023icf
-    locator: 'N_SiO2 = N1 = 2.2e22 cm^-3 (PDF p.262, book p.250, text after eq 6.4); N_Si = 5x10^22 cm^-3 (PDF p.405, book p.393, worked example). Both page images read 2026-12-18 (v0.02). No page prints 0.44; Fig. 6.4 (PDF p.258) prints a 2.2 unit thickness expansion, i.e. 1/2.2 = 0.4545 (the dispute below).'
+    locator: 'N_SiO2 = N1 = 2.2e22 cm^-3 (PDF p.262, book p.250, text after eq 6.4); N_Si = 5x10^22 cm^-3 (PDF p.405, book p.393, worked example). Both page images read 2026-12-18 (Dec 18 work). No page prints 0.44; Fig. 6.4 (PDF p.258) prints a 2.2 unit thickness expansion, i.e. 1/2.2 = 0.4545 (the dispute below).'
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
       Press (2023)'
     doi: 10.1017/9781009303606
