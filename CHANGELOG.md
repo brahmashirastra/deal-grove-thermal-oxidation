@@ -7,6 +7,23 @@ number was never tagged).
 
 ## [Unreleased]
 
+## [v0.0.2] - 2026-12-22
+
+### Added
+- `oxidation_kinetics.views`: one function per tab of the live page. Each returns curves, points, tables, validity and sources as a
+  plain dictionary, without matplotlib (`viewkit.py`, identical in the three repositories). `tests/test_views.py` holds
+  them to the notebook figures and the README.
+- Validation tab: Deal and Grove 1965 (103 points) and Massoud and Plummer 1987 (16 points);
+  median and worst deviation per data set, then the selected set point by point.
+
+### Changed
+- Live page redesigned as a workbench: conditions, plot with the deviation from measurements, results, validity range and
+  sources. Tabs: growth, thin oxide, parameter sets, recipe, capability, OED and validation.
+  Export CSV, Copy link (conditions in the URL), Cite, and the Python call that gives the same result.
+- The page opens with every tab already computed at build time (`site/defaults.json`) and recomputes with the package
+  once Pyodide has loaded. It no longer downloads matplotlib; fonts are served from `site/fonts/` (IBM Plex, OFL).
+- Refused combinations show the package's own reason.
+
 ## [v0.0.1] - 2026-12-20
 
 One release for the work first planned as three (branches v0.01 and v0.02, PRs #16 and #17, and the planned v0.03; D-35).
