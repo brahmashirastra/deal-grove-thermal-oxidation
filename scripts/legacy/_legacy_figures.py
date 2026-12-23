@@ -291,7 +291,7 @@ def fig_recipe(path, res):
     time, with each segment's ambient shaded behind the curves. Nearly all
     growth happens in the wet soak; the dry ramp-up only seeds a thin base.
     Bottom: each segment's share of total growth against its share of the
-    boron thermal budget Dt -- ramps and anneal buy almost no oxide yet
+    boron thermal budget Dt -- ramps and anneal grow almost no oxide yet
     still spend Dt, the quantitative case for fast ramps when dopant motion
     matters.
     """
@@ -411,7 +411,7 @@ def fig_tornado(path, deltas):
 
     Each bar is the shift in final thickness when one input moves by +1
     sigma with the others held at nominal. The ranking says where control
-    effort pays off. The two longest bars are exactly the knobs upgraded in
+    effort pays off. The two longest bars are exactly the controls upgraded in
     the Fig 05 scenarios: pressure first (feed-forward compensation is
     cheap software), then temperature (controller hardware).
 
@@ -458,7 +458,7 @@ def fig_design_chart(path):
     Fig 07 -- Oxidation design chart: thickness vs time for a family of
     temperatures, dry (solid, Massoud-corrected) and wet (dashed), (100) Si.
 
-    This is the figure a process engineer actually uses: pick the target
+    This is the figure for process use: pick the target
     thickness on the y-axis, choose the ambient and temperature that fit
     the thermal budget, read the soak time off the x-axis. On log-log axes
     the linear and parabolic regimes appear as slope-1 and slope-1/2
@@ -710,8 +710,8 @@ def fig_orientation_and_consumption(path):
 
     Right: where the silicon goes. Oxidation consumes substrate, so 44
     percent of the final film sits below the original surface. The shaded
-    band is the silicon eaten, which is what sets step height at a mask edge
-    and how much of a doped layer is swallowed.
+    band is the silicon consumed, which is what sets step height at a mask edge
+    and how much of a doped layer is consumed.
     """
     fig, (axl, axr) = plt.subplots(1, 2, figsize=(9.9, 4.3))
 

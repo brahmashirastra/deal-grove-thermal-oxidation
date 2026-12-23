@@ -109,6 +109,6 @@ def test_wet_below_900C_warns_once(recipe):
 
 
 def test_no_partial_run_on_late_error(recipe):
-    recipe["steps"][-1]["duration"] = -1              # the last step is bad: nothing runs at all
+    recipe["steps"][-1]["duration"] = -1              # the last step is invalid: nothing runs
     with pytest.raises(ValueError, match="step 'pull'"):
         run_recipe(recipe)

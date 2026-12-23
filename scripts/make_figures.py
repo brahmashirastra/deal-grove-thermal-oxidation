@@ -6,7 +6,7 @@
 
 Every plotted number is computed here by the package's public functions with a named parameter set, or read from a
 sourced data file in the repository (tests/data/massoud1987_fig5_eyeread.yaml, the AM82 Table I rows in the package
-data). Nothing is typed in from a paper. A combination the package refuses is not plotted. The Monte Carlo figures
+data). No value is typed from a paper. A combination the package refuses is not plotted. The Monte Carlo figures
 use fixed seeds and the report rounds every number to 6 significant digits, so the report is stable (V5).
 
 Figure settings come from src/oxidation_kinetics/paperstyle.py. Text uses LaTeX when it is installed and

@@ -50,7 +50,7 @@ Eye-read points, (100), dry O2, 1 atm (massoud1987 Fig. 5, p.3420; appB tab:b-fi
 - Observed 2026-12-01: `grep` finds no "3.20" in the current repo code, tests or README, so the removal part may already hold. The hygiene test still guards it.
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - C-01: settled as a decision: 3.20 nm stays withdrawn; the hygiene test guards it.
 - C-40: settled (D-4), `massoud_1985` default.

@@ -109,7 +109,7 @@ def monte_carlo(n, soak_min, temp_c, environment, orientation="100",
                    variation.sigma_temp_c, n)
     t = np.clip(rng.normal(soak_min, variation.sigma_time_min, n), 0.0, None)
     P = pressure_atm * rng.normal(1.0, variation.sigma_pressure_frac, n)
-    # Native oxide can't be negative, clip at 0. Convert angstrom to um.
+    # Native oxide cannot be negative, clip at 0. Convert angstrom to um.
     xi = np.clip(rng.normal(variation.native_mean_a,
                             variation.native_sigma_a, n), 0.0, None) * A_TO_UM
     # rate_constants and dg_thickness_analytic are vectorized, so T and P being

@@ -55,7 +55,7 @@ Keep the Monte Carlo and capability analysis, with each result labelled by its s
 - Every sigma and spec is an assumption. A DECISIONS.md entry should record them as design choices.
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - C-24: both scenarios kept and labelled.
 - Bias case: settled (D-2, register C-44): 0.279 belongs to scenario A (whole recipe); it is the seed-1 rerun of the repo's 0.29 (`F6_cpk.py` line 42). The isothermal scenario has no bias benchmark.

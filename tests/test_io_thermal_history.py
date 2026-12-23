@@ -47,7 +47,7 @@ def test_oed_block_present_at_1000C():
 
 
 def test_oed_block_null_for_non_100():
-    # Referee audit B1 (Dec 11): AM82 measured K_I/C_I* on (100) wafers only (antoniadis1982 p.3, conditions), and
+    # Referee audit B1 (2026-12-11): AM82 measured K_I/C_I* on (100) wafers only (antoniadis1982 p.3, conditions), and
     # measured OED is weakest on (111) (Fahey 1989 p.347), so applying the (100) value to (111) moved it the wrong
     # way (10.42 vs 9.27). The export now gives no value, with a reason (default; refuse-or-warn is the maintainer's).
     import yaml

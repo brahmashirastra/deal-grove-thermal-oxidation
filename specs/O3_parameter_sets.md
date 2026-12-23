@@ -67,7 +67,7 @@ Replace the hard-coded `ARRHENIUS` dict with a registry of named, sourced parame
 - n = 0.75 is the repo's choice inside ICF's 0.7-0.8 range; it needs a DECISIONS.md entry.
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - C-03: `icf` default; PDG rows are alternates with the delta shown.
 - C-26 and C-40: settled (D-4). `massoud_1985` = Massoud Table III nodes, log-linear in 1/T between nodes (registry rows ox.massoud.III.*, verified-image); `massoud_1985_fit` = the Arrhenius fit (p.1751) as a separate named set.

@@ -160,7 +160,7 @@ def _oed_block(result: dict):
     arr = result["arrays"]
     orient = str(result.get("provenance", {}).get("conditions", {}).get("orientation", "100"))
     if orient != "100":
-        # Referee audit B1 (Dec 11): AM82 measured K_I/C_I* on (100) wafers (antoniadis1982 p.3) and oed.py runs (100)
+        # Referee audit B1, 2026-12-11. AM82 measured K_I/C_I* on (100) wafers (antoniadis1982 p.3); oed.py runs (100)
         # only, but the export applied it to any orientation: (111) gave 10.42 against 9.27 for (100), while measured
         # OED is smallest on (111) (Fahey 1989 p.347), so the sign of the change was wrong. Default: no value, with
         # this reason (the maintainer's refuse-or-warn choice, Track tcad-defer-1211-oxchoices item b).

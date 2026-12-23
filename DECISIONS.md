@@ -30,21 +30,21 @@ Register: new, proposed C-yy: Cpk 0.279 scenario label differs between ch05/appB
 ## D-2 oxidation: Cpk 0.279 (2 C bias) belongs to the whole recipe (supersedes D-1)
 Context: D-1 left the scenario of the bias case open. The maintainer delegated the choice to the assistant (2026-12-01).
 Options: A isothermal scenario (ch05, appB wording); B whole recipe (ch02, VERIFY_REPORT row 28, tcad-plan `figures/src/F6_cpk.py`).
-Chosen: B. The only computation that produced 0.279 is `F6_cpk.py` line 42, which applies `bias_temp_c=2` through `recipe_monte_carlo` (whole recipe); it is the seed-1 rerun of the repo's 0.29. Decided by Claude under the maintainer's delegation, 2026-12-02.
+Chosen: B. The only computation that produced 0.279 is `F6_cpk.py` line 42, which applies `bias_temp_c=2` through `recipe_monte_carlo` (whole recipe); it is the seed-1 rerun of the repo's 0.29. Decided by the assistant under the maintainer's delegation, 2026-12-02.
 Consequence: O7 bias row asserted on scenario A_whole_recipe (Cpk 0.279, T4); no bias row for scenario B. tcad-plan ch05 and appB wording corrected.
 Register: C-44 (settled).
 
 ## D-3 oxidation: tolerance classes for rows Vol I leaves open
 Context: most benchmark rows in O1-O7 say TBD or "not stated"; specs cannot be accepted without a tolerance.
 Options: A ask per row (blocks everything); B one class table applied by row type (design choice).
-Chosen: B, the classes T1-T8 of `specs/README.md` (copied from tcad-plan `notes/TOLERANCES.md`). A tolerance Vol I or a legacy test states always wins. Design choice by Claude under the maintainer's delegation, 2026-12-02.
+Chosen: B, the classes T1-T8 of `specs/README.md` (copied from tcad-plan `notes/TOLERANCES.md`). A tolerance Vol I or a legacy test states always wins. Design choice by the assistant under the maintainer's delegation, 2026-12-02.
 Consequence: every TBD row in O1-O7 gets a class in the spec's Acceptance section.
 Register: none.
 
 ## D-4 oxidation: thin-regime default set is massoud_1985 (Table III nodes)
 Context: O3-O5 need a thin default. Massoud fitted C2 together with his own B, B/A (C-26); the repo pairs C2 with ICF B, B/A.
 Options: A `icf_massoud` (current repo); B `massoud_1985` with Table III nodes; C `massoud_1985_fit` (Arrhenius fit, p.1751).
-Chosen: B. Own calculation (tcad-plan `figures/src/massoud_pairing.py`, 2026-12-02): B is within 3.2 % of every eye-read point of Massoud 1987 Fig 5 at 800/900/1000 C; A is 5.1-19.6 % low. C stays a named set. Decided by Claude under the maintainer's delegation.
+Chosen: B. Own calculation (tcad-plan `figures/src/massoud_pairing.py`, 2026-12-02): B is within 3.2 % of every eye-read point of Massoud 1987 Fig 5 at 800/900/1000 C; A is 5.1-19.6 % low. C stays a named set. Decided by the assistant under the maintainer's delegation.
 Consequence: new default changes thin-oxide outputs; `icf_massoud` stays selectable and labelled; the O2 example pins `icf_massoud` so 0.7406 um is unchanged. Outside 800-1000 C the Massoud sets refuse.
 Register: C-40, C-26 (settled 2026-12-02).
 
@@ -270,19 +270,19 @@ Chosen: pass the set names through; add `recipe_monte_carlo_from_file`; refuse r
 Decided by: the assistant under the maintainer's delegation, 2026-12-08; the maintainer chose the two defaults. Acceptance of specs O1-O8 stays delegated; the maintainer has not reviewed them row by row.
 Consequence: results with `icf` sets are unchanged. New tests in `tests/test_capability_sets.py`.
 
-## D-29 oxidation: referee-audit fixes B1-B3 with defaults (Dec 12)
-Context: the Dec 11 referee audit (tcad-plan research/1211/referee-audit.md) found (B1) the OED export applied AM82's (100) K_I/C_I* to any orientation, (111) 10.42 vs (100) 9.27 while measured OED is weakest on (111); (B2) inert steps had no temperature check (1500 C gave boron Dt 470x nominal, -300 C gave infinite Dt); (B3) the README Fig. 2 caption said the limits cross at A²/4B.
+## D-29 oxidation: referee-audit fixes B1-B3 with defaults (2026-12-12)
+Context: the 2026-12-11 referee audit (tcad-plan research/1211/referee-audit.md) found (B1) the OED export applied AM82's (100) K_I/C_I* to any orientation, (111) 10.42 vs (100) 9.27 while measured OED is weakest on (111); (B2) inert steps had no temperature check (1500 C gave boron Dt 470x nominal, -300 C gave infinite Dt); (B3) the README Fig. 2 caption said the limits cross at A²/4B.
 Chosen: (B1) the export gives no value for non-(100) wafers, with a reason. (B2) every step must be finite, above absolute zero and not above the silicon melting point, 1417 C (plummer2023icf p.142, same value as the implant repo), refused otherwise; inert steps outside 700-1200 C warn (ExtrapolationWarning, also listed in run_recipe warnings). (B3) caption fixed: the limit lines cross at A²/B = 310 min; A²/4B = 77 min is the transition time.
 Decided by: the assistant, as defaults. Refuse-or-warn for non-(100) OED and for inert steps are the maintainer's choices (Track tcad-defer-1211-oxchoices items b, c); pressure_atm meaning (item a) is untouched.
 Consequence: in-range results unchanged; 204 tests pass (test_derivations needs sympy, not run).
 
-## D-30 oxidation: warn when a massoud_1985* set grows dry oxide past Massoud's fitted thickness (Dec 12)
+## D-30 oxidation: warn when a massoud_1985* set grows dry oxide past Massoud's fitted thickness (2026-12-12)
 Context: Massoud fitted his own B, B/A (massoud1985a_kinetics Fig. 5b, PDF p.6) on dry oxide up to about 650 A at 1000 C. The massoud_1985* sets use that B everywhere, so thick dry oxide is an extrapolation: against Lie 1982 Fig. 7 (dry 1 atm, reader 2, tcad-plan research/1212/ox-discrepancies/lie1atm.py) massoud_1985 grows +16 % at 777 A, +22 % at 1239 A and +30 % at 3075 A (1000 C (100)), +15-17 % at 900 C past 1000 A, while icf_massoud stays within -6 to +5 % past 500 A. Massoud's B at 1000 C is about 1.6x ICF's.
 Options: A warn (ExtrapolationWarning) past 650 A, numbers unchanged; B hand over to ICF B, B/A past a crossover (changes numbers, needs a continuity rule); C refuse past 650 A.
 Chosen: A, as a default; the maintainer's choice (Track tcad-defer-1212-massoudthick). The bound (thin.py MASSOUD_FIT_MAX_UM = 0.065 um) is a design choice eye-read from the figure (+-10 A).
 Consequence: no current output changes (the README, Table I OED rerun and Fig. 5 benchmark all stay below 650 A); a YAML recipe that names no thin set gets massoud_1985 (D-4) and now warns on a thick dry step.
 
-## D-31 oxidation: option B drafted, crossover to the Deal-Grove set past 650 A, off by default (Dec 12)
+## D-31 oxidation: option B drafted, crossover to the Deal-Grove set past 650 A, off by default (2026-12-12)
 Context: D-30 option B. Second, independent read of Lie 1982 Fig. 7 (tcad-plan research/1212/ox-second-read/, 61 points, agrees with the first read within 0.9 % rms) used to check it.
 Rule: with massoud_thick="crossover" and a massoud_1985* thin set, a dry step uses Massoud's B, B/A while x <= MASSOUD_FIT_MAX_UM (0.065 um) and the call's dry Deal-Grove set (ICF Table 6-1 unless dg_set/dg_dry says otherwise) beyond it; Massoud's C2 term is kept throughout (at 650 A it is below 3e-4 of its surface value). Thickness is continuous; the growth rate steps down at 650 A by the ratio of the two sets' rates there: 0.77 (100) and 0.71 (111) at 1000 C, 0.86 and 0.73 at 900 C, 0.94 and 0.70 at 800 C. A smooth blend would need a width no source gives, so none is used. time_1987 with the crossover is refused (that closed form uses Massoud's own B, B/A throughout).
 Effect on Lie 1982 Fig. 7 past 650 A (model/data - 1): warn mode +1 to +29 % (+15 to +29 % at 1000 C); crossover -3 to +11 % except 900 C (100) at 3030 A, +16.5 % (icf_massoud also +15 % there); icf_massoud -20 to +5 %, low at 800 C. Script: tcad-plan research/1212/ox-second-read/run/xover.py.
@@ -296,18 +296,18 @@ Chosen: B. The record adds `quantity`, `f_I_set` `am82`, `K_set` `am82_eq5a` and
 Consequence: `tests/test_io_thermal_history.py`; README Scope section; implant D-40 refuses this record.
 Register: C-49 (open).
 
-## D-33 oxidation: two design constants get their entry (provenance BROKEN x2, Dec 18)
+## D-33 oxidation: two design constants get their entry (provenance BROKEN x2, 2026-12-18)
 Context: `scripts/check_provenance.py` flagged two design choices that named no DECISIONS entry: `io.py#NET_DOPING_RTOL` and `recipe_io.py#DEFAULT_CONDITIONS`.
 Chosen: (a) `NET_DOPING_RTOL = 1e-12`: the relative tolerance for Vol I ch01 invariant 3 (net doping in the export equals net doping in the run). The export only copies and sums arrays, so the only legitimate difference is floating-point round-off; 1e-12 is about 10^4 times double-precision epsilon, room for summing a few thousand cells, and far below any physical difference. (b) `DEFAULT_CONDITIONS`: a recipe that names no conditions means a bare (100) wafer at 1 atm, the common lab case and the conditions every built-in parameter set was measured at; any other value must be written in the recipe.
 Decided by: the assistant, as design choices with no printed source; the maintainer may change them.
 Consequence: no output changes; provenance BROKEN 2 -> 0.
 
-## D-34 oxidation: the thermal-history export and the OED record are frozen at v0.02 (Dec 18)
+## D-34 oxidation: the thermal-history export and the OED record are frozen at v0.02 (2026-12-18)
 Context: planned versions stop after v0.02 and the device code starts (2027-01-02); the implant and device codes read this export.
 Chosen: thermal-history schema 1.0 and the OED record fields (quantity, value, temperature_C, f_I_set, K_set, si_consumed_fraction; D-32) change only with a new schema version and a DECISIONS entry. Later versions are small (v0.0N): new data, bug fixes, the maintainer's decisions. Twin entry: D-49 in the implant repo.
 Decided by: the maintainer (plan), recorded by the assistant.
 
-## D-35 oxidation: v0.01, v0.02 and the planned v0.03 ship as one v0.01; comparison data in the package (Dec 20)
+## D-35 oxidation: v0.01, v0.02 and the planned v0.03 ship as one v0.01; comparison data in the package (2026-12-20)
 Context: the maintainer asked to condense PRs #16 (v0.01) and #17 (v0.02) and to fold in the planned v0.03 (live-page
 upgrade; figures comparing printed results, SUPREM-IV and this package) as one release, v0.01. D-34 said "frozen at
 v0.02"; the frozen content is unchanged, now released as v0.01.
@@ -325,19 +325,19 @@ Decided by: the maintainer (one release, scope); the assistant (data location, w
 Consequence: Figures 13-15 and their report blocks; package 0.0.1; no model output changes.
 Register: none.
 
-## D-36 oxidation: release tags follow the package version, v0.0.N (Dec 21)
+## D-36 oxidation: release tags follow the package version, v0.0.N (2026-12-21)
 Context: D-35 named the releases v0.00 and v0.01 while the package is 0.0.0 and 0.0.1; the tag and the version read
 differently, and the v0.00 tag was first placed on the wrong commit.
 Options: A keep v0.0N; B tags equal to the package version, v0.0.0, v0.0.1.
-Chosen: B (proposed Dec 21; merging this entry is the maintainer's approval). Earlier entries keep their wording; v0.00 there means v0.0.0 and v0.01 means v0.0.1.
-The branches once named v0.01 and v0.02 (PRs #16, #17) are history and are called the Dec 18 work where text needs them.
+Chosen: B (proposed 2026-12-21; merging this entry is the maintainer's approval). Earlier entries keep their wording; v0.00 there means v0.0.0 and v0.01 means v0.0.1.
+The branches once named v0.01 and v0.02 (PRs #16, #17) are history and are called the 2026-12-18 work where text needs them.
 Consequence: CHANGELOG headings [v0.0.1], [v0.0.0]; release tags v0.0.0 (main at PR #15) and v0.0.1; no code or number
 changes.
 Register: none.
 
-## D-37 oxidation: live page as a workbench with a validation tab, drawn from data (Dec 22)
+## D-37 oxidation: live page as a workbench with a validation tab, drawn from data (2026-12-22)
 Context: the maintainer asked for a formal, research-grade page in place of the slider page and chose, from mock-ups, a
-workbench layout with a validation tab for all three repositories (Dec 21).
+workbench layout with a validation tab for all three repositories (2026-12-21).
 Options: A restyle the page and keep the matplotlib images; B a data layer in the package (`views.py`, plain
 dictionaries) drawn by the page. Starting values: A empty until Pyodide loads; B computed at build time.
 Chosen: B and B. Design choice. The page then shows the package's own numbers at once, every number is testable

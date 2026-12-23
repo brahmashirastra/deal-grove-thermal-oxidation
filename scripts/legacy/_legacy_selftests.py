@@ -76,7 +76,7 @@ def run_self_tests(verbose=True):
        f"{r_thin / r_thick:.0f}x")
 
     # 7) Input guards: physically invalid requests must raise rather than
-    #    return junk
+    #    return a value
     try:
         dg_time_for_thickness(0.001, B, A, x_init_um=0.005)
         raise AssertionError("expected ValueError: target below initial oxide")

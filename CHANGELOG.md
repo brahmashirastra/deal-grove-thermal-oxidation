@@ -33,7 +33,7 @@ One release for the work first planned as three (branches v0.01 and v0.02, PRs #
 - Comparison with measurements and SUPREM-IV.GS (README section, Figures 13-15): Deal and Grove 1965 (111) data,
   Massoud and Plummer 1987 thin-oxide data and the 24-recipe SUPREM-IV grid, each with this package under the same
   conditions. SUPREM-IV.GS (cogenda/Suprem4 `eb25a07`, compiled unchanged) is rerun by
-  `validation/suprem4gs/run_suprem4.py`, which reproduces every Dec 18 SUPREM-IV value; results ship in
+  `validation/suprem4gs/run_suprem4.py`, which reproduces every 2026-12-18 SUPREM-IV value; results ship in
   `src/oxidation_kinetics/data/reference/` and load through `oxidation_kinetics.reference`.
 - `validation/suprem4gs/`: oxidation against SUPREM-IV.GS 1993 defaults on 24 recipes (dry and wet, 900-1100 C,
   30-240 min), bands fixed before the runs. Wet `icf` within 4 %; dry within 6 % below 30 nm with the Massoud term.
@@ -41,7 +41,7 @@ One release for the work first planned as three (branches v0.01 and v0.02, PRs #
 - `tests/test_l0_ode_vs_analytic.py`: the ODE integrator matches closed-form Deal-Grove to 1e-6 (worst 1.5e-11
   over 24 recipes).
 - `tests/test_reference_data.py`: shipped reference copies identical to the test data; SUPREM-IV data reproduce the
-  Dec 18 table.
+  2026-12-18 table.
 - Live page: two panels, `measured_comparison` (Deal-Grove 1965, Massoud 1987 and the SUPREM-IV grid at one
   temperature, with the deviation) and `oed_enhancement` (AM82 eq 5a and eq 17 against Table I). Every panel now has
   a typed input beside each slider, numeric readouts under the figure, Reset, Copy link (state in the URL) and PNG,
@@ -70,7 +70,7 @@ One release for the work first planned as three (branches v0.01 and v0.02, PRs #
   Figure 9: LSL and USL labels moved off their lines. Recipe GIF: the oxide-thickness label sat in the silicon;
   the cross-section now labels SiO2 above the film and Si below. Massoud GIF: the key no longer crosses the moving
   marker.
-- `ruff check .` failed on a Dec 18 test file (line length), so CI on that branch would have failed.
+- `ruff check .` failed on a 2026-12-18 test file (line length), so CI on that branch would have failed.
 
 ### Not run
 - OX-V3/OX-V4 (Dutta 1991, Muduli 2020 thin-oxide data): core.ac.uk refused the cloud browser at its bot check.

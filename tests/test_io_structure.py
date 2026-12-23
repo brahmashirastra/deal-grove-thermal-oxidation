@@ -58,7 +58,7 @@ def test_dose_matches_integral(payload):
 
 
 def test_x_original_surface_0p5um():
-    # ch01, figures/src/ch02_ch03_checks.py: a 0.5 um oxide eats 0.220 um of Si (T2)
+    # ch01, figures/src/ch02_ch03_checks.py: a 0.5 um oxide consumes 0.220 um of Si (T2)
     assert abs(x_original_surface_um(0.5) - (-0.220)) <= 0.0005
 
 

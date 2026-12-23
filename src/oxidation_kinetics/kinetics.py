@@ -78,7 +78,7 @@ def silicon_consumed_um(x_oxide_um):
     Oxidation consumes the substrate, so a grown oxide is not a coating: the
     interface moves down by 0.44 of the final thickness while the outer
     surface rises by 0.56. That matters for step height, for how much of a
-    doped layer is swallowed, and for where a junction sits afterwards.
+    doped layer is consumed, and for where a junction sits afterwards.
 
     Returns (silicon consumed, oxide above the original surface).
     """

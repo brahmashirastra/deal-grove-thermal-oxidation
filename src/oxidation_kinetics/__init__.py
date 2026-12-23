@@ -11,7 +11,7 @@ conditions, and with what variability. Its companion oed.py takes the growth
 rate from here and turns it into a dopant diffusivity, which is the effect
 the growing oxide has on the silicon underneath.
 
-Outside the model boundary, for now: interface and oxide charge (ICF section 6.9), interface
+Outside the current model boundary: interface and oxide charge (ICF section 6.9), interface
 characterization (6.10), and oxide flow and stress in two dimensions (6.8).
 None is a growth model. PROVENANCE.md separates these from what is left out
 for want of a source.
@@ -26,7 +26,7 @@ Physics
 * Crystal orientation, ICF eq 6.20: (B/A)_111 = 1.4 (B/A)_110 = 1.68
   (B/A)_100. Only the linear constant carries it, because orientation sets
   the density of Si bonds available at the reacting interface; B is
-  diffusion through existing oxide and does not care.
+  diffusion through existing oxide and does not depend on it.
 * Pressure, ICF eqs 6.18 and 6.19. Wet: B and B/A both linear in P by
   Henry's law. Dry: B linear, B/A as P^n with n about 0.7 to 0.8. Lie,
   Razouk and Deal (1982) measured about 0.7; 0.75 is used here.
@@ -41,7 +41,7 @@ Physics
       dx/dt = B/(2x + A) + C2*exp(-x/L2),   C2 = C2_0 * exp(-Ea_C2 / kT)
   ICF prints the same model independently as eqs 6.15 and 6.16 with its own
   coefficients, which agree with Massoud's to about 1 percent.
-* Substrate consumption: oxidation eats silicon, and the 2.2 times volume
+* Substrate consumption: oxidation consumes silicon, and the 2.2 times volume
   expansion of ICF chapter 6 puts 44 percent of the final film below the
   original surface and 56 percent above.
 * Non-isothermal furnace recipes: piecewise-linear T(t) segments, each with

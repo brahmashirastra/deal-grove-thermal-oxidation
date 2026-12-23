@@ -22,7 +22,7 @@ import oed
 # --- the existing suites, as collectable tests -----------------------------
 
 def test_growth_self_tests_pass():
-    """The eleven-plus checks in run_self_tests, run silently."""
+    """The checks in run_self_tests, run silently."""
     dg.run_self_tests(verbose=False)
 
 

@@ -54,7 +54,7 @@ def main():
 
         # 4) Enhancement and retardation, the sign of the effect. Phosphorus,
         #    boron and arsenic are enhanced; antimony is retarded, because at
-        #    f_I = 0.015 it diffuses by vacancies and the injection starves it.
+        #    f_I = 0.015 it diffuses by vacancies and the injection reduces them.
         vals = {}
         for (sp, T) in TABLE_I:
             vals[sp] = average_enhancement(sp, 60.0, T)

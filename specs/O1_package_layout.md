@@ -43,7 +43,7 @@ None. O1 moves code; every equation keeps the citation it has in `PROVENANCE.md`
 - The CI Python version matrix is unset (design choice, needs a DECISIONS.md entry).
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - C-10: settled, `exact` (D-5). O1 adds `constants.py` with modes `exact` (default, kB 8.617333262e-5 eV/K, T + 273.15; codata2022 p1, read 2026-12-02) and `book_examples`; the legacy 8.617333e-5 differs by 3e-8 relative and the 24 legacy tests must pass unchanged with the exact value.
 - Which milestone introduces `constants.py`: O1 (D-5).

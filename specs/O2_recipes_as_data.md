@@ -59,7 +59,7 @@ Move the furnace recipe out of code: `default_recipe()` becomes `recipes/example
 - Which grep patterns count as "recipe literals" for `test_no_recipe_literals_in_src` is not defined (design choice).
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - Tolerances for the segment, consumption, budget and targeting rows: class T2 (quoted digits) against the repo values they quote; they are `regression` rows.
 - C-04, C-23, C-21: defaults as listed above, unchanged.

@@ -65,7 +65,7 @@ Provide the dry thin-regime growth correction as named, selectable forms: the C2
 - Selector naming: ch02 uses `oxidation.thin_form: time_1987`; ch01 tab:suite:sets and ch02 text use `oxidation.thin_time: massoud_1987`. Maintainer to pick one.
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - C-40 and C-26: settled (D-4): default thin set `massoud_1985` (Table III nodes + C2); `icf_massoud` named and labelled cross-source.
 - C-43: time form selectable, not the 800 C reference. C-28, C-02, C-23 as listed.

@@ -42,7 +42,7 @@ class Segment:
     ambient     : str    # 'inert', 'dry', or 'wet'
 
 def check_segment_temperatures(segments):
-    """Physical bounds for every step, and the Deal-Grove range for inert steps (referee audit B2, Dec 11).
+    """Physical bounds for every step, and the Deal-Grove range for inert steps (referee audit B2, 2026-12-11).
 
     Every step: a finite temperature above absolute zero and not above the silicon melting point is required
     (refused otherwise). Oxidizing steps are already refused outside DG_RANGE_C by `rate_constants`. Inert steps

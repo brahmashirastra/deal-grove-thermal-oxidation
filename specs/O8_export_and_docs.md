@@ -62,7 +62,7 @@ Write the suite integration files: `structure.h5` with its `structure.json` side
 - The `oed_supersaturation.method` vocabulary is not defined.
 
 ## Acceptance (2026-12-02)
-Accepted by Claude under the maintainer's delegation (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: each open item resolved in DECISIONS D-16; every benchmark row has a source, an own-calculation script or a tolerance class.
+Accepted by the assistant under the maintainer's delegation (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: each open item resolved in DECISIONS D-16; every benchmark row has a source, an own-calculation script or a tolerance class.
 - Writer contents: uniform substrate from the recipe's `conditions.substrate` (recipe schema 1.1) on a 0-2 um, 201-node mesh, plus layers; refused without a substrate.
 - Dose tolerance: T6 (relative 1e-10). 0.220 um row: T2.
 - `method` vocabulary: `am82_eq5a_dry_step_average`; null with a reason for wet steps or untabulated temperatures.

@@ -102,7 +102,7 @@ def test_recipe_hash_in_provenance(example):
     assert run_recipe(r)["provenance"]["recipe_hash"] != p["recipe_hash"]
 
 
-# ---- Referee audit B2 (Dec 11): inert steps had no temperature check ----
+# ---- Referee audit B2 (2026-12-11): inert steps had no temperature check ----
 import warnings as _warnings  # noqa: E402
 
 from oxidation_kinetics.errors import ExtrapolationWarning as _XW  # noqa: E402

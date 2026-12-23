@@ -144,7 +144,7 @@ def growth_history(t_end_min, temp_c, use_massoud=True, n_pts=2000, thin_set=Non
     computed its supersaturations from measured growth curves for oxidations
     under 60 minutes, precisely the regime where Deal-Grove alone
     underpredicts the rate. Since eq 15 takes the square root of that rate,
-    the error carries through. Self-test 2 measures what the correction buys.
+    the error carries through. Self-test 2 measures the effect of the correction.
 
     `thin_set` selects the thin-regime set (O4); without it the v1 meaning of
     `use_massoud` applies (True -> icf_massoud, False -> none). A massoud_1985*
@@ -227,8 +227,8 @@ def average_enhancement(species, t_end_min, temp_c, use_massoud=True,
         <D_A>/D*_A = f_I <C_I/C*_I> + (1 - f_I) <C_V/C*_V>
 
     Above 1 means oxidation-enhanced diffusion, below 1 means retarded. The
-    sign is set by f_I: a mostly interstitial diffuser is swept up by the
-    injection, a mostly vacancy diffuser is starved by it. Antimony, at
+    sign is set by f_I: a mostly interstitial diffuser is enhanced by the
+    injection, a mostly vacancy diffuser is retarded by it. Antimony, at
     f_I = 0.015, is the retarded case.
 
     f_I comes from the named set `f_i_set` (default `am82`, Table III). The
