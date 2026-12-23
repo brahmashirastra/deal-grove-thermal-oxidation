@@ -114,24 +114,27 @@ def growth(ambient="wet", orientation="111", temp_c=1000.0, minutes=120.0, press
     t = np.geomspace(x_lo, x_hi, 160)
     ser, dev_all, dev_here, sup_all, sup_here, sub = [], [], [], [], [], []
     here = [k for k in pts if abs(k - temp) < 1e-9]
+
+    def shade(temperature):                               # README Figure 13: cold is sky blue, hot is magenta
+        return vk.ramp(0.3 + 0.7 * min(max((temperature - min(pts)) / (max(pts) - min(pts)), 0.0), 1.0))
     for k in sorted(pts):
         if k in here:
             continue
         try:
             f = _curve(amb, k, orientation, p, x0, dg_set, thin)
-            ser.append(vk.line(t, f(t) * 1e3, "faint", tag=f"{k:g}"))
+            ser.append(vk.line(t, f(t) * 1e3, "faint", tag=f"{k:g}", color=shade(k)))
         except (RefusalError, ValueError):
             f = None
         if same and show_measured:
             a = np.asarray(pts[k], dtype=float)
-            ser.append(vk.points(a[:, 0], a[:, 1] * 1e3, "measured_other"))
+            ser.append(vk.points(a[:, 0], a[:, 1] * 1e3, "measured_other", color=shade(k)))
             if f is not None:
                 d = 100.0 * (f(a[:, 0]) / a[:, 1] - 1.0)
-                sub.append(vk.points(a[:, 0], d, "measured_other"))
+                sub.append(vk.points(a[:, 0], d, "measured_other", color=shade(k)))
                 keep = a[:, 1] >= MIN_DEV_UM
                 dev_all += list(d[keep])
                 sup_all += list(100.0 * (_suprem_at(a[keep, 0], sup[k]) / a[keep, 1] - 1.0))
-    ser.append(vk.line(t, selected(t) * 1e3, "model", f"This package, {temp:g} °C", tag=f"{temp:g}"))
+    ser.append(vk.line(t, selected(t) * 1e3, "model", f"This package, {temp:g} °C", tag=f"{temp:g}", color=shade(temp)))
     if same and show_suprem:
         for i, k in enumerate(sorted(sup)):
             ser.append(vk.line(sup[k][0], np.asarray(sup[k][1]) * 1e3, "suprem", SUPREM if i == 0 else None))
@@ -140,8 +143,8 @@ def growth(ambient="wet", orientation="111", temp_c=1000.0, minutes=120.0, press
         a = np.asarray(pts[here[0]], dtype=float)
         n_here = len(a)
         d = 100.0 * (selected(a[:, 0]) / a[:, 1] - 1.0)
-        ser.append(vk.points(a[:, 0], a[:, 1] * 1e3, "measured"))
-        sub.append(vk.points(a[:, 0], d, "model", f"{temp:g} °C"))
+        ser.append(vk.points(a[:, 0], a[:, 1] * 1e3, "measured", color=shade(temp)))
+        sub.append(vk.points(a[:, 0], d, "model", f"{temp:g} °C", color=shade(temp)))
         keep = a[:, 1] >= MIN_DEV_UM
         dev_here = list(d[keep])
         sup_here = list(100.0 * (_suprem_at(a[keep, 0], sup[here[0]]) / a[keep, 1] - 1.0))
