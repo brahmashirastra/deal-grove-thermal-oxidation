@@ -4,8 +4,8 @@ title: "oxidation-kinetics-sim: extended Deal-Grove thermal oxidation model with
 type: software
 authors:
   - name: "deal-grove-thermal-oxidation contributors"
-version: "0.0.1"
-date-released: "2026-12-20"
+version: "0.0.2"
+date-released: "2026-12-22"
 url: "https://brahmashirastra.github.io/deal-grove-thermal-oxidation/"
 license: MIT
 repository-code: "https://github.com/brahmashirastra/deal-grove-thermal-oxidation"

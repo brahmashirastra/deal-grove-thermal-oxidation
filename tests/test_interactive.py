@@ -1,7 +1,7 @@
 """The notebook plot functions (src/oxidation_kinetics/interactive.py, D-19): each returns a matplotlib Figure, its
 numbers come from the package, and a refused combination comes back as a readable figure, not a traceback."""
 import csv
-import importlib.util
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -88,13 +88,10 @@ def test_import_does_not_load_matplotlib():
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Every control of every panel on the live page (scripts/make_site.py): defaults, every select option, slider extremes.
+# Every control of every notebook figure (tests/data/interactive_controls.json): defaults, every option, both ends.
 # ---------------------------------------------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent.parent
-_spec = importlib.util.spec_from_file_location("make_site", ROOT / "scripts" / "make_site.py")
-make_site = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(make_site)
-PANELS = [p for g in make_site.GROUPS for p in g["panels"]]
+PANELS = json.loads((ROOT / "tests" / "data" / "interactive_controls.json").read_text(encoding="utf-8"))
 
 
 def panel_cases(panel):
@@ -124,7 +121,7 @@ def check_readout(fig):
     assert all(isinstance(r, tuple) and len(r) == 2 and all(isinstance(x, str) and x for x in r) for r in fig.readout)
 
 
-def test_every_page_function_is_listed_and_every_listed_function_has_a_panel():
+def test_every_listed_function_has_controls_here():
     assert {p["fn"] for p in PANELS} == set(ix.FUNCTIONS)
 
 

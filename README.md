@@ -14,7 +14,10 @@ film's position against the original silicon surface; steps shaded by ambient. S
 `icf_massoud`. 44 % of the final oxide lies below the original surface.
 
 **Live demo:** [brahmashirastra.github.io/deal-grove-thermal-oxidation](https://brahmashirastra.github.io/deal-grove-thermal-oxidation/).
-Pyodide runs this package in the page; each panel calls one function of `oxidation_kinetics.interactive`.
+Pyodide runs this package in the page. Each tab calls one function of `oxidation_kinetics.views`; the Validation tab sets every
+published measurement beside the package, point by point.
+
+<p align="center"><img src="docs/figures/live_page.png" width="100%" alt="The live page: conditions, plot, deviation from measurements and results"></p>
 
 **Suite:** oxidation (this repository) ·
 [implant](https://github.com/brahmashirastra/ion-implantation-ted-simulator) ·
@@ -319,12 +322,13 @@ Wet oxidation below 900 °C runs with an `ExtrapolationWarning`; the figures sha
 src/oxidation_kinetics/           the library; no printing or plotting at import
 src/oxidation_kinetics/data/      parameter sets, provenance records, example recipes, reference/ (measurements and
                                   SUPREM-IV runs used only for comparison)
-src/oxidation_kinetics/interactive.py  plot functions for the notebooks and the live page (matplotlib inside them)
+src/oxidation_kinetics/interactive.py  plot functions for the notebooks (matplotlib inside them)
+src/oxidation_kinetics/views.py         curves and tables of the live page (no matplotlib); viewkit.py formats them
 src/oxidation_kinetics/paperstyle.py   figure settings, identical in the three repositories
 examples/                         YAML recipes; notebooks/
 scripts/make_figures.py           every figure in docs/figures/ and the V5 text report
 scripts/make_demos.py             the three GIFs
-scripts/make_site.py              panels of the live page (site/panels.json)
+scripts/make_site.py              data files of the live page; its tabs and controls are in site_config.py
 site/                             live page, published by .github/workflows/pages.yml
 scripts/legacy/                   the standalone v1 scripts
 validation/                       SUPREM-IV.GS runs and comparison table
