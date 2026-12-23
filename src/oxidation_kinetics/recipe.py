@@ -47,8 +47,8 @@ def check_segment_temperatures(segments):
     Every step: a finite temperature above absolute zero and not above the silicon melting point is required
     (refused otherwise). Oxidizing steps are already refused outside DG_RANGE_C by `rate_constants`. Inert steps
     only feed the boron thermal budget, whose source range is not stated here, so outside DG_RANGE_C they warn
-    (ExtrapolationWarning) by default. Refuse-or-warn for inert steps is Adé's choice (Track
-    tcad-defer-1211-oxchoices item c); warn is the default until she picks."""
+    (ExtrapolationWarning) by default. Refuse-or-warn for inert steps is the maintainer's choice (Track
+    tcad-defer-1211-oxchoices item c); warn is the default until that decision is made."""
     for s in segments:
         for T in (s.temp_start_c, s.temp_end_c):
             if not (np.isfinite(T) and -C_TO_K < T <= SI_MELTING_C):

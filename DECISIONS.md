@@ -1,6 +1,6 @@
 # DECISIONS
 
-Append-only log of choices. An entry is written whenever the assistant chooses between options a spec leaves open, or finds a result that differs from a source. Entries are never edited after the fact: when a register item is settled or a choice changes, a later entry supersedes the old one and names it. A change to an accepted spec is a new entry plus the spec edit, in the same commit as the code that depends on it.
+Append-only log of choices. An entry is written whenever the assistant chooses between options a spec leaves open, or finds a result that differs from a source. Entries are never edited after the fact: when a register item is settled or a choice changes, a later entry supersedes the old one and names it. A change to an accepted spec is a new entry plus the spec edit, in the same commit as the code that depends on it. On 2026-12-23 informal wording in some entries was made formal; no decision, value or date changed.
 
 A Chosen line containing "pending" means the decision is waiting on the maintainer; code must not depend on it as final.
 
@@ -28,7 +28,7 @@ Register: new, proposed C-yy: Cpk 0.279 scenario label differs between ch05/appB
 
 
 ## D-2 oxidation: Cpk 0.279 (2 C bias) belongs to the whole recipe (supersedes D-1)
-Context: D-1 left the scenario of the bias case open. The maintainer delegated the choice (2026-12-01: "whichever you deem best").
+Context: D-1 left the scenario of the bias case open. The maintainer delegated the choice to the assistant (2026-12-01).
 Options: A isothermal scenario (ch05, appB wording); B whole recipe (ch02, VERIFY_REPORT row 28, tcad-plan `figures/src/F6_cpk.py`).
 Chosen: B. The only computation that produced 0.279 is `F6_cpk.py` line 42, which applies `bias_temp_c=2` through `recipe_monte_carlo` (whole recipe); it is the seed-1 rerun of the repo's 0.29. Decided by Claude under the maintainer's delegation, 2026-12-02.
 Consequence: O7 bias row asserted on scenario A_whole_recipe (Cpk 0.279, T4); no bias row for scenario B. tcad-plan ch05 and appB wording corrected.
@@ -216,35 +216,35 @@ Consequence: new `tests/test_paperstyle.py`; `tests/test_figures_report.py` chec
 Register: none.
 
 ## D-21 oxidation: Okabe-Ito palette, thinner lines and six redrawn figures
-Context: the maintainer compared four palette mockups and picked Okabe-Ito, asked for vivid colours and thinner lines, and found several figures weak (a long legend in Figs. 1 and 3, a tall clumsy Fig. 6, ten curves in one panel in Fig. 7, heavy histogram fills in Fig. 9). The implant repository takes the same `paperstyle.py`.
+Context: the maintainer compared four palette mockups and selected Okabe-Ito, asked for vivid colours and thinner lines, and identified figures to redo (a long legend in Figs. 1 and 3, an over-tall Fig. 6, ten curves in one panel in Fig. 7, heavy histogram fills in Fig. 9). The implant repository takes the same `paperstyle.py`.
 Options: (1) Ink (black and greys with one accent); (2) Okabe-Ito (blue, vermillion, bluish green, orange, reddish purple, grey); (3) Tol muted; (4) a blue ramp with one accent colour.
 Chosen: Okabe-Ito, with viridis for sequential maps, data lines at 0.8 pt (`ps.LW`), reference lines at 0.5 pt (`ps.LW_THIN`), nothing thicker than 1.0, legends without a frame, and tints made from the palette with `ps.tint` instead of hard-coded greys.
 Consequence: in `scripts/make_figures.py` and `scripts/make_demos.py`: Figs. 1 and 3 give each parameter set its own colour, with ambient by line style (dry solid, wet dashed) and two compact legends in free space; Fig. 6 is 5.0 in wide with a short temperature panel over the oxide panel, ambient names inside the bands and the final thickness annotated in the axes; Fig. 7 is two panels (dry, wet) sharing the y axis, temperatures on a viridis ramp and written at the line ends, the extrapolated wet curve dotted; Fig. 9 has tinted fills with a thin step outline, the fitted curve, LSL and USL labelled once and Cpk as text in each panel; Fig. 10 labels its four lines directly; Fig. 11 has thinner bars in one colour with the values at the bar ends; Fig. 12 and Fig. 1 to 3 legends sit in free space chosen by a script (`clear_legend`); Fig. 8 keeps its map with thinner contours. New `scripts/check_figure_overlap.py` checks legends and labels against line points, bars and each other in memory (0 overlaps). The V5 report is regenerated; only the Fig. 10 caption line changed, every number is identical. README captions of Figs. 1, 3, 6, 7, 9 and 10 updated.
 Register: none.
 
 ## D-22 oxidation: palette without orange, Fig. 8 redrawn
-Context: after D-21 the maintainer found the orange and blue pairs unpleasant (first GIF, Fig. 6) and Fig. 8 the weakest figure.
+Context: after D-21 the maintainer rejected the orange and blue pairs (first GIF, Fig. 6) and named Fig. 8 the weakest figure.
 Options: (1) keep Okabe-Ito and avoid the orange slots by hand; (2) replace vermillion and orange in the shared palette.
 Chosen: (2). `PALETTE` is blue and bluish green from Okabe-Ito, magenta and violet from the IBM design palette, sky blue and grey; `ps.ramp_cmap()` (white, sky, blue, violet, magenta) replaces viridis and plasma in Figs. 7 and 8. Design choice.
 Consequence: Fig. 8 uses banded fill at the contour levels, dark labelled contours, a colour bar ticked in nm and µm, a faded band with a dashed edge for the wet extrapolation below 900 °C, and the recipe point labelled with its thickness. Fig. 7 temperatures follow the ramp. Ambient tints in Fig. 6 and the GIFs come from magenta and blue. `paperstyle.py` stays identical with the implant repo. The V5 report is unchanged.
 Register: none.
 
 ## D-23 oxidation: live slider page, lowercase repo name, 2.0.0 release
-Context: the maintainer found the Colab and Binder buttons broken, disliked the long install lines, and asked for a lowercase repo name, a page with sliders that needs no install, front-page polish, a citable release and links between the two process repos (2026-12-03).
+Context: the maintainer reported that the Colab and Binder buttons were broken and the install lines too long, and asked for a lowercase repo name, a page with sliders that needs no install, front-page polish, a citable release and links between the two process repos (2026-12-03).
 Options: page A precomputed curves drawn in JavaScript; B the package itself running in the browser with Pyodide, calling the `interactive` plot functions of D-19. Buttons A repair Colab and Binder; B replace them with the live page.
 Chosen: B and B. Design choice. `site/` (index.html, app.js, worker.js, style.css; identical in both process repos) loads Pyodide 0.29.5 in a web worker, installs the wheel built by `.github/workflows/pages.yml`, and redraws a panel as PNG when a control is released; `scripts/make_site.py` holds the panels (same functions and ranges as the notebooks) and writes `site/panels.json`. The README leads with the live page and installs with one plain `pip install git+...` line; extras are named as packages. Repo links use the lowercase name. Version 2.0.0 (was 2.0.0.dev0), with `date-released` and the page URL in `CITATION.cff`. `docs/social_preview.png` is the 1280x640 card for the repository settings. Twin entry: D-33 in the implant repo.
 Consequence: new `tests/test_site.py` (every panel draws with its starting values, controls start inside their ranges, the page and front matter name no private repository). The `.binder/` setup and the Colab cell in the notebooks stay for anyone who opens a notebook there, without README buttons. Turning Pages on (Source: GitHub Actions), the rename itself, the description, topics and preview image are repository settings the maintainer sets.
 Register: none.
 
 ## D-24 oxidation: PDFs in docs/figures/pdf/, Binder setup removed, plainer prose
-Context: the maintainer found the folders messy and asked to drop text that describes how the repository was made rather than what it holds (2026-12-03).
+Context: the maintainer asked for tidier folders and asked to drop text that describes how the repository was made rather than what it holds (2026-12-03).
 Options: (1) leave the layout and wording; (2) move the PDF copies of the figures into a subfolder, drop the unused `.binder/` setup and cut the styling and history remarks from the README, docstrings and comments.
 Chosen: (2). `paperstyle.save` writes the PNG to the output folder and the PDF to its `pdf/` subfolder (the file stays identical in both process repos). Specs, `DECISIONS.md` and `PROVENANCE.md` stay at the top level, where the suite's tooling reads them. Twin entry: D-34 in the implant repo.
 Consequence: README PDF links point to `docs/figures/pdf/`; the figure tests look there; the notebook intro no longer mentions Binder. The V5 report is unchanged.
 Register: none.
 
 ## D-25 oxidation: rigor layer R1 (provenance chains, pint units, SymPy re-derivations, source uncertainty)
-Context: the maintainer picked four checks for the code (2026-12-04): machine-checked provenance for every constant, units as types, independent symbolic re-derivations, and published uncertainties carried into results. Spec `specs/R1_rigor_layer.md` (draft).
+Context: the maintainer selected four checks for the code (2026-12-04): machine-checked provenance for every constant, units as types, independent symbolic re-derivations, and published uncertainties carried into results. Spec `specs/R1_rigor_layer.md` (draft).
 Options: records A in PROVENANCE.md prose, B one machine-readable record per number or table in `data/provenance.yaml`; units A a hand-written quantity class, B pint (pure Python, one dependency, offset-aware Celsius); CI A fail on every open failure, B a ratchet: the checker lists every failure by name and the test fails on any new one or any listed one that now passes; uncertainty A Monte Carlo only, B first-order propagation, checked against Monte Carlo in a test.
 Chosen: B, B, B, B. Design choices. Records hold the printed text and units, and the checker converts with pint, so a per-hour value read as per minute, a miscopied digit or a wrong loader factor breaks the chain. Records backed by the tcad-plan constants table get their source fields from its `tools/provenance_sync.py`. A record reads "verified in print" only with a page-image verification (registry VR/VP row, or this pass: ICF p.264, Massoud 1985 Table III and Part I Table I, AM82 p.6790 viewed 2026-12-04). Values a page does not show an uncertainty for read `not_stated` only where that page was viewed; the rest read `not_read` and fail. Disputed values keep their code value and fail as DISPUTED until the register decides. Tolerances in the R1 tests are design choices (spec benchmark table). The checker, `units.py` and the ratchet test are kept identical in both process repos. Twin entry: D-35 in the implant repo.
 Consequence: new dependency pint (sympy in dev only); 13 + 10 + 13 + 4 new tests; CI prints the provenance report. Today 79 of 207 numbers pass; 74 named failures are listed in `tests/data/provenance_known_failures.txt`. `rate_constants` gains an optional `params` override. No model output changes.

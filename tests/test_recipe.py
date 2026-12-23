@@ -124,7 +124,7 @@ def test_inert_step_physical_refusal(T):
 
 
 def test_inert_step_outside_dg_range_warns_by_default():
-    # Same limits as the oxidizing steps (700-1200 C, kinetics.DG_RANGE_C), warn by default (Adé's choice pending).
+    # Same limits as the oxidizing steps (700-1200 C, kinetics.DG_RANGE_C), warn by default (maintainer's choice pending).
     with pytest.warns(_XW, match="inert step"):
         simulate_recipe(_inert(1300.0))
     with _warnings.catch_warnings():
